@@ -28,7 +28,7 @@ SRC_FILES =	ft_isalpha ft_isdigit ft_isalnum ft_isascii ft_putchar \
 		ft_lstsize ft_lstlast ft_lstadd_back ft_lstdelone ft_atoi \
 		ft_lstclear ft_lstiter ft_lstmap ft_print_hexadecimal \
 		ft_print_unsigned get_next_line get_next_line_utils ft_wc \
-		ft_max ft_min ft_htoi ft_putchar_fd
+		ft_max ft_min ft_htoi ft_putchar_fd ft_strnjoin ft_freenstr
 
 SRC = $(addprefix $(SRC_DIR), $(addsuffix .c, $(SRC_FILES)))
 OBJ = $(addprefix $(OBJS_DIR), $(addsuffix .o, $(SRC_FILES)))
