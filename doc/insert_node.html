@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Insertar nodo en lista enlazada</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0d1117;
+      color: #c9d1d9;
+      font-family: 'Courier New', monospace;
+      padding: 30px 20px;
+      user-select: none;
+    }
+    h1 {
+      text-align: center;
+      color: #58a6ff;
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      text-align: center;
+      color: #8b949e;
+      font-size: 0.78rem;
+      margin-bottom: 30px;
+    }
+
+    /* STEPS NAV */
+    .nav {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+    .step-btn {
+      background: #161b22;
+      border: 1px solid #30363d;
+      color: #8b949e;
+      padding: 7px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: 'Courier New', monospace;
+      font-size: 0.75rem;
+      transition: all 0.2s;
+    }
+    .step-btn:hover { border-color: #58a6ff; color: #58a6ff; }
+    .step-btn.active { background: #1f6feb; border-color: #58a6ff; color: #fff; }
+
+    /* STEP PANEL */
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .step-title {
+      text-align: center;
+      font-size: 1rem;
+      color: #f0883e;
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+    .step-desc {
+      text-align: center;
+      color: #8b949e;
+      font-size: 0.78rem;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+    .step-desc code {
+      color: #79c0ff;
+      background: #161b22;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    /* DIAGRAM AREA */
+    .diagram {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 0;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 20px;
+    }
+
+    /* NODE BOX */
+    .node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    .node-label {
+      font-size: 0.65rem;
+      color: #8b949e;
+      margin-bottom: 4px;
+    }
+    .node-box {
+      border: 2px solid #388bfd;
+      border-radius: 8px;
+      overflow: hidden;
+      width: 130px;
+      background: #161b22;
+    }
+    .node-box.new {
+      border-color: #3fb950;
+      box-shadow: 0 0 16px rgba(63,185,80,0.4);
+    }
+    .node-box.highlight {
+      border-color: #f0883e;
+      box-shadow: 0 0 16px rgba(240,136,62,0.4);
+    }
+    .node-box.dim {
+      opacity: 0.4;
+    }
+    .node-header {
+      background: #1f6feb;
+      color: #fff;
+      text-align: center;
+      padding: 4px;
+      font-size: 0.7rem;
+      font-weight: bold;
+    }
+    .node-header.new  { background: #238636; }
+    .node-header.highlight { background: #9e4f00; }
+    .node-field {
+      display: flex;
+      border-top: 1px solid #21262d;
+    }
+    .nf-label {
+      background: #21262d;
+      color: #8b949e;
+      font-size: 0.62rem;
+      padding: 4px 5px;
+      width: 50px;
+      flex-shrink: 0;
+    }
+    .nf-value {
+      color: #79c0ff;
+      font-size: 0.62rem;
+      padding: 4px 5px;
+      flex: 1;
+    }
+    .nf-value.green  { color: #56d364; }
+    .nf-value.orange { color: #f0883e; }
+    .nf-value.red    { color: #ff7b72; }
+    .nf-value.null   { color: #6e7681; }
+    .nf-value.strike { color: #ff7b72; text-decoration: line-through; }
+
+    /* ARROWS */
+    .arrow {
+      display: flex;
+      align-items: center;
+      padding-top: 18px;
+      flex-shrink: 0;
+    }
+    .arrow-line {
+      height: 2px;
+      background: #388bfd;
+      position: relative;
+    }
+    .arrow-line.green { background: #3fb950; }
+    .arrow-line.orange { background: #f0883e; }
+    .arrow-line.dashed {
+      background: repeating-linear-gradient(90deg, #ff7b72 0, #ff7b72 6px, transparent 6px, transparent 12px);
+    }
+    .arrow-line::after {
+      content: '';
+      position: absolute;
+      right: -1px;
+      top: -5px;
+      border: 6px solid transparent;
+      border-left-color: #388bfd;
+    }
+    .arrow-line.green::after  { border-left-color: #3fb950; }
+    .arrow-line.orange::after { border-left-color: #f0883e; }
+    .arrow-line.dashed::after { border-left-color: #ff7b72; }
+
+    /* NULL terminal */
+    .null-term {
+      border: 2px solid #6e7681;
+      border-radius: 6px;
+      padding: 5px 10px;
+      color: #6e7681;
+      font-size: 0.72rem;
+      font-weight: bold;
+      background: #161b22;
+      margin-top: 20px;
+    }
+
+    /* POINTER LABEL above arrow */
+    .ptr-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .ptr-label {
+      font-size: 0.6rem;
+      color: #8b949e;
+      margin-bottom: 2px;
+    }
+
+    /* CODE BLOCK */
+    .code-box {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 14px 20px;
+      font-size: 0.78rem;
+      max-width: 560px;
+      margin: 28px auto 0 auto;
+      line-height: 1.9;
+    }
+    .code-box .kw  { color: #ff7b72; }
+    .code-box .fn  { color: #d2a8ff; }
+    .code-box .cm  { color: #8b949e; }
+    .code-box .hi  { color: #f0883e; font-weight: bold; }
+    .code-box .ok  { color: #56d364; font-weight: bold; }
+
+    /* PREV / NEXT */
+    .ctrl {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 30px;
+    }
+    .ctrl button {
+      background: #21262d;
+      border: 1px solid #30363d;
+      color: #c9d1d9;
+      padding: 8px 22px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: 'Courier New', monospace;
+      font-size: 0.8rem;
+      transition: all 0.2s;
+    }
+    .ctrl button:hover { background: #1f6feb; border-color: #58a6ff; }
+    .ctrl button:disabled { opacity: 0.3; cursor: default; }
+
+    .step-counter {
+      text-align: center;
+      color: #8b949e;
+      font-size: 0.72rem;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Insertar nodo en lista enlazada</h1>
+<p class="subtitle">Inserción ordenada — paso a paso</p>
+
+<!-- NAV BUTTONS -->
+<div class="nav">
+  <button class="step-btn active" onclick="goTo(0)">0. Estado inicial</button>
+  <button class="step-btn" onclick="goTo(1)">1. Crear nuevo nodo</button>
+  <button class="step-btn" onclick="goTo(2)">2. new->next = current</button>
+  <button class="step-btn" onclick="goTo(3)">3. prev->next = new</button>
+  <button class="step-btn" onclick="goTo(4)">4. Resultado final</button>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- STEP 0 — Estado inicial                           -->
+<!-- ══════════════════════════════════════════════════ -->
+<div class="panel active" id="panel-0">
+  <div class="step-title">Estado inicial de la lista</div>
+  <div class="step-desc">Tenemos 3 nodos enlazados: A → B → C → NULL<br>Queremos insertar el nodo <code>NEW</code> entre <code>B</code> y <code>C</code></div>
+
+  <div class="diagram">
+    <!-- A -->
+    <div class="node">
+      <div class="node-label">head</div>
+      <div class="node-box">
+        <div class="node-header">Nodo A</div>
+        <div class="node-field"><div class="nf-label">content</div><div class="nf-value">"archivo_1"</div></div>
+        <div class="node-field"><div class="nf-label">next</div><div class="nf-value orange">→ B</div></div>
+      </div>
+    </div>
+    <div class="arrow"><div class="arrow-line" style="width:40px"></div></div>
+    <!-- B -->
+    <div class="node">
+      <div class="node-label">prev</div>
+      <div class="node-box">
+        <div class="node-header">Nodo B</div>
+        <div class="node-field"><div class="nf-label">content</div><div class="nf-value">"archivo_2"</div></div>
+        <div class="node-field"><div class="nf-label">next</div><div class="nf-value orange">→ C</div></div>
+      </div>
+    </div>
+    <div class="arrow"><div class="arrow-line" style="width:40px"></div></div>
+    <!-- C -->
+    <div class="node">
+      <div class="node-label">current</div>
+      <div class="node-box">
+        <div class="node-header">Nodo C</div>
+        <div class="node-field"><div class="nf-label">content</div><div class="nf-value">"archivo_3"</div></div>
+        <div class="node-field"><div class="nf-label">next</div><div class="nf-value null">NULL</div></div>
+      </div>
+    </div>
+    <div class="arrow"><div class="arrow-line" style="width:30px"></div></div>
+    <div class="null-term">NULL</div>
+  </div>
+
+  <div class="code-box">
+    <span class="cm">// lista actual:</span><br>
+    A → B → C → NULL<br><br>
+    <span class="cm">// objetivo: insertar NEW entre B y C</span><br>
+    A → B → <span class="hi">NEW</span> → C → NULL
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- STEP 1 — Crear nuevo nodo                         -->
+<!-- ══════════════════════════════════════════════════ -->
+<div class="panel" id="panel-1">
+  <div class="step-title">Paso 1 — Crear el nuevo nodo</div>
+  <div class="step-desc"><code>t_list *new = ft_lstnew(content);</code><br>El nodo existe en memoria. Su <code>next</code> apunta a <code>NULL</code> por defecto.<br>Todavía NO está conectado a la lista.</div>
+
+  <div class="diagram">
+    <!-- A -->
+    <div class="node">
+      <div class="node-box dim">
+        <div class="node-header">Nodo A</div>
+        <div class="node-field"><div class="nf-label">content</div><div class="nf-value">"archivo_1"</div></div>
+        <div class="node-field"><div class="nf-label">next</div><div class="nf-value orange">→ B</div></div>
+      </div>
+    </div>
+    <div class="arrow"><div class="arrow-line" style="width:30px"></div></div>
+    <!-- B -->
+    <div class="node">
+      <div class="node-label">prev</div>
+      <div class="node-box">
+        <div class="node-header">Nodo B</div>
+        <div class="node-field"><div class="nf-label">content</div><div class="nf-value">"archivo_2"</div></div>
+        <div class="node-field"><div class="nf-label">next</div><div class="nf-value orange">→ C</div></div>
+      </div>
+    </div>
+    <div class="arrow"><div class="arrow-line" style="width:30px"></div></div>
+    <!-- C -->
+    <div class="node">
+      <div class="node-label">current</div>
+      <div class="node-box">
+        <div class="node-header">Nodo C</div>
+        <div class="node-field"><div class="nf-label">content</div><div class="nf-value">"archivo_3"</div></div>
+        <div class="node-field"><div class="nf-label">next</div><div class="nf-value null">NULL</div></div>
+      </div>
+    </div>
+    <div class="arrow"><div class="arrow-line" style="width:20px"></div></div>
+    <div class="null-term">NULL</div>
+  </div>
+
+  <!-- NEW node separate -->
+  <div style="display:flex;justify-content:center;margin-top:30px;">
+    <div class="node">
+      <div class="node-label" style="color:#56d364">← nuevo en memoria</div>
+      <div class="node-box new">
+        <div class="node-header new">Nodo NEW</div>
+        <div class="node-field"><div class="nf-label">content</div><div class="nf-value green">"archivo_X"</div></div>
+        <div class="node-field"><div class="nf-label">next</div><div class="nf-value null">NULL</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="code-box">
+    <span class="kw">t_list</span> *new = <span class="fn">ft_lstnew</span>(content);<br>
+    <span class="cm">// new->next = NULL  (ft_lstnew lo inicializa asi)</span><br><br>
+    <span class="cm">// la lista sigue igual: A → B → C → NULL</span><br>
+    <span class="cm">// new flota solo en memoria, desconectado</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- STEP 2 — new->next = current                      -->
+<!-- ══════════════════════════════════════════════════ -->
+<div class="panel" id="panel-2">
+  <div class="step-title">Paso 2 — new->next = current</div>
+  <div class="step-desc">Primero apuntamos <code>new->next</code> hacia <code>C</code><br>Si lo hiciéramos al revés perderíamos la referencia a <code>C</code> para siempre.</div>
+
+  <div class="diagram">
+    <div class="node">
+      <div class="node-box dim">
+        <div class="node-header">Nodo A</div>
+        <div class="node-field"><div class="nf-label">content</div><div class="nf-value">"archivo_1"</div></div>
+        <div class="node-field"><div class="nf-label">next</div><div class="nf-value orange">→ B</div></div>
+      </div>
+    </div>
+    <div class="arrow"><div class="arrow-line" style="width:24px"></div></div>
+    <!-- B -->
+    <div class="node">
+      <div class="node-label">prev</div>
+      <div class="node-box highlight">
+        <div class="node-header highlight">Nodo B</div>
+        <div class="node-field"><div class="nf-label">content</div><div class="nf-value">"archivo_2"</div></div>
+        <div class="node-field"><div class="nf-label">next</div><div class="nf-value orange">→ C  (aún)</div></div>
+      </div>
+    </div>
+    <div class="arrow"><div class="arrow-line" style="width:24px"></div></div>
+    <!-- NEW -->
+    <div class="node">
+      <div class="node-label" style="color:#56d364">new</div>
+      <div class="node-box new">
+        <div class="node-header new">Nodo NEW</div>
+        <div class="node-field"><div class="nf-label">content</div><div class="nf-value green">"archivo_X"</div></div>
+        <div class="node-field"><div class="nf-label">next</div><div class="nf-value green">→ C ✓</div></div>
+      </div>
+    </div>
+    <div class="arrow"><div class="arrow-line green" style="width:24px"></div></div>
+    <!-- C -->
+    <div class="node">
+      <div class="node-label">current</div>
+      <div class="node-box">
+        <div class="node-header">Nodo C</div>
+        <div class="node-field"><div class="nf-label">content</div><div class="nf-value">"archivo_3"</div></div>
+        <div class="node-field"><div class="nf-label">next</div><div class="nf-value null">NULL</div></div>
+      </div>
+    </div>
+    <div class="arrow"><div class="arrow-line" style="width:20px"></div></div>
+    <div class="null-term">NULL</div>
+  </div>
+
+  <div class="code-box">
+    <span class="hi">new->next = current;</span>  <span class="cm">// new apunta a C ✓</span><br><br>
+    <span class="cm">// B->next todavía apunta a C (no se ha cambiado aún)</span><br>
+    <span class="cm">// si cambiáramos B->next primero, perderíamos C</span><br><br>
+    <span class="cm">// estado: A → B → C → NULL</span><br>
+    <span class="cm">//              NEW → C (desconectado de B)</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- STEP 3 — prev->next = new                         -->
+<!-- ══════════════════════════════════════════════════ -->
+<div class="panel" id="panel-3">
+  <div class="step-title">Paso 3 — prev->next = new</div>
+  <div class="step-desc">Ahora rompemos el link de <code>B → C</code> y lo redirigimos a <code>NEW</code><br>El link viejo <code>B → C</code> desaparece — ya no es necesario porque <code>new->next → C</code></div>
+
+  <div class="diagram">
+    <div class="node">
+      <div class="node-box dim">
+        <div class="node-header">Nodo A</div>
+        <div class="node-field"><div class="nf-label">content</div><div class="nf-value">"archivo_1"</div></div>
+        <div class="node-field"><div class="nf-label">next</div><div class="nf-value orange">→ B</div></div>
+      </div>
+    </div>
+    <div class="arrow"><div class="arrow-line" style="width:24px"></div></div>
+    <!-- B -->
+    <div class="node">
+      <div class="node-label">prev</div>
+      <div class="node-box highlight">
+        <div class="node-header highlight">Nodo B</div>
+        <div class="node-field"><div class="nf-label">content</div><div class="nf-value">"archivo_2"</div></div>
+        <div class="node-field"><div class="nf-label">next</div><div class="nf-value green">→ NEW ✓</div></div>
+      </div>
+    </div>
+    <div class="arrow"><div class="arrow-line green" style="width:24px"></div></div>
+    <!-- NEW -->
+    <div class="node">
+      <div class="node-label" style="color:#56d364">new</div>
+      <div class="node-box new">
+        <div class="node-header new">Nodo NEW</div>
+        <div class="node-field"><div class="nf-label">content</div><div class="nf-value green">"archivo_X"</div></div>
+        <div class="node-field"><div class="nf-label">next</div><div class="nf-value green">→ C</div></div>
+      </div>
+    </div>
+    <div class="arrow"><div class="arrow-line green" style="width:24px"></div></div>
+    <!-- C -->
+    <div class="node">
+      <div class="node-label">current</div>
+      <div class="node-box">
+        <div class="node-header">Nodo C</div>
+        <div class="node-field"><div class="nf-label">content</div><div class="nf-value">"archivo_3"</div></div>
+        <div class="node-field"><div class="nf-label">next</div><div class="nf-value null">NULL</div></div>
+      </div>
+    </div>
+    <div class="arrow"><div class="arrow-line" style="width:20px"></div></div>
+    <div class="null-term">NULL</div>
+  </div>
+
+  <div class="code-box">
+    <span class="hi">prev->next = new;</span>  <span class="cm">// B ahora apunta a NEW ✓</span><br><br>
+    <span class="cm">// el link viejo B→C se sobreescribe</span><br>
+    <span class="cm">// no hay memory leak porque C sigue accesible via new->next</span><br><br>
+    <span class="cm">// cadena ahora: A → B → NEW → C → NULL</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- STEP 4 — Resultado final                          -->
+<!-- ══════════════════════════════════════════════════ -->
+<div class="panel" id="panel-4">
+  <div class="step-title">Resultado final</div>
+  <div class="step-desc">La inserción está completa.<br>Solo fueron necesarias <code>2 operaciones</code> sobre punteros — en el orden correcto.</div>
+
+  <div class="diagram">
+    <div class="node">
+      <div class="node-label">head</div>
+      <div class="node-box">
+        <div class="node-header">Nodo A</div>
+        <div class="node-field"><div class="nf-label">content</div><div class="nf-value">"archivo_1"</div></div>
+        <div class="node-field"><div class="nf-label">next</div><div class="nf-value orange">→ B</div></div>
+      </div>
+    </div>
+    <div class="arrow"><div class="arrow-line" style="width:30px"></div></div>
+    <div class="node">
+      <div class="node-box">
+        <div class="node-header">Nodo B</div>
+        <div class="node-field"><div class="nf-label">content</div><div class="nf-value">"archivo_2"</div></div>
+        <div class="node-field"><div class="nf-label">next</div><div class="nf-value green">→ NEW</div></div>
+      </div>
+    </div>
+    <div class="arrow"><div class="arrow-line green" style="width:30px"></div></div>
+    <div class="node">
+      <div class="node-label" style="color:#56d364">★ insertado</div>
+      <div class="node-box new">
+        <div class="node-header new">Nodo NEW</div>
+        <div class="node-field"><div class="nf-label">content</div><div class="nf-value green">"archivo_X"</div></div>
+        <div class="node-field"><div class="nf-label">next</div><div class="nf-value green">→ C</div></div>
+      </div>
+    </div>
+    <div class="arrow"><div class="arrow-line green" style="width:30px"></div></div>
+    <div class="node">
+      <div class="node-box">
+        <div class="node-header">Nodo C</div>
+        <div class="node-field"><div class="nf-label">content</div><div class="nf-value">"archivo_3"</div></div>
+        <div class="node-field"><div class="nf-label">next</div><div class="nf-value null">NULL</div></div>
+      </div>
+    </div>
+    <div class="arrow"><div class="arrow-line" style="width:20px"></div></div>
+    <div class="null-term">NULL</div>
+  </div>
+
+  <div class="code-box">
+    <span class="cm">// resumen de las 2 operaciones:</span><br><br>
+    <span class="ok">new->next  = current;</span>  <span class="cm">// 1. new apunta a C</span><br>
+    <span class="ok">prev->next = new;</span>      <span class="cm">// 2. B apunta a new</span><br><br>
+    <span class="cm">// resultado: A → B → NEW → C → NULL</span><br><br>
+    <span class="cm">// si lo hubieras hecho al revés:</span><br>
+    <span class="kw">// prev->next = new;    // B apunta a new</span><br>
+    <span class="kw">// new->next  = current; // current es B->next = new  ← loop!</span>
+  </div>
+</div>
+
+<!-- CONTROLS -->
+<div class="ctrl">
+  <button id="btn-prev" onclick="navigate(-1)" disabled>← anterior</button>
+  <button id="btn-next" onclick="navigate(1)">siguiente →</button>
+</div>
+<div class="step-counter" id="counter">paso 1 de 5</div>
+
+<script>
+  let current = 0;
+  const total = 5;
+
+  function goTo(n) {
+    document.getElementById('panel-' + current).classList.remove('active');
+    document.querySelectorAll('.step-btn')[current].classList.remove('active');
+    current = n;
+    document.getElementById('panel-' + current).classList.add('active');
+    document.querySelectorAll('.step-btn')[current].classList.add('active');
+    document.getElementById('btn-prev').disabled = current === 0;
+    document.getElementById('btn-next').disabled = current === total - 1;
+    document.getElementById('counter').textContent = 'paso ' + (current + 1) + ' de ' + total;
+  }
+
+  function navigate(dir) {
+    const next = current + dir;
+    if (next >= 0 && next < total) goTo(next);
+  }
+</script>
+
+</body>
+</html>

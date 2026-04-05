@@ -20,14 +20,32 @@
 # include <unistd.h>
 # include <stdarg.h>
 # include <fcntl.h>
-
+/*		ft_ls		*/
+#include <sys/stat.h>
+#include <sys/acl.h>
+#include <sys/xattr.h>
+#include <errno.h>
+#include <string.h>
+#include <pwd.h>// getowner
+#include <grp.h> // getgroup
+#include <dirent.h> // opendir() readdir()
+/*		ft_ls		*/
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 1
 # endif
 
+#define C_RESET     "\033[0m"
+#define C_BOLD      "\033[1m"
+#define C_RED       "\033[31m"
+#define C_GREEN     "\033[32m"
+#define C_YELLOW    "\033[33m"
+#define C_BLUE      "\033[1;34m"
+#define C_CYAN      "\033[36m"
+#define C_MAGENTA   "\033[35m"
+
 typedef struct s_list
 {
-	char			*content;
+	void			*content;
 	struct s_list	*next;
 }					t_list;
 
@@ -58,6 +76,8 @@ void				ft_lstclear(t_list **lst, void (*del)(void *));
 void				ft_lstiter(t_list *lst, void (*f)(void *));
 t_list				*ft_lstmap(t_list *lst, void *(*f)(void *),
 						void (*del)(void *));
+int					ft_lst_find_if(t_list **lst, t_list *new, int (*cmp)(void *, void *));
+void				ft_lst_insert(t_list **lst, t_list *new, int pos);
 int					ft_max(int a, int b);
 int					ft_min(int a, int b);
 int					ft_putchar(char c);
@@ -104,15 +124,22 @@ int					ft_print_unsigned(unsigned int u);
 int					ft_print_hex(unsigned long long x, t_flags *flags);
 int					ft_print_ptr(void *ptr, t_flags *flags);
 
-/*  FOR GET_NEXT_LINE   */
-char				*get_next_line(int fd);
-void				copy_list_to_str(t_list *list, char *buffer);
-int					is_new_line(t_list *list);
-int					len_to_newl(t_list *list);
-void				free_list(t_list **list, t_list *stash, char *buffer);
-void				remain_chars(t_list **list);
-void				concat_list(t_list **list, char *buffer);
-void				create_list(t_list **list, int fd);
-char				*get_line(t_list *buffer);
+/************************** */
+/*          ft_ls           */
+/************************** */
+
+char				*ft_join_path(char *dir, char *file);
+char				*ft_basename(char *path);
+char				ft_get_type(mode_t mode);
+char				*ft_get_perm(mode_t mode);
+char				*ft_get_owner(uid_t uid);
+char				*ft_get_group(gid_t gid);
+char				*ft_get_time(time_t t);
+time_t				ft_get_atime(struct stat st);
+time_t				ft_get_mtime(struct stat st);
+char				*ft_get_link(char *path);
+int					ft_has_xattr(char *path);
+int					ft_has_acl(char *path);
+char				*ft_size_human(off_t size);
 
 #endif

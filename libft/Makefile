@@ -1,15 +1,3 @@
-# **************************************************************************** #
-#                                                                              #
-#                                                         :::      ::::::::    #
-#    Makefile                                           :+:      :+:    :+:    #
-#                                                     +:+ +:+         +:+      #
-#    By: bsunda <bsunda@student.42.fr>              +#+  +:+       +#+         #
-#                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2023/11/13 14:44:05 by yparthen          #+#    #+#              #
-#    Updated: 2025/02/25 15:24:51 by bsunda           ###   ########.fr        #
-#                                                                              #
-# **************************************************************************** #
-
 NAME = libft.a
 
 SRC_DIR = src/
@@ -27,8 +15,12 @@ SRC_FILES =	ft_isalpha ft_isdigit ft_isalnum ft_isascii ft_putchar \
 		ft_lstnew ft_lstadd_front ft_free_array ft_abs ft_atol \
 		ft_lstsize ft_lstlast ft_lstadd_back ft_lstdelone ft_atoi \
 		ft_lstclear ft_lstiter ft_lstmap ft_print_hexadecimal \
-		ft_print_unsigned get_next_line get_next_line_utils ft_wc \
-		ft_max ft_min ft_htoi ft_putchar_fd ft_strnjoin ft_freenstr
+		ft_print_unsigned ft_wc \
+		ft_max ft_min ft_htoi ft_putchar_fd ft_strnjoin ft_freenstr \
+		ft_size_human ft_join_path ft_basename ft_get_type \
+		ft_lst_find_if ft_lst_insert ft_basename \
+		ft_get_type ft_get_perm ft_get_owner ft_get_group ft_get_time \
+		ft_get_atime ft_get_mtime ft_get_link ft_has_xattr ft_has_acl
 
 SRC = $(addprefix $(SRC_DIR), $(addsuffix .c, $(SRC_FILES)))
 OBJ = $(addprefix $(OBJS_DIR), $(addsuffix .o, $(SRC_FILES)))

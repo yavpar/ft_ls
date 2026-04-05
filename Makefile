@@ -11,7 +11,7 @@ MAIN_FILE =			main.c
 
 # Compiler and Flags
 CC = gcc
-CFLAGS = -Wall -Wextra -Werror -O1 -g3 
+CFLAGS = -Wall -Wextra -Werror -O1 -g3 -fsanitize=address
 RM = rm -f
 SMAKE = make --no-print-directory
 
@@ -24,9 +24,11 @@ NC = \033[0m
 
 
 # Sources and Objects
-SRC_FILES =	$(SRC_DIR)/$(MAIN_FILE)
+SRC_FILES =	main \
+			ft_cmp_functor
 
-OBJ = $(patsubst $(SRC_DIR)/%.c, $(OBJ_DIR)/%.o, $(SRC_FILES))
+SRC = $(addprefix $(SRC_DIR)/, $(addsuffix .c, $(SRC_FILES)))
+OBJ = $(addprefix $(OBJ_DIR)/, $(addsuffix .o, $(SRC_FILES)))
 
 # Libft Library
 LIBFT = $(LIBFT_PATH)/libft.a

@@ -181,6 +181,8 @@ En lugar de `st_mtime`, usa `st_atime` para ordenar y/o mostrar.
 
 Deshabilita cualquier ordenamiento. Los archivos se muestran en el orden en que `readdir` los devuelve (orden del filesystem).
 
+-f básicamente te dice "dame los archivos tal como el kernel los tiene en disco".
+
 **Implica `-a`:** también muestra ocultos.
 
 ```
