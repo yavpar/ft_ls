@@ -208,22 +208,22 @@ int get_data_dir(t_list **lst_dir, char *path, t_input_data *input)
     errno = 0;
     while ((entry = readdir(dir)) != NULL)
     {
+        if (ft_strncmp(entry->d_name, ".", 2) == 0 ||
+            ft_strncmp(entry->d_name, "..", 3) == 0)
+            continue ;
+
         t_info *file_info = ft_calloc(1, sizeof(t_info));
         if (!file_info)
-            { closedir(dir); return 788; }
+            { closedir(dir); ft_printf("GET_DATA_DIR: error de calloc\n"); return 788; }
 
         new_path = ft_join_path(path, entry->d_name);
         t_list *target = ft_lstnew(file_info);
         if (!target)
-            { closedir(dir); return 789; }
-        
-        //  colectar informacion necesaria: 
-        //  inode:tipo:permisos:link:owner:group:size:fecha:nombre
-        lstat(new_path, &file_info->st);
-        ft_get_data_entry(path, file_info, entry);// TO DO
+            { free(file_info); closedir(dir); ft_printf("GET_DATA_DIR: error de ft_sltnew()\n"); return 789; }
 
-        //  insertar nodo en la posicion correcta 
-        //  para que la lista este siempre ordenada
+        lstat(new_path, &file_info->st);
+        ft_get_data_entry(new_path, file_info, entry);
+
         sort_data_dir(lst_dir, target, input);
 
         free(new_path);
@@ -231,6 +231,7 @@ int get_data_dir(t_list **lst_dir, char *path, t_input_data *input)
     closedir(dir);
     if (!entry && errno)
     {
+        ft_printf("GET_DATA_DIR: error de readdir() error=%d\n", errno);
         return(2);//ERROR de 'readdir(dir)'
     }
     return (0);
@@ -280,14 +281,21 @@ void print_data_dir(t_list **dir)
 
 void ls_recursion(t_list **oldNode, t_input_data *input)
 {
-    t_list *current = *oldNode;
+    t_list  *current;
+    t_info  *file_info;
+
+    current = *oldNode;
     while (current)
     {
-        t_info *file_info = (t_info *)current->content;
-        if (file_info->type == 'd')// se guarda en la estrucura file_info 'd' si directory o '-' si archivo
+        file_info = (t_info *)current->content;
+        if (file_info->type == 'd'
+            && ft_strncmp(file_info->name, ".", 2) != 0
+            && ft_strncmp(file_info->name, "..", 3) != 0)
         {
-            // es un directorio: llamar a la funciones: get_data_dir sort_data_dir print_data_dir 
-            list_dir(file_info->path, input);// se guarda el path de cada elemento del directorio
+            ft_printf(C_CYAN "  [R] recursion → path:[%s] name:[%s]\n" C_RESET,
+                file_info->path ? file_info->path : "NULL",
+                file_info->name ? file_info->name : "NULL");
+            list_dir(file_info->path, input);
         }
         current = current->next;
     }
@@ -302,7 +310,9 @@ int ft_has_dir(t_list **dir)
     while (current)
     {
         target = (t_info *)current->content;
-        if (target->type == 'd')
+        if (target->type == 'd'
+            && ft_strncmp(target->name, ".", 2) != 0
+            && ft_strncmp(target->name, "..", 3) != 0)
             return (TRUE);
         current = current->next;
     }

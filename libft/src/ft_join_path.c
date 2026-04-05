@@ -18,7 +18,7 @@ char    *ft_join_path(char *dir, char *file)
 
     ft_strlcat(path, dir, len);
     if (dir[ft_strlen(dir) - 1] != '/')
-        ft_strlcat(dir, "/", 1);
+        ft_strlcat(path, "/", len);
     ft_strlcat(path, file, len);
 
     return (path);
