@@ -1,0 +1,23 @@
+#include "data_structure.h"
+
+void print_entry(t_info *info, t_input_data *data)
+{
+    f colunms[] = {
+        print_col_inode,
+        print_col_perm,
+        print_col_link,
+        print_col_owner,
+        print_col_group,
+        print_col_size,
+        print_col_date,
+        print_col_name,
+        NULL
+    };
+
+    int i = 0;
+    while (colunms[i])
+    {
+        colunms[i](info, data);
+        i++;
+    }
+}

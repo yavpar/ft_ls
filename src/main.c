@@ -167,7 +167,62 @@ int sort_data_dir(t_list **dir, t_list *data, t_input_data *input)
     return TRUE;
 }
 
-int ft_get_data_entry(char *path, t_info *f_info, struct dirent *entry)
+/*
+**  ft_set_width — actualiza los anchos maximos de cada columna en 'data'
+**  Se llama por cada entrada encontrada en get_data_dir.
+**  Compara el strlen del campo actual con el maximo guardado
+**  y actualiza si el nuevo es mayor.
+*/
+void ft_set_width(t_info *f_info, t_input_data *data)
+{
+    int len;
+
+    /* inode — numero convertido a string por ft_itoa */
+    if (f_info->inode)
+    {
+        len = (int)ft_strlen(f_info->inode);
+        if (len > data->inode_width)
+            data->inode_width = len;
+    }
+    /* links — numero de hard links convertido a string */
+    if (f_info->links)
+    {
+        len = (int)ft_strlen(f_info->links);
+        if (len > data->links_width)
+            data->links_width = len;
+    }
+    /* owner — nombre del usuario (variable segun el sistema) */
+    if (f_info->owner)
+    {
+        len = (int)ft_strlen(f_info->owner);
+        if (len > data->owner_width)
+            data->owner_width = len;
+    }
+    /* group — nombre del grupo */
+    if (f_info->group)
+    {
+        len = (int)ft_strlen(f_info->group);
+        if (len > data->group_width)
+            data->group_width = len;
+    }
+    /* size — tamaño en bytes como string (o human readable con -h) */
+    {
+        char *_size = ft_itoa((int)f_info->st.st_size);
+        len = (int)ft_strlen(_size);
+        if (len > data->size_width)
+            data->size_width = len;
+        free(_size);
+    }
+    /* link_target — path del symlink con " -> target" */
+    if (f_info->link_target)
+    {
+        len = (int)ft_strlen(f_info->link_target);
+        if (len > data->linkpath_width)
+            data->linkpath_width = len;
+    }
+}
+
+int ft_get_data_entry(char *path, t_info *f_info, struct dirent *entry, t_input_data *data)
 {
     f_info->path  = ft_strdup(path);
     f_info->name  = ft_strdup(entry->d_name);
@@ -179,9 +234,12 @@ int ft_get_data_entry(char *path, t_info *f_info, struct dirent *entry)
     if (f_info->perm)
         f_info->type = f_info->perm[0];
     f_info->has_xattr    = ft_has_xattr(path);
-    f_info->owner        = ft_get_owner(f_info->st.st_uid); // COMENTADO
-    f_info->group        = ft_get_group(f_info->st.st_gid); // COMENTADO
-    f_info->link_target  = ft_get_link(path);    // COMENTADO
+    f_info->owner        = ft_get_owner(f_info->st.st_uid);
+    f_info->group        = ft_get_group(f_info->st.st_gid);
+    f_info->link_target  = ft_get_link(path);
+    
+    ft_set_width(f_info, data);
+
     return (0);
 }
 
@@ -222,7 +280,7 @@ int get_data_dir(t_list **lst_dir, char *path, t_input_data *input)
             { free(file_info); closedir(dir); ft_printf("GET_DATA_DIR: error de ft_sltnew()\n"); return 789; }
 
         lstat(new_path, &file_info->st);
-        ft_get_data_entry(new_path, file_info, entry);
+        ft_get_data_entry(new_path, file_info, entry, input);
 
         sort_data_dir(lst_dir, target, input);
 
@@ -268,7 +326,7 @@ void print_data_dir(t_list **dir)
     {
         info = (t_info *)current->content;
         if (info)
-            print_info(info);
+            print_info(info);//ft_print_entry()
         current = current->next;
     }
 }

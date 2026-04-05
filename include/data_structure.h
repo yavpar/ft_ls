@@ -14,6 +14,7 @@ typedef struct s_input_data
     int is_u;
     int is_d;
     int is_g;
+    int is_G;
     int is_a;
     int is_t;
     int is_h;
@@ -21,6 +22,12 @@ typedef struct s_input_data
     int is_i;
     int is_f;
     int is_error;
+    int inode_width;
+    int owner_width;
+    int group_width;
+    int size_width;
+    int links_width;
+    int linkpath_width;
     int is_flag;
     char *_root_paths;
     char **_paths;
@@ -46,6 +53,9 @@ typedef struct s_info
 
 } t_info;
 
+/*      width calculator                */
+void    ft_set_width(t_info *f_info, t_input_data *data);
+
 /*      funciones de tipo FUNCTOR       */
 int cmp_name_asc(void *a, void *b);
 int cmp_name_desc(void *a, void *b);
@@ -53,5 +63,16 @@ int cmp_atime_asc(void *a, void *b);
 int cmp_atime_desc(void *a, void *b);
 int cmp_mtime_asc(void *a, void *b);
 int cmp_mtime_desc(void *a, void *b);
+
+/*       funciones para imprimir columnas de informacion    */
+typedef void (*f)(t_info *entry, t_input_data *data);
+void print_col_inode(t_info *entry, t_input_data *data);
+void print_col_perm(t_info *entry, t_input_data *data);
+void print_col_link(t_info *entry, t_input_data *data);
+void print_col_owner(t_info *entry, t_input_data *data);
+void print_col_group(t_info *entry, t_input_data *data);
+void print_col_size(t_info *entry, t_input_data *data);
+void print_col_date(t_info *entry, t_input_data *data);
+void print_col_name(t_info *entry, t_input_data *data);
 
 #endif
