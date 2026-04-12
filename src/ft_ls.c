@@ -42,7 +42,7 @@ int list_dir(char *path, t_input_data *input)
     t_list *new_dir = NULL;
 
     if (get_data_dir(&new_dir, path, input) == 0)
-        print_data_dir(&new_dir);//, path, input);
+        print_data_dir(&new_dir);
     else
         ft_printf(C_RED "hubo error en GET_DATA_DIR\n" C_RESET);
 

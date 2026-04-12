@@ -1,5 +1,6 @@
 #include "data_structure.h"
 
+// preguntar a claude como introducir esta funcion limpiamente en 'get_data_dir()'
 void print_entry(t_info *info, t_input_data *data)
 {
     funct colunms[] = {
