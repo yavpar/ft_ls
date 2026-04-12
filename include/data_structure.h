@@ -3,7 +3,7 @@
 
 #include "libft.h" 
 
-
+#define PROG_NAME "ft_ls"
 #define FALSE 0
 #define TRUE 1
 
@@ -32,47 +32,68 @@ typedef struct s_input_data
     char *_root_paths;
     char **_paths;
     char _flags[12];
-}               t_input_data;
+}       t_input_data;
 
 typedef struct s_info
 {
-    char *path;
     struct stat st;
-    char *inode;
-    char type;
-    char *perm;
-    char *links;
     int has_xattr;
-    char *owner;
-    char *group;
+    int has_acl;
     time_t mTime;
     time_t aTime;
+    char type;
+    char *path;
+    char *inode;
+    char *perm;
+    char *links;
+    char *owner;
+    char *group;
     char *name;
     char *link_target;
     char *date;
+    char *size;
+}       t_info;
 
-} t_info;
+/*      parse                           */
+int     parse_input(char **av, t_input_data *input);
+
+/*      ft_ls.c                         */
+void    ft_ls(t_input_data *input);
+
+/*      ft_list_dir.c                  */
+int     get_data_dir(t_list **lst_dir, char *path, t_input_data *input);
 
 /*      width calculator                */
 void    ft_set_width(t_info *f_info, t_input_data *data);
 
 /*      funciones de tipo FUNCTOR       */
-int cmp_name_asc(void *a, void *b);
-int cmp_name_desc(void *a, void *b);
-int cmp_atime_asc(void *a, void *b);
-int cmp_atime_desc(void *a, void *b);
-int cmp_mtime_asc(void *a, void *b);
-int cmp_mtime_desc(void *a, void *b);
+int     cmp_name_asc(void *a, void *b);
+int     cmp_name_desc(void *a, void *b);
+int     cmp_atime_asc(void *a, void *b);
+int     cmp_atime_desc(void *a, void *b);
+int     cmp_mtime_asc(void *a, void *b);
+int     cmp_mtime_desc(void *a, void *b);
 
 /*       funciones para imprimir columnas de informacion    */
-typedef void (*f)(t_info *entry, t_input_data *data);
-void print_col_inode(t_info *entry, t_input_data *data);
-void print_col_perm(t_info *entry, t_input_data *data);
-void print_col_link(t_info *entry, t_input_data *data);
-void print_col_owner(t_info *entry, t_input_data *data);
-void print_col_group(t_info *entry, t_input_data *data);
-void print_col_size(t_info *entry, t_input_data *data);
-void print_col_date(t_info *entry, t_input_data *data);
-void print_col_name(t_info *entry, t_input_data *data);
+typedef void (*funct) (t_info *entry, t_input_data *data);
+void    print_col_inode(t_info *entry, t_input_data *data);
+void    print_col_perm(t_info *entry, t_input_data *data);
+void    print_col_link(t_info *entry, t_input_data *data);
+void    print_col_owner(t_info *entry, t_input_data *data);
+void    print_col_group(t_info *entry, t_input_data *data);
+void    print_col_size(t_info *entry, t_input_data *data);
+void    print_col_date(t_info *entry, t_input_data *data);
+void    print_col_name(t_info *entry, t_input_data *data);
+void    print_col_link_path(t_info *entry, t_input_data *data);
+
+/*      UTILS INFO                      */
+/*      ft_utils_info.c                 */
+void    print_data_dir(t_list **dir);
+
+void    print_width(int width_max, char *str);
+
+/*      CLEANER                         */
+void	syscall_error(char *s, int _errno);
+void    alloc_free(t_list **dir, t_input_data *data);
 
 #endif

@@ -2,7 +2,7 @@
 
 void print_entry(t_info *info, t_input_data *data)
 {
-    f colunms[] = {
+    funct colunms[] = {
         print_col_inode,
         print_col_perm,
         print_col_link,
@@ -19,5 +19,17 @@ void print_entry(t_info *info, t_input_data *data)
     {
         colunms[i](info, data);
         i++;
+    }
+}
+
+void print_width(int width_max, char *str)
+{
+    int width = width_max;
+    int space = width - ft_strlen(str);
+
+    while (width)
+    {
+        ft_printf(" ");
+        --width;
     }
 }
