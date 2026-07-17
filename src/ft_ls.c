@@ -60,7 +60,6 @@ void ft_ls(t_input_data *input)
 
     i = 0;
     path = input->_paths;
-
     if (!input->_paths)
         list_dir(".", input);
     else

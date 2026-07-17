@@ -79,7 +79,7 @@ typedef void (*funct) (t_info *entry, t_input_data *data);
 void    print_col_inode(t_info *entry, t_input_data *data);
 void    print_col_perm(t_info *entry, t_input_data *data);
 void    print_col_link(t_info *entry, t_input_data *data);
-void    print_col_owner(t_info *entry, t_input_data *data);
+//void    print_col_owner(t_info *entry, t_input_data *data);
 void    print_col_group(t_info *entry, t_input_data *data);
 void    print_col_size(t_info *entry, t_input_data *data);
 void    print_col_date(t_info *entry, t_input_data *data);

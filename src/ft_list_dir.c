@@ -125,7 +125,6 @@ int get_data_dir(t_list **lst_dir, char *path, t_input_data *input)
 
         lstat(new_path, &file_info->st);
         ft_get_data_entry(new_path, file_info, entry, input);
-
         sort_data_dir(lst_dir, target, input);
 
         free(new_path);
@@ -134,7 +133,9 @@ int get_data_dir(t_list **lst_dir, char *path, t_input_data *input)
     if (!entry && errno)
     {
         ft_printf("GET_DATA_DIR: error de readdir() error=%d\n", errno);
-        return(2);//ERROR de 'readdir(dir)'
+       // return(2);//ERROR de 'readdir(dir)'
     }
+    // imprimir aqui la lista!!!!!!! 
+    //print_lst_dir(lst_dir, input);// TODO 
     return (0);
 }

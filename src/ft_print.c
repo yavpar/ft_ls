@@ -7,7 +7,7 @@ void print_entry(t_info *info, t_input_data *data)
         print_col_inode,
         print_col_perm,
         print_col_link,
-        print_col_owner,
+        //print_col_owner,
         print_col_group,
         print_col_size,
         print_col_date,
@@ -28,9 +28,9 @@ void print_width(int width_max, char *str)
     int width = width_max;
     int space = width - ft_strlen(str);
 
-    while (width)
+    while (space)
     {
         ft_printf(" ");
-        --width;
+        --space;
     }
 }

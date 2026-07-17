@@ -26,10 +26,19 @@ NC = \033[0m
 # Sources and Objects
 SRC_FILES =	main \
 			ft_parse \
+			ft_ls \
+			ft_errors \
+			ft_list_dir \
 			ft_cmp_functor \
 			ft_print \
 			ft_print_name \
-			ft_print_size
+			ft_print_size \
+			ft_print_date \
+			ft_print_group \
+			ft_print_inode \
+			ft_print_link \
+			ft_print_perm \
+			ft_utils_info 
 
 SRC = $(addprefix $(SRC_DIR)/, $(addsuffix .c, $(SRC_FILES)))
 OBJ = $(addprefix $(OBJ_DIR)/, $(addsuffix .o, $(SRC_FILES)))

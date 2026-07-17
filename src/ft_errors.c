@@ -35,5 +35,5 @@ void    alloc_free(t_list **dir, t_input_data *data)
             data->_root_paths = NULL;
     }
     if (data->_paths)
-        freetab(data->_paths, 0);
+        freetab((void**)data->_paths, 0);
 }
