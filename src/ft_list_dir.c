@@ -94,6 +94,7 @@ int ft_get_data_entry(char *path, t_info *f_info, struct dirent *entry, t_input_
     else
         f_info->size = ft_itoa((int)f_info->st.st_size);
     ft_set_width(f_info, data);
+    f_info->total_info = f_info->st.st_blocks;
     return (0);
 }
 
@@ -104,11 +105,22 @@ int get_data_dir(t_list **lst_dir, char *path, t_input_data *input)
     DIR *dir;
     struct dirent *entry;
     char *new_path;
+    struct stat st;
 
+    if (lstat(path, &st) != 0)
+    {
+        opendir_error(path, errno);
+        return (1);
+    }
+    input->total = st.st_blocks;
+    ft_printf("%s\n", path);
     dir = opendir(path);
     if (!dir)
-        syscall_error("opendir()", errno);
-    errno = 0;
+    {
+        ft_printf("total %d\n", input->total);
+        opendir_error(path, errno);
+        return (1);
+    }
     while ((entry = readdir(dir)) != NULL)
     {
         if (ft_strncmp(entry->d_name, ".", 2) == 0 || ft_strncmp(entry->d_name, "..", 3) == 0)
@@ -125,17 +137,16 @@ int get_data_dir(t_list **lst_dir, char *path, t_input_data *input)
 
         lstat(new_path, &file_info->st);
         ft_get_data_entry(new_path, file_info, entry, input);
+        input->total += st.st_blocks;
         sort_data_dir(lst_dir, target, input);
-
         free(new_path);
     }
     closedir(dir);
-    if (!entry && errno)
-    {
-        ft_printf("GET_DATA_DIR: error de readdir() error=%d\n", errno);
-       // return(2);//ERROR de 'readdir(dir)'
-    }
-    // imprimir aqui la lista!!!!!!! 
-    //print_lst_dir(lst_dir, input);// TODO 
+    // if (!entry && errno)
+    // {
+    //     ft_printf("GET_DATA_DIR: error de readdir() error=%d\n", errno);
+    //     return(2);//ERROR de 'readdir(dir)'
+    // }
+    // imprimir aqui la lista!!!!!!!
     return (0);
 }

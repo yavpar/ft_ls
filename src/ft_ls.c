@@ -40,15 +40,14 @@ int ft_has_dir(t_list **dir)
 int list_dir(char *path, t_input_data *input)
 {
     t_list *new_dir = NULL;
-
+    input->total = 0;
     if (get_data_dir(&new_dir, path, input) == 0)
+    {
+        ft_printf("total %d\n", input->total);
         print_data_dir(&new_dir);
-    else
-        ft_printf(C_RED "hubo error en GET_DATA_DIR\n" C_RESET);
-
+    }
     if (input->is_R && new_dir && ft_has_dir(&new_dir))
         ls_recursion(&new_dir, input);
-
     ft_lstclear(&new_dir, free);
     return (0);
 }

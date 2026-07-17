@@ -2,13 +2,23 @@
 
 void	syscall_error(char *s, int _errno)
 {
-
 	ft_putstr_fd(PROG_NAME, STDERR_FILENO);
+	ft_putstr_fd(": ", STDERR_FILENO);
 	ft_putstr_fd(s, STDERR_FILENO);
 	ft_putstr_fd(": ", STDERR_FILENO);
 	ft_putstr_fd(strerror(_errno), STDERR_FILENO);
-	ft_putstr_fd("\n", 1);
-    exit (3);
+	ft_putstr_fd("\n", STDERR_FILENO);
+    exit(_errno);
+}
+
+void opendir_error(char *path, int _errno)
+{
+   	ft_putstr_fd(PROG_NAME, STDERR_FILENO);
+	ft_putstr_fd(": ", STDERR_FILENO);
+	ft_putstr_fd(path, STDERR_FILENO);
+	ft_putstr_fd(": ", STDERR_FILENO);
+	ft_putstr_fd(strerror(_errno), STDERR_FILENO);
+	ft_putstr_fd("\n", STDERR_FILENO); 
 }
 
 void    alloc_free(t_list **dir, t_input_data *data)

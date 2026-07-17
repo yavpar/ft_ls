@@ -70,19 +70,19 @@ static void addFlag(char *token, t_input_data *input)
 // agregar los path con ':' como separador path1:path2:path3 luego se llama con la funcion 'split_args(':')' 
 static int addDir(char *token, t_input_data *input)
 {
-    struct stat file_info;
+    //struct stat file_info;
     char        *temp;
 
-    if (stat(token, &file_info) != 0)
-    {
-        syscall_error(token, errno);    // imprimir error pero NO abortar
-        return (FALSE);
-    }
-    if ((file_info.st_mode & S_IRUSR) == 0)
-    {
-        syscall_error(token, EACCES);   // imprimir error pero NO abortar
-        return (FALSE);
-    }
+    // if (stat(token, &file_info) != 0)
+    // {
+    //     syscall_error(token, errno);    // imprimir error pero NO abortar
+    //     return (FALSE);
+    // }
+    // if ((file_info.st_mode & S_IRUSR) == 0)
+    // {
+    //     syscall_error(token, EACCES);   // imprimir error pero NO abortar
+    //     return (FALSE);
+    // }
     if (!input->_root_paths)
         input->_root_paths = ft_strjoin("", token);
     else
@@ -107,10 +107,10 @@ int parse_input(char **av, t_input_data *input)
         if (token[0] == '-')
             addFlag(token + 1, input);
         else
-            addDir(token, input);   // error de path no aborta el parse
+            addDir(token, input); 
         i++;
     }
-    if (input->is_error)            // is_error solo se setea por flag invalido
+    if (input->is_error) 
         return (FALSE);
     input->_paths = ft_split_arg(input->_root_paths, ':');
     print_parse(input);

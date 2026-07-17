@@ -22,6 +22,7 @@ typedef struct s_input_data
     int is_i;
     int is_f;
     int is_error;
+    int total;
     int inode_width;
     int owner_width;
     int group_width;
@@ -52,6 +53,7 @@ typedef struct s_info
     char *link_target;
     char *date;
     char *size;
+    int total_info;
 }       t_info;
 
 /*      parse                           */
@@ -96,6 +98,7 @@ void    print_width(int width_max, char *str);
 
 /*      CLEANER                         */
 void	syscall_error(char *s, int _errno);
+void    opendir_error(char *path, int _errno);
 void    alloc_free(t_list **dir, t_input_data *data);
 
 #endif
