@@ -41,8 +41,8 @@ typedef struct s_info
     struct stat st;
     int has_xattr;
     int has_acl;
-    time_t mTime;
-    time_t aTime;
+    char *mTime;
+    char *aTime;
     char type;
     char *path;
     char *inode;
@@ -91,10 +91,10 @@ void    print_col_link_path(t_info *entry, t_input_data *data);
 
 /*      UTILS INFO                      */
 /*      ft_utils_info.c                 */
-void    print_data_dir(t_list **dir, int argc, char *path);
+//void    print_data_dir(t_list **dir, int argc, char *path);
 
 /*      ft_print.c                      */
-void    print_entry(t_info *info, t_input_data *data);
+void    print_entry(t_list **new_dir, t_input_data *data);
 void    print_width(int width_max, char *str);
 
 /*      CLEANER                         */

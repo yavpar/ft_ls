@@ -85,9 +85,9 @@ int ft_get_data_entry(char *path, t_info *f_info, struct dirent *entry, t_input_
 {
     f_info->path  = ft_strdup(path);
     f_info->name  = ft_strdup(entry->d_name);
-    f_info->inode = ft_itoa((int)entry->d_ino);
-    f_info->mTime = f_info->st.st_mtime;//crear funcion para cambiar a fecha standard
-    f_info->aTime = f_info->st.st_atime; //crear funcion para cambiar a fecha standard
+    f_info->inode = ft_ulltoa((unsigned long long)f_info->st.st_ino);
+    f_info->mTime = ft_get_time((time_t)f_info->st.st_mtime);//crear funcion para cambiar a fecha standard
+    f_info->aTime = ft_get_time((time_t)f_info->st.st_atime); //crear funcion para cambiar a fecha standard
     f_info->links = ft_itoa((int)f_info->st.st_nlink);
     f_info->perm  = ft_get_perm(f_info->st.st_mode);
     if (f_info->perm)

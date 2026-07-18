@@ -16,10 +16,13 @@ void print_col_name(t_info *entry, t_input_data *data)
         else
             ft_printf("%s", entry->name);
     }
-    else if  (data->is_a && entry->name[0] == '.')
-       ft_printf("%s", entry->name);
-    else
-       ft_printf("%s", entry->name); 
-    if (entry->link_target)
-        ft_printf(" ");
+    if (entry->name[0] == '.' && data->is_l && data->is_a)
+        ft_printf("%s\n", entry->name);
+    else if (entry->name[0] != '.')
+    {
+        ft_printf("%s", entry->name); 
+        if (entry->name && data->is_l && entry->link_target)
+            ft_printf(" -> %s", entry->link_target);
+    ft_printf("\n");
+    }
 }

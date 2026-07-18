@@ -141,5 +141,7 @@ char				*ft_get_link(char *path);
 int					ft_has_xattr(char *path);
 int					ft_has_acl(char *path);
 char				*ft_size_human(off_t size);
+char				*ft_lltoa(long long n);
+char				*ft_ulltoa(unsigned long long n);
 
 #endif

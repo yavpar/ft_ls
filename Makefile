@@ -38,8 +38,8 @@ SRC_FILES =	main \
 			ft_print_inode \
 			ft_print_link \
 			ft_print_perm \
-			ft_print_owner \
-			ft_utils_info 
+			ft_print_owner
+#ft_utils_info 
 
 SRC = $(addprefix $(SRC_DIR)/, $(addsuffix .c, $(SRC_FILES)))
 OBJ = $(addprefix $(OBJ_DIR)/, $(addsuffix .o, $(SRC_FILES)))
