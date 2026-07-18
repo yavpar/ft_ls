@@ -7,7 +7,7 @@ void print_entry(t_info *info, t_input_data *data)
         print_col_inode,
         print_col_perm,
         print_col_link,
-        //print_col_owner,
+        print_col_owner,
         print_col_group,
         print_col_size,
         print_col_date,

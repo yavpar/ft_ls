@@ -1,6 +1,6 @@
 #include "data_structure.h"
 
-void ft_print_col_owner(t_info *entry, t_input_data *data)
+void print_col_owner(t_info *entry, t_input_data *data)
 {
     if (data->is_l)
     {

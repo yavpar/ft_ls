@@ -1,8 +1,8 @@
 #include "data_structure.h"
 
-int list_dir(char *path, t_input_data *input);
+int list_dir(char *path, t_input_data *input, int argc);
 
-void ls_recursion(t_list **oldNode, t_input_data *input)
+void ls_recursion(t_list **oldNode, t_input_data *input, int argc)
 {
     t_list  *current;
     t_info  *file_info;
@@ -14,7 +14,7 @@ void ls_recursion(t_list **oldNode, t_input_data *input)
         if (file_info->type == 'd'
             && ft_strncmp(file_info->name, ".", 2) != 0
             && ft_strncmp(file_info->name, "..", 3) != 0)
-            list_dir(file_info->path, input);
+            list_dir(file_info->path, input, argc);
         current = current->next;
     }
 }
@@ -37,22 +37,19 @@ int ft_has_dir(t_list **dir)
     return (FALSE);
 }
 
-int list_dir(char *path, t_input_data *input)
+int list_dir(char *path, t_input_data *input, int argc)
 {
     t_list *new_dir = NULL;
     input->total = 0;
     if (get_data_dir(&new_dir, path, input) == 0)
-    {
-        ft_printf("total %d\n", input->total);
-        print_data_dir(&new_dir);
-    }
+        print_data_dir(&new_dir, argc, path);
     if (input->is_R && new_dir && ft_has_dir(&new_dir))
-        ls_recursion(&new_dir, input);
+        ls_recursion(&new_dir, input, argc);
     ft_lstclear(&new_dir, free);
     return (0);
 }
 
-void ft_ls(t_input_data *input)
+void ft_ls(t_input_data *input, int argc)
 {
     int i;
     char **path;
@@ -60,12 +57,12 @@ void ft_ls(t_input_data *input)
     i = 0;
     path = input->_paths;
     if (!input->_paths)
-        list_dir(".", input);
+        list_dir(".", input, argc);
     else
     {
         while (path[i])
         {
-            list_dir(path[i], input);
+            list_dir(path[i], input, argc);
             i++;
         }
     }

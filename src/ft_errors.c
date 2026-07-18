@@ -21,13 +21,40 @@ void opendir_error(char *path, int _errno)
 	ft_putstr_fd("\n", STDERR_FILENO); 
 }
 
+int err_in_readdir(t_info *f_info, t_list *target, t_list **lst_dir, DIR *dir )
+{
+    if (f_info)
+        free(f_info);
+    if (target)
+        free(target);
+    alloc_free(lst_dir, NULL);
+    closedir(dir);
+    return (1);
+}
+
+void free_data(t_input_data *input)
+{
+    if (input->_root_paths)
+    {
+        free(input->_root_paths);
+        input->_root_paths = NULL;
+    }
+    if (input->_paths)
+        freetab((void**)input->_paths, 0);
+    if (input->_strrno)
+    {
+        free(input->_strrno);
+        input->_strrno = NULL;
+    }
+
+}
+
 void    alloc_free(t_list **dir, t_input_data *data)
 {
     if (dir || *dir)
     {
         t_info *i;
         t_list *current = *dir;
-
         while (current)
         {
             i = current->content;
@@ -38,12 +65,6 @@ void    alloc_free(t_list **dir, t_input_data *data)
         }
         ft_lstclear(dir, free);
     }
-
-    if (data->_root_paths)
-    {
-        free(data->_root_paths);
-            data->_root_paths = NULL;
-    }
-    if (data->_paths)
-        freetab((void**)data->_paths, 0);
+    if (data)
+        free_data(data);
 }

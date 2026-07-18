@@ -1,7 +1,8 @@
 #include "data_structure.h"
 
-static void print_info(t_info *f)
+static void print_info(t_info *f, int argc)
 {
+    (void)argc;
     ft_printf(C_BOLD C_BLUE "%s" C_RESET "\n", f->name ? f->name : "(null)");
     ft_printf("  " C_YELLOW "path"      C_RESET " = %s", f->path       ? f->path       : "(null)");
     ft_printf("  " C_YELLOW "type"      C_RESET " = %c", f->type ? f->type : '?');
@@ -18,7 +19,7 @@ static void print_info(t_info *f)
     ft_printf("\n\n");
 }
 
-void print_data_dir(t_list **dir)
+void print_data_dir(t_list **dir, int argc, char *path)
 {
     t_list  *current;
     t_info  *info;
@@ -28,9 +29,11 @@ void print_data_dir(t_list **dir)
     current = *dir;
     while (current)
     {
+        if (argc > 2)
+            ft_printf("%s:\n", path);
         info = (t_info *)current->content;
         if (info)
-            print_info(info);//ft_print_dir()
+            print_info(info, argc);//ft_print_dir()
         current = current->next;
     }
 }

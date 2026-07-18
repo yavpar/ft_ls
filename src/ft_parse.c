@@ -44,25 +44,43 @@ static void setflag(char flag, int *_flag, t_input_data *input)
         input->_flags[i] = flag;
 }
 
+static void addFlag2(char *token, t_input_data *input)
+{
+        if (*token == 'd')
+            setflag('d', &input->is_d, input);
+        else if (*token == 'i')
+            setflag('i', &input->is_i, input);
+        else if (*token == 'h')
+            setflag('h', &input->is_h, input);
+        else if (*token == 't')
+            setflag('t', &input->is_t, input);
+        else 
+        {
+            input->_strrno = ft_strnjoin(3, "ft_ls: invalid option -- ", token, "\nUsage: ft_ls [-lrtR] [file ...]\n");
+            input->is_error = TRUE;
+        }
+}
+
 static void addFlag(char *token, t_input_data *input)
 {
-    while (*token && *token == '-')
-        token++;
-
-    while (*token)
+    while (*token && input->is_error == FALSE)
     {
-        if (*token == 'l') setflag('l', &input->is_l, input);
-        else if (*token == 'r') setflag('r', &input->is_r, input);
-        else if (*token == 'a') setflag('a', &input->is_a, input);
-        else if (*token == 'R') setflag('R', &input->is_R, input);
-        else if (*token == 'u') setflag('u', &input->is_u, input);
-        else if (*token == 'g') setflag('g', &input->is_g, input);
-        else if (*token == 'f') setflag('f', &input->is_f, input);
-        else if (*token == 'd') setflag('d', &input->is_d, input);
-        else if (*token == 'i') setflag('i', &input->is_i, input);
-        else if (*token == 'h') setflag('h', &input->is_h, input);
-        else if (*token == 't') setflag('t', &input->is_t, input);
-        else { (ft_putstr_fd("ft_ls: invalid option -- ", 2)); ft_putstr_fd(token, 2); ft_putstr_fd("\nUsage: ft_ls [-lrtR] [file ...]\n", 2);  input->is_error = TRUE; }
+        if (*token == 'l') 
+            setflag('l', &input->is_l, input);
+        else if (*token == 'r')
+            setflag('r', &input->is_r, input);
+        else if (*token == 'a')
+            setflag('a', &input->is_a, input);
+        else if (*token == 'R')
+            setflag('R', &input->is_R, input);
+        else if (*token == 'u')
+            setflag('u', &input->is_u, input);
+        else if (*token == 'g')
+            setflag('g', &input->is_g, input);
+        else if (*token == 'f')
+            setflag('f', &input->is_f, input);
+        else
+            addFlag2(token, input);
         token++;
     }
 }
@@ -73,16 +91,6 @@ static int addDir(char *token, t_input_data *input)
     //struct stat file_info;
     char        *temp;
 
-    // if (stat(token, &file_info) != 0)
-    // {
-    //     syscall_error(token, errno);    // imprimir error pero NO abortar
-    //     return (FALSE);
-    // }
-    // if ((file_info.st_mode & S_IRUSR) == 0)
-    // {
-    //     syscall_error(token, EACCES);   // imprimir error pero NO abortar
-    //     return (FALSE);
-    // }
     if (!input->_root_paths)
         input->_root_paths = ft_strjoin("", token);
     else
@@ -99,20 +107,26 @@ static int addDir(char *token, t_input_data *input)
 int parse_input(char **av, t_input_data *input)
 {
     int i;
+    char *token;
 
+    input->is_error = FALSE;
     i = 1;
     while (av[i])
     {
-        char *token = av[i];
-        if (token[0] == '-')
-            addFlag(token + 1, input);
+        token = av[i];
+        if (*token == '-')
+        {
+            while (*token && *token == '-')
+                token++;
+            addFlag(token, input);
+        }
         else
             addDir(token, input); 
         i++;
     }
     if (input->is_error) 
-        return (FALSE);
+        return (TRUE);
     input->_paths = ft_split_arg(input->_root_paths, ':');
     print_parse(input);
-    return (TRUE);
+    return (FALSE);
 }

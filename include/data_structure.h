@@ -33,6 +33,7 @@ typedef struct s_input_data
     char *_root_paths;
     char **_paths;
     char _flags[12];
+    char *_strrno;
 }       t_input_data;
 
 typedef struct s_info
@@ -60,7 +61,7 @@ typedef struct s_info
 int     parse_input(char **av, t_input_data *input);
 
 /*      ft_ls.c                         */
-void    ft_ls(t_input_data *input);
+void    ft_ls(t_input_data *input, int argc);
 
 /*      ft_list_dir.c                  */
 int     get_data_dir(t_list **lst_dir, char *path, t_input_data *input);
@@ -81,7 +82,7 @@ typedef void (*funct) (t_info *entry, t_input_data *data);
 void    print_col_inode(t_info *entry, t_input_data *data);
 void    print_col_perm(t_info *entry, t_input_data *data);
 void    print_col_link(t_info *entry, t_input_data *data);
-//void    print_col_owner(t_info *entry, t_input_data *data);
+void    print_col_owner(t_info *entry, t_input_data *data);
 void    print_col_group(t_info *entry, t_input_data *data);
 void    print_col_size(t_info *entry, t_input_data *data);
 void    print_col_date(t_info *entry, t_input_data *data);
@@ -90,7 +91,7 @@ void    print_col_link_path(t_info *entry, t_input_data *data);
 
 /*      UTILS INFO                      */
 /*      ft_utils_info.c                 */
-void    print_data_dir(t_list **dir);
+void    print_data_dir(t_list **dir, int argc, char *path);
 
 /*      ft_print.c                      */
 void    print_entry(t_info *info, t_input_data *data);
@@ -100,5 +101,7 @@ void    print_width(int width_max, char *str);
 void	syscall_error(char *s, int _errno);
 void    opendir_error(char *path, int _errno);
 void    alloc_free(t_list **dir, t_input_data *data);
+void    free_data(t_input_data *input);
+int     err_in_readdir(t_info *f_info, t_list *target, t_list **lst_dir, DIR *dir );
 
 #endif
