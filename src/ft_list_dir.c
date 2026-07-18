@@ -8,12 +8,12 @@ int sort_data_dir(t_list **dir, t_list *data, t_input_data *input)
 
     pos = 0;
 
-    if (input->is_t && input->is_r) // add && is_u for bonus [-rut]
+    if (input->is_t && input->is_u && input->is_r) //[-tur]
         cmp = cmp_atime_asc;
-    // BONUS: else if (input->is_t && input->is_u) [-tu]
-    //    cmp = cmp_atime_desc;
+    else if (input->is_t && input->is_u)// [-tu]
+        cmp = cmp_atime_desc;
     else if (input->is_t && input->is_r) // [-tr]
-        cmp = cmp_mtime_desc;
+        cmp = cmp_mtime_asc;
     else if (input->is_t) // [-t]
         cmp = cmp_mtime_desc;
     else if (input->is_r) // [-r]
@@ -86,8 +86,8 @@ int ft_get_data_entry(char *path, t_info *f_info, struct dirent *entry, t_input_
     f_info->path  = ft_strdup(path);
     f_info->name  = ft_strdup(entry->d_name);
     f_info->inode = ft_ulltoa((unsigned long long)f_info->st.st_ino);
-    f_info->mTime = ft_get_time((time_t)f_info->st.st_mtime);//crear funcion para cambiar a fecha standard
-    f_info->aTime = ft_get_time((time_t)f_info->st.st_atime); //crear funcion para cambiar a fecha standard
+    f_info->mTime = f_info->st.st_mtime;
+    f_info->aTime = f_info->st.st_atime;
     f_info->links = ft_itoa((int)f_info->st.st_nlink);
     f_info->perm  = ft_get_perm(f_info->st.st_mode);
     if (f_info->perm)
@@ -106,7 +106,6 @@ int ft_get_data_entry(char *path, t_info *f_info, struct dirent *entry, t_input_
     data->total += f_info->st.st_blocks;
     return (0);
 }
-
 
 DIR *open_dir(char *path, t_input_data *input)
 {

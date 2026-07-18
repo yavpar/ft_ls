@@ -1,7 +1,7 @@
 #include "data_structure.h"
 
 // preguntar a claude como introducir esta funcion limpiamente en 'get_data_dir()'
-void print_entry(t_list **new_dir, t_input_data *data)
+void print_entry(t_list **new_dir, t_input_data *data, char *path, int argc)
 {
     funct colunms[] = {
         print_col_inode,
@@ -18,6 +18,9 @@ void print_entry(t_list **new_dir, t_input_data *data)
     t_list *current;
     t_info *info;
     
+    if (argc > 3)
+        ft_printf("%s:\n", path);
+    ft_printf("total %d\n", data->total);
     current = *new_dir;
     while (current)
     {

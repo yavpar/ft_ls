@@ -4,28 +4,28 @@
 /*      FOR PARSING         */
 /************************** */
 
-static void print_parse(t_input_data *input)
-{
-    ft_printf("programa: %s\n", PROG_NAME);
-    ft_printf("flags: ");
-    if (input->is_flag)
-        ft_printf("%s\n", input->_flags);
-    else
-        ft_printf("No Flags\n");
-    ft_printf("file(s): ");
-    if (input->_paths)
-    {
-        int i = 0;
-        while (input->_paths[i])
-        {
-            ft_printf("%s ", input->_paths[i]);
-            i++;
-        }
-        ft_printf("\n\n\n");
-    }
-    else
-        ft_printf(".\n\n\n");
-}
+// static void print_parse(t_input_data *input)
+// {
+//     ft_printf("programa: %s\n", PROG_NAME);
+//     ft_printf("flags: ");
+//     if (input->is_flag)
+//         ft_printf("%s\n", input->_flags);
+//     else
+//         ft_printf("No Flags\n");
+//     ft_printf("file(s): ");
+//     if (input->_paths)
+//     {
+//         int i = 0;
+//         while (input->_paths[i])
+//         {
+//             ft_printf("%s ", input->_paths[i]);
+//             i++;
+//         }
+//         ft_printf("\n\n\n");
+//     }
+//     else
+//         ft_printf(".\n\n\n");
+// }
 
 static void setflag(char flag, int *_flag, t_input_data *input)
 {
@@ -127,6 +127,6 @@ int parse_input(char **av, t_input_data *input)
     if (input->is_error) 
         return (TRUE);
     input->_paths = ft_split_arg(input->_root_paths, ':');
-    print_parse(input);
+    //print_parse(input);
     return (FALSE);
 }

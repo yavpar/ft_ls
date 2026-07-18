@@ -42,7 +42,7 @@ int list_dir(char *path, t_input_data *input, int argc)
     t_list *new_dir = NULL;
     input->total = 0;
     if (get_data_dir(&new_dir, path, input) == 0)
-        print_entry(&new_dir, input);//print_data_dir(&new_dir, argc, path);
+        print_entry(&new_dir, input, path, argc);//print_data_dir(&new_dir, argc, path);
     if (input->is_R && new_dir && ft_has_dir(&new_dir))
         ls_recursion(&new_dir, input, argc);
     ft_lstclear(&new_dir, free);
