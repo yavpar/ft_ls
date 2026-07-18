@@ -120,7 +120,7 @@ DIR *open_dir(char *path, t_input_data *input)
     dir = opendir(path);
     if (!dir)
     {
-        ft_printf("%s:\n", path);
+        //ft_printf("%s:\n", path);
         ft_printf("total %d\n", input->total);
         opendir_error(path, errno);
         return (NULL);

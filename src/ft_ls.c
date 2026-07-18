@@ -47,7 +47,7 @@ int list_dir(char *path, t_input_data *input, int argc)
     if (get_data_dir(&new_dir, path, input) == 0)
         print_entry(&new_dir, input, path, argc);
     if (input->is_R && new_dir && ft_has_dir(&new_dir))
-        ls_recursion(&new_dir, input, 4);
+        ls_recursion(&new_dir, input, argc);
     ft_lstclear(&new_dir, free);
     return (0);
 }
@@ -60,11 +60,15 @@ void ft_ls(t_input_data *input, int argc)
     i = 0;
     path = input->_paths;
     if (!input->_paths)
+    {
+        input->print_count = 0;
         list_dir(".", input, argc);
+    }
     else
     {
         while (path[i])
         {
+            input->print_count = i;
             list_dir(path[i], input, argc);
             i++;
         }

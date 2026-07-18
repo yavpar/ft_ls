@@ -30,6 +30,7 @@ typedef struct s_input_data
     int links_width;
     int linkpath_width;
     int is_flag;
+    int print_count;
     char *_root_paths;
     char **_paths;
     char _flags[12];
@@ -54,7 +55,6 @@ typedef struct s_info
     char *link_target;
     char *date;
     char *size;
-    int total_info;
 }       t_info;
 
 /*      parse                           */

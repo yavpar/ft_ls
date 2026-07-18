@@ -18,9 +18,12 @@ void print_entry(t_list **new_dir, t_input_data *data, char *path, int argc)
     t_list *current;
     t_info *info;
     
-    if (argc > 3)
+    // BUSCAR LA MANERA DE CONTAR LOS DIRECTORIOS
+    // IMPRESOS Y NO IMPRIMER EL PATH DEL PRIMERO
+    if (argc > 3 || (data->is_R && data->print_count != 0))
         ft_printf("%s:\n", path);
     ft_printf("total %d\n", data->total);
+    data->print_count++;
     current = *new_dir;
     while (current)
     {
