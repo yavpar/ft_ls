@@ -102,7 +102,6 @@ int ft_get_data_entry(char *path, t_info *f_info, struct dirent *entry, t_input_
     else
         f_info->size = ft_itoa((int)f_info->st.st_size);
     ft_set_width(f_info, data);
-    f_info->total_info = f_info->st.st_blocks;
     data->total += f_info->st.st_blocks;
     return (0);
 }
@@ -159,7 +158,7 @@ int get_data_dir(t_list **lst_dir, char *path, t_input_data *input)
         return (1);
     while ((entry = readdir(dir)) != NULL)
     {
-        if (ft_strncmp(entry->d_name, ".", 2) == 0 || ft_strncmp(entry->d_name, "..", 3) == 0)
+        if (!input->is_a && entry->d_name[0]  == '.')
             continue ;
         t_info *file_info = ft_calloc(1, sizeof(t_info));
         if (!file_info)
