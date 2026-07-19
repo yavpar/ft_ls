@@ -4,7 +4,7 @@ void print_col_link(t_info *entry, t_input_data *data)
 {
     if (entry->name[0] == '.')
     {
-        if (data->is_l && data->is_a)
+        if (data->is_l && data->is_a && entry->links)
         {
             print_width(data->links_width, entry->links);
             ft_printf("%s ", entry->links);
@@ -12,7 +12,10 @@ void print_col_link(t_info *entry, t_input_data *data)
     }
     else
     {
-        print_width(data->links_width, entry->links);
-        ft_printf("%s ", entry->links);
+        if (entry->links)
+        {
+            print_width(data->links_width, entry->links);
+            ft_printf("%s ", entry->links);
+        }
     }
 }

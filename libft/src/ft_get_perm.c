@@ -23,6 +23,12 @@ char    *ft_get_perm(mode_t mode)
     if (mode & S_IROTH)         perms[7] = 'r';
     if (mode & S_IWOTH)         perms[8] = 'w';
     if (mode & S_IXOTH)         perms[9] = 'x';
+    if (mode & S_ISUID)
+        perms[3] = (mode & S_IXUSR) ? 's' : 'S';
+    if (mode & S_ISGID)
+        perms[6] = (mode & S_IXGRP) ? 's' : 'S';
+    if (mode & S_ISVTX)
+        perms[9] = (mode & S_IXOTH) ? 't' : 'T';
 
     return (perms);
 }

@@ -29,6 +29,10 @@
 #include <pwd.h>// getowner
 #include <grp.h> // getgroup
 #include <dirent.h> // opendir() readdir()
+#include <sys/acl.h>
+#ifdef __linux__
+# include <acl/libacl.h>
+#endif
 /*		ft_ls		*/
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 1

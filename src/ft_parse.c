@@ -54,15 +54,22 @@ static void addFlag2(char *token, t_input_data *input)
             setflag('h', &input->is_h, input);
         else if (*token == 't')
             setflag('t', &input->is_t, input);
+        else if (*token == 'G')
+            setflag('G', &input->is_G, input);
         else 
         {
-            input->_strrno = ft_strnjoin(3, "ft_ls: invalid option -- ", token, "\nUsage: ft_ls [-lrtR] [file ...]\n");
+            input->_strrno = ft_strnjoin(3, "ft_ls: invalid option -- ", token, "\nUsage: ft_ls [-lrtR] [file ...]\n");// agregar udfgGhi para BONUS
             input->is_error = TRUE;
         }
 }
 
 static void addFlag(char *token, t_input_data *input)
 {
+    if (*token == '\0')
+    {
+        input->_strrno = ft_strnjoin(3, "ft_ls: invalid option -- ", token, "\nUsage: ft_ls -l[rtR] [file ...]\n");// agregar udfgGhi para BONUS
+        input->is_error = TRUE;
+    }
     while (*token && input->is_error == FALSE)
     {
         if (*token == 'l') 
@@ -91,6 +98,11 @@ static int addDir(char *token, t_input_data *input)
     //struct stat file_info;
     char        *temp;
 
+    if (input->is_flag == FALSE)
+    {
+        input->_strrno = ft_strnjoin(3, "ft_ls: invalid option -- ", token, "\nUsage: ft_ls -l[rtR] [file ...]\n");// agregar udfgGhi para BONUS
+        input->is_error = TRUE;
+    }
     if (!input->_root_paths)
         input->_root_paths = ft_strjoin("", token);
     else

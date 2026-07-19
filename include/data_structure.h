@@ -35,6 +35,7 @@ typedef struct s_input_data
     char **_paths;
     char _flags[12];
     char *_strrno;
+    struct stat st;
 }       t_input_data;
 
 typedef struct s_info
@@ -65,6 +66,8 @@ void    ft_ls(t_input_data *input, int argc);
 
 /*      ft_list_dir.c                  */
 int     get_data_dir(t_list **lst_dir, char *path, t_input_data *input);
+int     ft_get_data_entry(char *path, t_info *f_info, char *name, t_input_data *data);
+int     sort_struct(t_list **dir, t_list *data, t_input_data *input);
 
 /*      width calculator                */
 void    ft_set_width(t_info *f_info, t_input_data *data);
@@ -96,6 +99,7 @@ void    print_col_link_path(t_info *entry, t_input_data *data);
 /*      ft_print.c                      */
 void    print_entry(t_list **new_dir, t_input_data *data, char *path, int argc);
 void    print_width(int width_max, char *str);
+void    print_files(t_list  **files, t_input_data *input);
 
 /*      CLEANER                         */
 void	syscall_error(char *s, int _errno);

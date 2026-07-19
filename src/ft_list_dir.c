@@ -1,7 +1,7 @@
 #include "data_structure.h"
 
 // ordena 'data' en 'dir' con respecto a los flags en input
-int sort_data_dir(t_list **dir, t_list *data, t_input_data *input)
+int sort_struct(t_list **dir, t_list *data, t_input_data *input)
 {
     int pos;
     int (*cmp)(void *, void *);
@@ -81,10 +81,10 @@ void ft_set_width(t_info *f_info, t_input_data *data)
     ft_set_width2(f_info, data);
 }
 
-int ft_get_data_entry(char *path, t_info *f_info, struct dirent *entry, t_input_data *data)
+int ft_get_data_entry(char *path, t_info *f_info, char *name, t_input_data *data)
 {
     f_info->path  = ft_strdup(path);
-    f_info->name  = ft_strdup(entry->d_name);
+    f_info->name  = ft_strdup(name);
     f_info->inode = ft_ulltoa((unsigned long long)f_info->st.st_ino);
     f_info->mTime = f_info->st.st_mtime;
     f_info->aTime = f_info->st.st_atime;
@@ -106,42 +106,40 @@ int ft_get_data_entry(char *path, t_info *f_info, struct dirent *entry, t_input_
     return (0);
 }
 
+//reutilizar esta funcion y agregar condicion cuando sea un directorio
+// if (S_ISDIR) OK se llama a dir 
 DIR *open_dir(char *path, t_input_data *input)
 {
     DIR *dir;
-    struct stat st;
 
-    if (lstat(path, &st) != 0)
+    if (S_ISDIR(input->st.st_mode))
     {
-        opendir_error(path, errno);
-        return (NULL);
-    }
-    input->total = st.st_blocks;
-    dir = opendir(path);
-    if (!dir)
-    {
-        //ft_printf("%s:\n", path);
-        ft_printf("total %d\n", input->total);
-        opendir_error(path, errno);
-        return (NULL);
+        input->total = input->st.st_blocks;
+        dir = opendir(path);
+        if (!dir)
+        {
+            ft_printf("total %d\n", input->total);
+            opendir_error(path, errno);
+            return (NULL);
+        }
     }
     return(dir);
 }
 
-int read_entry(t_info *file_info, struct dirent *entry, t_input_data *input, char *path)
+int read_entry(t_info *file_info, char *name, t_input_data *input, char *path)
 {
     char *new_path;
 
-    new_path = ft_join_path(path, entry->d_name);
+    new_path = ft_join_path(path, name);
     if (!new_path)
         return (0);
     if (lstat(new_path, &file_info->st))
     {
-        free(path);
         opendir_error(path, errno);
+        free(path);
         return (0);
     }
-    ft_get_data_entry(new_path, file_info, entry, input);
+    ft_get_data_entry(new_path, file_info, name, input);
     free(new_path);
     return (1);
 }
@@ -152,6 +150,8 @@ int get_data_dir(t_list **lst_dir, char *path, t_input_data *input)
 {
     DIR *dir;
     struct dirent *entry;
+    t_info *file_info;
+    t_list *target;
 
     dir = open_dir(path, input);
     if (!dir)
@@ -160,15 +160,11 @@ int get_data_dir(t_list **lst_dir, char *path, t_input_data *input)
     {
         if (!input->is_a && entry->d_name[0]  == '.')
             continue ;
-        t_info *file_info = ft_calloc(1, sizeof(t_info));
-        if (!file_info)
-           return (err_in_readdir(NULL, NULL, lst_dir, dir));
-        t_list *target = ft_lstnew(file_info);
-        if (!target)
-           return (err_in_readdir(file_info, NULL, lst_dir, dir));
-        if (read_entry(file_info, entry, input, path) == 0)
+        if (alloc_structs(file_info, target) == 0)
+            return (1);
+        if (read_entry(file_info, entry->d_name, input, path) == 0)
            return (err_in_readdir(file_info, target, lst_dir, dir));
-        sort_data_dir(lst_dir, target, input);
+        sort_struct(lst_dir, target, input);
     }
     closedir(dir);
     return (0);
