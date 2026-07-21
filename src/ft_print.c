@@ -3,15 +3,14 @@
 // preguntar a claude como introducir esta funcion limpiamente en 'get_data_dir()'
 void print_entry(t_list **new_dir, t_input_data *data, char *path, int argc)
 {
-    funct colunms[] = {print_col_inode, print_col_perm, print_col_link,\
-        print_col_owner, print_col_group, print_col_size, print_col_date,\
-        print_col_name,\
-        NULL };
     int i;
     t_list *current;
     t_info *info;
-    
-    if (argc > 3 || data->is_R || data->print_count != 0)
+    funct colunms[] = {print_col_inode, print_col_perm, print_col_link,\
+        print_col_owner, print_col_group, print_col_size, print_col_date,\
+        print_col_name, NULL };
+
+    if (path != NULL && (argc > 3 || data->is_R || data->print_count != 0))
         ft_printf("%s:\n", path);
     if (path != NULL)
        ft_printf("total %d\n", data->total/2);
@@ -42,7 +41,16 @@ void print_width(int width_max, char *str)
     }
 }
 
-void print_files(t_list  **files, t_input_data *input)
+void print_directory(t_list **dirs, t_list **files, t_input_data *input)
 {
-
+    if (dirs && *dirs)
+    {
+        print_entry(dirs, input, NULL, 0);
+        ft_lstclear(dirs, free);
+    }
+    if (files && *dirs)
+    {
+        print_entry(files, input, NULL, 0); 
+        ft_lstclear(files, free);
+    }
 }

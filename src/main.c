@@ -1,7 +1,18 @@
 #include "data_structure.h"
 
+void reset_width(t_input_data *input)
+{
+    input->inode_width = 0;
+    input->owner_width = 0;
+    input->group_width = 0;
+    input->size_width = 0;
+    input->links_width = 0;
+    input->linkpath_width = 0;  
+}
+
 static void clean_input_struct(t_input_data *input)
 {
+    reset_width(input);
     input->is_r = 0;
     input->is_R = 0;
     input->is_u = 0;
@@ -16,12 +27,6 @@ static void clean_input_struct(t_input_data *input)
     input->is_f = 0;
     input->is_error = 0;
     input->total = 0; 
-    input->inode_width = 0;
-    input->owner_width = 0;
-    input->group_width = 0;
-    input->size_width = 0;
-    input->links_width = 0;
-    input->linkpath_width = 0;
     input->is_flag = 0;
     input->_root_paths = NULL;
     input->_paths = NULL;

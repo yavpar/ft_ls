@@ -59,7 +59,8 @@ static void ft_set_width2(t_info *f_info, t_input_data *data)
 void ft_set_width(t_info *f_info, t_input_data *data)
 {
     int len;
-
+    if (data->is_a == 0 && (f_info->name[0] == '.'))
+        return;
     if (f_info->inode)
     {
         len = (int)ft_strlen(f_info->inode);
@@ -110,18 +111,15 @@ int ft_get_data_entry(char *path, t_info *f_info, char *name, t_input_data *data
 // if (S_ISDIR) OK se llama a dir 
 DIR *open_dir(char *path, t_input_data *input)
 {
-    DIR *dir;
+    DIR *dir = NULL;
 
-    if (S_ISDIR(input->st.st_mode))
+    input->total = input->st.st_blocks;
+    dir = opendir(path);
+    if (!dir)
     {
-        input->total = input->st.st_blocks;
-        dir = opendir(path);
-        if (!dir)
-        {
-            ft_printf("total %d\n", input->total);
-            opendir_error(path, errno);
-            return (NULL);
-        }
+        ft_printf("total %d\n", input->total);
+        opendir_error(path, errno);
+        return (NULL);
     }
     return(dir);
 }
@@ -158,9 +156,10 @@ int get_data_dir(t_list **lst_dir, char *path, t_input_data *input)
         return (1);
     while ((entry = readdir(dir)) != NULL)
     {
-        if (!input->is_a && entry->d_name[0]  == '.')
+        if (!input->is_a && (ft_strncmp(entry->d_name, ".", 2) == 0 ||
+            ft_strncmp(entry->d_name, "..", 3) == 0))
             continue ;
-        if (alloc_structs(file_info, target) == 0)
+        if (alloc_structs(&file_info, &target) == 0)
             return (1);
         if (read_entry(file_info, entry->d_name, input, path) == 0)
            return (err_in_readdir(file_info, target, lst_dir, dir));

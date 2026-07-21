@@ -44,8 +44,10 @@ int list_dir(char *path, t_input_data *input, int argc)
 {
     t_list *new_dir = NULL;
     input->total = 0;
+    reset_width(input);
     get_data_dir(&new_dir, path, input);
-        print_entry(&new_dir, input, path, argc);
+    print_entry(&new_dir, input, path, argc);
+    reset_width(input);
     if (input->is_R && new_dir && ft_has_dir(&new_dir))
         ls_recursion(&new_dir, input, argc);
    ft_lstclear(&new_dir, free);
@@ -62,6 +64,8 @@ int mystat(char *path, t_input_data *input)
     return (1);
 }
 
+// aloca memoria para la estrucura y un nodo de la lista
+// si hay error del kernel libera y sale
 int alloc_structs(t_info **file_info, t_list **target)
 {
     *file_info = ft_calloc(1, sizeof(t_info));
@@ -76,6 +80,11 @@ int alloc_structs(t_info **file_info, t_list **target)
     return (1);
 }
 
+// recorre la lista de argumentos 
+// detecta si es un file o directory
+// si es un file recupera la info y guarda el resultado en files
+// si es un directory guarda la info en dirs
+// las listas ya estan ordenadas con respecto a los flags 
 int sort_arguments(char *argument, t_list **files, t_list **dirs, t_input_data *input)
 {
     t_list *target;
@@ -87,7 +96,7 @@ int sort_arguments(char *argument, t_list **files, t_list **dirs, t_input_data *
         return (2);
     info->st = input->st;
     ft_get_data_entry(argument, info, argument, input);
-    if (S_ISDIR(info->st.st_mode) && !input->is_d)
+    if (S_ISDIR(info->st.st_mode))// verificar flag -d ?
         sort_struct(dirs, target, input);
     else
         sort_struct(files, target, input);
@@ -108,6 +117,26 @@ void print_directories(t_list **dirs, t_input_data *input, int argc)
     }
 }
 
+void print_lists(t_list *files, t_list *dirs, t_input_data *input, int argc )
+{
+    // para bono si flag -d se imprimen primero los dirs y despues files
+    if (input->is_d)
+    {
+        print_directory(&dirs, &files, input);
+        return ;
+    }
+    if (files)
+    {
+        print_entry(&files, input, NULL, 0);
+        ft_lstclear(&files, free);
+    }
+    if (dirs)
+    {
+        print_directories(&dirs, input, argc);
+        ft_lstclear(&dirs, free);
+    }
+}
+
 void ft_ls(t_input_data *input, int argc)
 {
     t_list *files = NULL;
@@ -123,41 +152,9 @@ void ft_ls(t_input_data *input, int argc)
     i = 0;
     while (input->_paths[i])
     {
-        sort_arguments(input->_paths[i], &files, &dirs, input);
+        if (sort_arguments(input->_paths[i], &files, &dirs, input))
+            return ; 
         i++;
     }
-    if (files)
-    {
-        print_entry(&files, input, NULL, 0);
-        ft_lstclear(&files, free);
-    }
-    if (dirs)
-    {
-        print_directories(&dirs, input, argc);
-        ft_lstclear(&dirs, free);
-    }
-    
-}
-
-void ft_lss(t_input_data *input, int argc)
-{
-    int i;
-    char **path;
-
-    i = 0;
-    path = input->_paths;
-    if (!input->_paths)
-    {
-        input->print_count = 0;
-        list_dir(".", input, argc);
-    }
-    else
-    {
-        while (path[i])
-        {
-            input->print_count = i;
-            list_dir(path[i], input, argc);
-            i++;
-        }
-    }
+    print_lists(files, dirs, input, argc);
 }

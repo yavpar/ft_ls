@@ -60,9 +60,11 @@ typedef struct s_info
 
 /*      parse                           */
 int     parse_input(char **av, t_input_data *input);
+void    reset_width(t_input_data *input);
 
 /*      ft_ls.c                         */
 void    ft_ls(t_input_data *input, int argc);
+int     alloc_structs(t_info **file_info, t_list **target);
 
 /*      ft_list_dir.c                  */
 int     get_data_dir(t_list **lst_dir, char *path, t_input_data *input);
@@ -100,11 +102,12 @@ void    print_col_link_path(t_info *entry, t_input_data *data);
 void    print_entry(t_list **new_dir, t_input_data *data, char *path, int argc);
 void    print_width(int width_max, char *str);
 void    print_files(t_list  **files, t_input_data *input);
+void    print_directories(t_list **dirs, t_input_data *input, int argc);
+void    print_directory(t_list **dirs, t_list **files, t_input_data *input);
 
-/*      CLEANER                         */
 void	syscall_error(char *s, int _errno);
 void    opendir_error(char *path, int _errno);
-void    alloc_free(t_list **dir, t_input_data *data);
+void    alloc_free(t_list **dir, t_list **files, t_input_data *input);
 void    free_data(t_input_data *input);
 int     err_in_readdir(t_info *f_info, t_list *target, t_list **lst_dir, DIR *dir );
 

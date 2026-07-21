@@ -27,7 +27,7 @@ int err_in_readdir(t_info *f_info, t_list *target, t_list **lst_dir, DIR *dir )
         free(f_info);
     if (target)
         free(target);
-    alloc_free(lst_dir, NULL);
+    alloc_free(lst_dir, NULL, NULL);
     closedir(dir);
     return (1);
 }
@@ -46,25 +46,29 @@ void free_data(t_input_data *input)
         free(input->_strrno);
         input->_strrno = NULL;
     }
-
 }
 
-void    alloc_free(t_list **dir, t_input_data *data)
+void clear_list(t_list **list)
+{
+    t_info *i;
+    t_list *current = *list;
+    while (current)
+    {
+        i = (t_info *)current->content;
+        ft_freenstr(3, i->path, i->inode, i->perm);
+        ft_freenstr(3, i->links, i->owner, i->group);
+        ft_freenstr(3, i->name, i->link_target, i->date);
+        current = current->next;
+    }
+        ft_lstclear(list, free);  
+}
+
+void    alloc_free(t_list **dir, t_list **files, t_input_data *input)
 {
     if (dir || *dir)
-    {
-        t_info *i;
-        t_list *current = *dir;
-        while (current)
-        {
-            i = current->content;
-            ft_freenstr(3, i->path, i->inode, i->perm);
-            ft_freenstr(3, i->links, i->owner, i->group);
-            ft_freenstr(3, i->name, i->link_target, i->date);
-            current = current->next;
-        }
-        ft_lstclear(dir, free);
-    }
-    if (data)
-        free_data(data);
+        clear_list(dir);
+    if (files || *files)
+        clear_list(files);
+    if (input)
+        free_data(input);
 }
