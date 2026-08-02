@@ -8,6 +8,7 @@ void reset_width(t_input_data *input)
     input->size_width = 0;
     input->links_width = 0;
     input->linkpath_width = 0;  
+    input->total = 0;
 }
 
 static void clean_input_struct(t_input_data *input)

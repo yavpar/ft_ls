@@ -154,10 +154,10 @@ int get_data_dir(t_list **lst_dir, char *path, t_input_data *input)
     dir = open_dir(path, input);
     if (!dir)
         return (1);
+    input->total = 0;
     while ((entry = readdir(dir)) != NULL)
     {
-        if (!input->is_a && (ft_strncmp(entry->d_name, ".", 2) == 0 ||
-            ft_strncmp(entry->d_name, "..", 3) == 0))
+        if (!input->is_a && entry->d_name[0] == '.')
             continue ;
         if (alloc_structs(&file_info, &target) == 0)
             return (1);

@@ -30,7 +30,7 @@ char *ft_lltoa(long long n)
     nbr = n;
     if (nbr > 0)
         nbr = -nbr;
-    while (len < -1)
+    while (len > -1)
     {
         ret[len--] = '0' - (nbr % 10);
         nbr /= 10;

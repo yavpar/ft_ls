@@ -120,11 +120,11 @@ void print_directories(t_list **dirs, t_input_data *input, int argc)
 void print_lists(t_list *files, t_list *dirs, t_input_data *input, int argc )
 {
     // para bono si flag -d se imprimen primero los dirs y despues files
-    if (input->is_d)
-    {
-        print_directory(&dirs, &files, input);
-        return ;
-    }
+    // if (input->is_d)
+    // {
+    //     print_directory(&dirs, &files, input);
+    //     return ;
+    // }
     if (files)
     {
         print_entry(&files, input, NULL, 0);

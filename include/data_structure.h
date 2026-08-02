@@ -3,7 +3,7 @@
 
 #include "libft.h" 
 
-#define PROG_NAME "ft_ls"
+#define PROG_NAME "ls"
 #define FALSE 0
 #define TRUE 1
 
