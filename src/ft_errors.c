@@ -1,17 +1,6 @@
 #include "data_structure.h"
 
-void	syscall_error(char *s, int _errno)
-{
-	ft_putstr_fd(PROG_NAME, STDERR_FILENO);
-	ft_putstr_fd(": ", STDERR_FILENO);
-	ft_putstr_fd(s, STDERR_FILENO);
-	ft_putstr_fd(": ", STDERR_FILENO);
-	ft_putstr_fd(strerror(_errno), STDERR_FILENO);
-	ft_putstr_fd("\n", STDERR_FILENO);
-    exit(_errno);
-}
-
-void opendir_error(char *path, int _errno)
+void    opendir_error(char *path, int _errno)
 {
    	ft_putstr_fd(PROG_NAME, STDERR_FILENO);
 	ft_putstr_fd(": ", STDERR_FILENO);
@@ -21,7 +10,7 @@ void opendir_error(char *path, int _errno)
 	ft_putstr_fd("\n", STDERR_FILENO); 
 }
 
-int err_in_readdir(t_info *f_info, t_list *target, t_list **lst_dir, DIR *dir )
+int     err_in_readdir(t_info *f_info, t_list *target, t_list **lst_dir, DIR *dir )
 {
     if (f_info)
         free(f_info);
@@ -32,7 +21,7 @@ int err_in_readdir(t_info *f_info, t_list *target, t_list **lst_dir, DIR *dir )
     return (1);
 }
 
-void free_data(t_input_data *input)
+void    free_data(t_input_data *input)
 {
     if (input->_root_paths)
     {
@@ -48,7 +37,7 @@ void free_data(t_input_data *input)
     }
 }
 
-void clear_list(t_list **list)
+void    clear_list(t_list **list)
 {
     t_info *i;
     t_list *current = *list;

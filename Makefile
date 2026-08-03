@@ -5,7 +5,7 @@ OBJ_DIR = ./obj
 INCLUDE = ./include
 LIBFT_PATH = ./libft
 # Source files
-MAIN_FILE =			main.c
+#MAIN_FILE =			main.c
 # Compiler and Flags
 CC = gcc
 CFLAGS = -Wall -Wextra -Werror -O1 -g3 
@@ -29,7 +29,6 @@ SRC_FILES =	main \
 			ft_ls \
 			ft_errors \
 			ft_list_dir \
-			ft_cmp_functor \
 			ft_print \
 			ft_print_name \
 			ft_print_size \
@@ -38,7 +37,12 @@ SRC_FILES =	main \
 			ft_print_inode \
 			ft_print_link \
 			ft_print_perm \
-			ft_print_owner
+			ft_print_owner \
+			ft_utils_ls \
+			ft_cmp_name \
+			ft_cmp_aTime \
+			ft_cmp_mTime
+
 #ft_utils_info 
 SRC = $(addprefix $(SRC_DIR)/, $(addsuffix .c, $(SRC_FILES)))
 OBJ = $(addprefix $(OBJ_DIR)/, $(addsuffix .o, $(SRC_FILES)))

@@ -58,7 +58,7 @@ static void addFlag2(char *token, t_input_data *input)
             setflag('G', &input->is_G, input);
         else 
         {
-            input->_strrno = ft_strnjoin(3, "ft_ls: invalid option -- ", token, "\nUsage: ft_ls [-lrtR] [file ...]\n");// agregar udfgGhi para BONUS
+            input->_strrno = ft_strnjoin(3, "ft_ls: invalid option -- ", token, "\nUsage: ft_ls [-lrtR] [file ...]\n");
             input->is_error = TRUE;
         }
 }
@@ -67,7 +67,7 @@ static void addFlag(char *token, t_input_data *input)
 {
     if (*token == '\0')
     {
-        input->_strrno = ft_strnjoin(3, "ft_ls: invalid option -- ", token, "\nUsage: ft_ls -l[rtR] [file ...]\n");// agregar udfgGhi para BONUS
+        input->_strrno = ft_strnjoin(3, "ft_ls: invalid option -- ", token, "\nUsage: ft_ls -l[rtR] [file ...]\n");
         input->is_error = TRUE;
     }
     while (*token && input->is_error == FALSE)

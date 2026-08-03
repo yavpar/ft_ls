@@ -37,16 +37,6 @@ int list_dir(char *path, t_input_data *input, int argc)
     return (0);
 }
 
-int mystat(char *path, t_input_data *input)
-{
-    if (lstat(path, &input->st) != 0)
-    {
-        opendir_error(path, errno);
-        return (0);
-    }
-    return (1);
-}
-
 // aloca memoria para la estrucura y un nodo de la lista
 // si hay error del kernel libera y sale
 int alloc_structs(t_info **file_info, t_list **target)
@@ -84,40 +74,6 @@ int sort_arguments(char *argument, t_list **files, t_list **dirs, t_input_data *
     else
         sort_struct(files, target, input);
     return (0);
-}
-
-void print_directories(t_list **dirs, t_input_data *input, int argc)
-{
-    t_list *current;
-    t_info *i;
-
-    current = *dirs;
-    while (current)
-    {
-        i = (t_info *)current->content;
-        list_dir(i->path, input, argc);
-        current = current->next;
-    }
-}
-
-void print_lists(t_list *files, t_list *dirs, t_input_data *input, int argc )
-{
-    // para bono si flag -d se imprimen primero los dirs y despues files
-    // if (input->is_d)
-    // {
-    //     print_directory(&dirs, &files, input);
-    //     return ;
-    // }
-    if (files)
-    {
-        print_entry(&files, input, NULL, 0);
-        clear_list(&files);
-    }
-    if (dirs)
-    {
-        print_directories(&dirs, input, argc);
-        clear_list(&dirs);
-    }
 }
 
 void ft_ls(t_input_data *input, int argc)

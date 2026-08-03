@@ -97,7 +97,11 @@ void    print_col_name(t_info *entry, t_input_data *data);
 void    print_col_link_path(t_info *entry, t_input_data *data);
 
 /*      UTILS INFO                      */
-/*      ft_utils_info.c                 */
+/*      ft_utils_ls.c                 */
+void    print_lists(t_list *files, t_list *dirs, t_input_data *input, int argc);
+int     mystat(char *path, t_input_data *input);
+void    print_directories(t_list **dirs, t_input_data *input, int argc);
+
 //void    print_data_dir(t_list **dir, int argc, char *path);
 
 /*      ft_print.c                      */
@@ -107,7 +111,6 @@ void    print_files(t_list  **files, t_input_data *input);
 void    print_directories(t_list **dirs, t_input_data *input, int argc);
 void    print_directory(t_list **dirs, t_list **files, t_input_data *input);
 
-void	syscall_error(char *s, int _errno);
 void    opendir_error(char *path, int _errno);
 void    alloc_free(t_list **dir, t_list **files, t_input_data *input);
 void    free_data(t_input_data *input);
