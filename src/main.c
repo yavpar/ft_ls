@@ -27,7 +27,10 @@ static void clean_input_struct(t_input_data *input)
     input->is_i = 0;
     input->is_f = 0;
     input->is_error = 0;
+    input->has_dir = FALSE;
     input->is_flag = 0;
+    input->print_count = 0;
+    ft_memset(input->_flags, 0, 12);
     input->_root_paths = NULL;
     input->_paths = NULL;
     input->_strrno = NULL;

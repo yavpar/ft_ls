@@ -93,6 +93,8 @@ int ft_get_data_entry(char *path, t_info *f_info, char *name, t_input_data *data
     f_info->perm  = ft_get_perm(f_info->st.st_mode);
     if (f_info->perm)
         f_info->type = f_info->perm[0];
+    if (!data->has_dir && f_info->type == 'd')
+        data->has_dir = TRUE;
     f_info->has_xattr = ft_has_xattr(path);
     f_info->has_acl = ft_has_acl(path);
     f_info->owner = ft_get_owner(f_info->st.st_uid);
@@ -155,6 +157,7 @@ int get_data_dir(t_list **lst_dir, char *path, t_input_data *input)
     if (!dir)
         return (1);
     input->total = 0;
+    input->has_dir = FALSE;
     while ((entry = readdir(dir)) != NULL)
     {
         if (!input->is_a && entry->d_name[0] == '.')

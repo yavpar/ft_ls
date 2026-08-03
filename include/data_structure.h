@@ -22,6 +22,7 @@ typedef struct s_input_data
     int is_i;
     int is_f;
     int is_error;
+    int has_dir;
     int total;
     int inode_width;
     int owner_width;
@@ -65,6 +66,7 @@ void    reset_width(t_input_data *input);
 /*      ft_ls.c                         */
 void    ft_ls(t_input_data *input, int argc);
 int     alloc_structs(t_info **file_info, t_list **target);
+int     list_dir(char *path, t_input_data *input, int argc);
 
 /*      ft_list_dir.c                  */
 int     get_data_dir(t_list **lst_dir, char *path, t_input_data *input);
@@ -110,5 +112,5 @@ void    opendir_error(char *path, int _errno);
 void    alloc_free(t_list **dir, t_list **files, t_input_data *input);
 void    free_data(t_input_data *input);
 int     err_in_readdir(t_info *f_info, t_list *target, t_list **lst_dir, DIR *dir );
-
+void    clear_list(t_list **list);
 #endif

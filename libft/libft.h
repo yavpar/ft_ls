@@ -109,6 +109,7 @@ void				ft_striteri(char *s, void (*f)(unsigned int, char *));
 int					ft_wc(char *s);
 int					str_in_str(char *src, char *str);
 void				print_err(int n, char *s, ...);
+void				*ft_memset(void *s, int c, size_t n);
 
 /*	FOR PRINTF: to print %[+#' '][csdiuXxp]		*/
 typedef struct s_flags

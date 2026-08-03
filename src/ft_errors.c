@@ -52,23 +52,26 @@ void clear_list(t_list **list)
 {
     t_info *i;
     t_list *current = *list;
+
+    if (list == NULL || *list == NULL)
+        return ;
     while (current)
     {
         i = (t_info *)current->content;
-        ft_freenstr(3, i->path, i->inode, i->perm);
-        ft_freenstr(3, i->links, i->owner, i->group);
-        ft_freenstr(3, i->name, i->link_target, i->date);
+        ft_freenstr(4, i->path, i->inode, i->perm, i->size);
+        ft_freenstr(4, i->links, i->owner, i->group, i->has_xattr);
+        ft_freenstr(4, i->name, i->link_target, i->date, i->has_acl);
         current = current->next;
     }
-        ft_lstclear(list, free);  
+    ft_lstclear(list, free);  
 }
 
 void    alloc_free(t_list **dir, t_list **files, t_input_data *input)
 {
-    if (dir || *dir)
+    if (dir != NULL || *dir != NULL)
         clear_list(dir);
-    if (files || *files)
+    if (files != NULL || *files != NULL)
         clear_list(files);
-    if (input)
+    if (input != NULL)
         free_data(input);
 }

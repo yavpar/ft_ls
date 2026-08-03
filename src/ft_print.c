@@ -1,6 +1,6 @@
 #include "data_structure.h"
 
-void change_format(char *s)
+static void change_format(char *s)
 {
     int i;
     int j;
@@ -19,20 +19,8 @@ void change_format(char *s)
     s[j] = '\0';
 }
 
-void print_header(char path, t_input_data *data, int argc)
+static void print_header(char *path, t_input_data *data, int argc)
 {
-
-}
-
-void print_entry(t_list **new_dir, t_input_data *data, char *path, int argc)
-{
-    int i;
-    t_list *current;
-    t_info *info;
-    funct colunms[] = {print_col_inode, print_col_perm, print_col_link,\
-        print_col_owner, print_col_group, print_col_size, print_col_date,\
-        print_col_name, NULL };
-
     if (path != NULL && (argc > 3 || data->is_R || data->print_count != 0))
         ft_printf("%s:\n", path);
     if (path != NULL)
@@ -47,6 +35,18 @@ void print_entry(t_list **new_dir, t_input_data *data, char *path, int argc)
         else
             ft_printf("total %d\n", data->total / 2);
     }
+}
+
+void print_entry(t_list **new_dir, t_input_data *data, char *path, int argc)
+{
+    int i;
+    t_list *current;
+    t_info *info;
+    funct colunms[] = {print_col_inode, print_col_perm, print_col_link,\
+        print_col_owner, print_col_group, print_col_size, print_col_date,\
+        print_col_name, NULL };
+
+    print_header(path, data, argc);
     data->print_count++;
     current = *new_dir;
     while (current)

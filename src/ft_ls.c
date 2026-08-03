@@ -1,7 +1,5 @@
 #include "data_structure.h"
 
-int list_dir(char *path, t_input_data *input, int argc);
-
 void ls_recursion(t_list **oldNode, t_input_data *input, int argc)
 {
     t_list  *current;
@@ -50,7 +48,8 @@ int list_dir(char *path, t_input_data *input, int argc)
     reset_width(input);
     if (input->is_R && new_dir && ft_has_dir(&new_dir))
         ls_recursion(&new_dir, input, argc);
-   ft_lstclear(&new_dir, free);
+    clear_list(&new_dir);
+    ft_lstclear(&new_dir, free);
     return (0);
 }
 
@@ -157,4 +156,5 @@ void ft_ls(t_input_data *input, int argc)
         i++;
     }
     print_lists(files, dirs, input, argc);
+    alloc_free(&dirs, &files, input);
 }
