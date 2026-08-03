@@ -40,7 +40,7 @@ void free_data(t_input_data *input)
         input->_root_paths = NULL;
     }
     if (input->_paths)
-        freetab((void**)input->_paths, 0);
+        freetab((void**)input->_paths, -1);
     if (input->_strrno)
     {
         free(input->_strrno);
@@ -59,8 +59,8 @@ void clear_list(t_list **list)
     {
         i = (t_info *)current->content;
         ft_freenstr(4, i->path, i->inode, i->perm, i->size);
-        ft_freenstr(4, i->links, i->owner, i->group, i->has_xattr);
-        ft_freenstr(4, i->name, i->link_target, i->date, i->has_acl);
+        ft_freenstr(3, i->links, i->owner, i->group);
+        ft_freenstr(3, i->name, i->link_target, i->date);
         current = current->next;
     }
     ft_lstclear(list, free);  
@@ -68,9 +68,9 @@ void clear_list(t_list **list)
 
 void    alloc_free(t_list **dir, t_list **files, t_input_data *input)
 {
-    if (dir != NULL || *dir != NULL)
+    if (dir != NULL && *dir != NULL)
         clear_list(dir);
-    if (files != NULL || *files != NULL)
+    if (files != NULL && *files != NULL)
         clear_list(files);
     if (input != NULL)
         free_data(input);

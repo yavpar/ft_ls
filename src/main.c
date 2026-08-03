@@ -56,5 +56,6 @@ int main(int ac, char **av)
         return (2);
     }
     ft_ls(&_input, ac);
+    free_data(&_input);
     return (0);
 }

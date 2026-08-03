@@ -136,7 +136,7 @@ int read_entry(t_info *file_info, char *name, t_input_data *input, char *path)
     if (lstat(new_path, &file_info->st))
     {
         opendir_error(path, errno);
-        free(path);
+        free(new_path);
         return (0);
     }
     ft_get_data_entry(new_path, file_info, name, input);

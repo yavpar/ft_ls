@@ -46,7 +46,7 @@ int list_dir(char *path, t_input_data *input, int argc)
     get_data_dir(&new_dir, path, input);
     print_entry(&new_dir, input, path, argc);
     reset_width(input);
-    if (input->is_R && new_dir && ft_has_dir(&new_dir))
+    if (input->is_R && new_dir && input->has_dir)
         ls_recursion(&new_dir, input, argc);
     clear_list(&new_dir);
     ft_lstclear(&new_dir, free);
@@ -127,12 +127,12 @@ void print_lists(t_list *files, t_list *dirs, t_input_data *input, int argc )
     if (files)
     {
         print_entry(&files, input, NULL, 0);
-        ft_lstclear(&files, free);
+        clear_list(&files);
     }
     if (dirs)
     {
         print_directories(&dirs, input, argc);
-        ft_lstclear(&dirs, free);
+        clear_list(&dirs);
     }
 }
 
@@ -156,5 +156,5 @@ void ft_ls(t_input_data *input, int argc)
         i++;
     }
     print_lists(files, dirs, input, argc);
-    alloc_free(&dirs, &files, input);
+    //alloc_free(&dirs, &files, input);
 }
