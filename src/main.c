@@ -27,11 +27,10 @@ static void clean_input_struct(t_input_data *input)
     input->is_i = 0;
     input->is_f = 0;
     input->is_error = 0;
-    input->total = 0; 
     input->is_flag = 0;
     input->_root_paths = NULL;
     input->_paths = NULL;
-    input->_strrno = NULL;;
+    input->_strrno = NULL;
 }
 
 int main(int ac, char **av)

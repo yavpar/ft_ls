@@ -1,7 +1,5 @@
 #include "data_structure.h"
 
-// elimina ".0" antes de la letra: "124.0K" -> "124K"
-// modifica el string in-place, no realloca, no libera
 void change_format(char *s)
 {
     int i;
@@ -12,17 +10,20 @@ void change_format(char *s)
         i++;
     if (!s[i])
         return ;
-    // si el decimal es ".0", eliminarlo; si no, GNU lo mantiene
     if (s[i + 1] != '0')
         return ;
     j = i;
-    i += 2;               // saltar ".0"
-    while (s[i])          // desplazar el resto (la letra) sobre el punto
+    i += 2;
+    while (s[i])
         s[j++] = s[i++];
     s[j] = '\0';
 }
 
-// preguntar a claude como introducir esta funcion limpiamente en 'get_data_dir()'
+void print_header(char path, t_input_data *data, int argc)
+{
+
+}
+
 void print_entry(t_list **new_dir, t_input_data *data, char *path, int argc)
 {
     int i;
@@ -38,7 +39,7 @@ void print_entry(t_list **new_dir, t_input_data *data, char *path, int argc)
     {
         if (data->is_h)
         {
-            char *h = ft_size_human(data->total * 512);   // bloques → bytes
+            char *h = ft_size_human(data->total * 512);
             change_format(h);
             ft_printf("total %s\n", h);
             free(h);
