@@ -13,29 +13,11 @@ void ls_recursion(t_list **oldNode, t_input_data *input, int argc)
             && ft_strncmp(file_info->name, ".", 2) != 0
             && ft_strncmp(file_info->name, "..", 3) != 0)
         {
-            ft_printf("\n");
+            //ft_printf("\n");
             list_dir(file_info->path, input, argc);
         }
             current = current->next;
     }
-}
-
-int ft_has_dir(t_list **dir)
-{
-    t_list *current;
-    t_info *target;
-
-    current = *dir;
-    while (current)
-    {
-        target = (t_info *)current->content;
-        if (target->type == 'd'
-            && ft_strncmp(target->name, ".", 2) != 0
-            && ft_strncmp(target->name, "..", 3) != 0)
-            return (TRUE);
-        current = current->next;
-    }
-    return (FALSE);
 }
 
 int list_dir(char *path, t_input_data *input, int argc)
@@ -44,6 +26,8 @@ int list_dir(char *path, t_input_data *input, int argc)
     input->total = 0;
     reset_width(input);
     get_data_dir(&new_dir, path, input);
+    if (input->print_count != 0)
+        ft_printf("\n");
     print_entry(&new_dir, input, path, argc);
     reset_width(input);
     if (input->is_R && new_dir && input->has_dir)
