@@ -13,6 +13,7 @@
 #ifndef LIBFT_H
 # define LIBFT_H
 
+# include <sys/mman.h>
 # include <limits.h>
 # include <stddef.h>
 # include <stdio.h>
@@ -22,17 +23,12 @@
 # include <fcntl.h>
 /*		ft_ls		*/
 #include <sys/stat.h>
-#include <sys/acl.h>
 #include <sys/xattr.h>
 #include <errno.h>
 #include <string.h>
 #include <pwd.h>// getowner
 #include <grp.h> // getgroup
 #include <dirent.h> // opendir() readdir()
-#include <sys/acl.h>
-#ifdef __linux__
-# include <acl/libacl.h>
-#endif
 /*		ft_ls		*/
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 1
@@ -108,7 +104,7 @@ char				*ft_strmapi(char const *s, char (*f)(unsigned int, char));
 void				ft_striteri(char *s, void (*f)(unsigned int, char *));
 int					ft_wc(char *s);
 int					str_in_str(char *src, char *str);
-void				print_err(int n, char *s, ...);
+// void				print_err(int n, char *s, ...);
 void				*ft_memset(void *s, int c, size_t n);
 
 /*	FOR PRINTF: to print %[+#' '][csdiuXxp]		*/
@@ -144,7 +140,6 @@ time_t				ft_get_atime(struct stat st);
 time_t				ft_get_mtime(struct stat st);
 char				*ft_get_link(char *path);
 int					ft_has_xattr(char *path);
-int					ft_has_acl(char *path);
 char				*ft_size_human(off_t size);
 char				*ft_lltoa(long long n);
 char				*ft_ulltoa(unsigned long long n);

@@ -1,27 +1,25 @@
-#ifndef DATA_STRUCTURE_H
-#define DATA_STRUCTURE_H
+#ifndef FT_LS_H
+#define FT_LS_H
 
 #include "libft.h" 
 
 #define PROG_NAME "ls"
 #define FALSE 0
 #define TRUE 1
+#define ERR_PARAM "ft_ls: Error: not enough parameters\n"
+#define ERR_OPT "ft_ls: invalid option -- "
+#define ERR_USAGE "Usage: ft_ls [-lrtR] [file ...]\n"
 
 typedef struct s_input_data
 {
     int is_r;
     int is_R;
-    int is_u;
-    int is_d;
-    int is_g;
-    int is_G;
     int is_a;
     int is_t;
-    int is_h;
     int is_l;
-    int is_i;
-    int is_f;
     int is_error;
+    int exit_code;
+    int fatal;
     int has_dir;
     int total;
     int inode_width;
@@ -32,10 +30,10 @@ typedef struct s_input_data
     int linkpath_width;
     int is_flag;
     int print_count;
+    int dir_count;
     char *_root_paths;
     char **_paths;
     char _flags[12];
-    char *_strrno;
     struct stat st;
 }       t_input_data;
 
@@ -43,7 +41,6 @@ typedef struct s_info
 {
     struct stat st;
     int has_xattr;
-    int has_acl;
     time_t mTime;
     time_t aTime;
     char type;
@@ -83,6 +80,7 @@ int     cmp_atime_asc(void *a, void *b);
 int     cmp_atime_desc(void *a, void *b);
 int     cmp_mtime_asc(void *a, void *b);
 int     cmp_mtime_desc(void *a, void *b);
+int     cmp_str(char *a, char *b);
 
 /*       funciones para imprimir columnas de informacion    */
 typedef void (*funct) (t_info *entry, t_input_data *data);
@@ -112,8 +110,11 @@ void    print_directories(t_list **dirs, t_input_data *input, int argc);
 void    print_directory(t_list **dirs, t_list **files, t_input_data *input);
 
 void    opendir_error(char *path, int _errno);
+void    access_error(char *path, int _errno);
 void    alloc_free(t_list **dir, t_list **files, t_input_data *input);
 void    free_data(t_input_data *input);
 int     err_in_readdir(t_info *f_info, t_list *target, t_list **lst_dir, DIR *dir );
 void    clear_list(t_list **list);
+void    clear_entry(t_info *i);
+
 #endif

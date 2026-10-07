@@ -1,66 +1,31 @@
-#include "data_structure.h"
+	#include "ft_ls.h"
 
-void    opendir_error(char *path, int _errno)
-{
-   	ft_putstr_fd(PROG_NAME, STDERR_FILENO);
-	ft_putstr_fd(": ", STDERR_FILENO);
+	static void print_err(char *prefix, char *path, int _errno)
+	{
+	ft_putstr_fd(PROG_NAME, STDERR_FILENO);
+	ft_putstr_fd(prefix, STDERR_FILENO);
 	ft_putstr_fd(path, STDERR_FILENO);
-	ft_putstr_fd(": ", STDERR_FILENO);
+	ft_putstr_fd("': ", STDERR_FILENO);
 	ft_putstr_fd(strerror(_errno), STDERR_FILENO);
-	ft_putstr_fd("\n", STDERR_FILENO); 
-}
+	ft_putstr_fd("\n", STDERR_FILENO);
+	}
 
-int     err_in_readdir(t_info *f_info, t_list *target, t_list **lst_dir, DIR *dir )
-{
-    if (f_info)
-        free(f_info);
-    if (target)
-        free(target);
-    alloc_free(lst_dir, NULL, NULL);
-    closedir(dir);
-    return (1);
-}
+	int     err_in_readdir(t_info *f_info, t_list *target, t_list **lst_dir, DIR *dir )
+	{
+		clear_entry(f_info);
+		if (target)
+			free(target);
+		alloc_free(lst_dir, NULL, NULL);
+		closedir(dir);
+		return (1);
+	}
 
-void    free_data(t_input_data *input)
-{
-    if (input->_root_paths)
-    {
-        free(input->_root_paths);
-        input->_root_paths = NULL;
-    }
-    if (input->_paths)
-        freetab((void**)input->_paths, -1);
-    if (input->_strrno)
-    {
-        free(input->_strrno);
-        input->_strrno = NULL;
-    }
-}
+	void    opendir_error(char *path, int _errno)
+	{
+		print_err(": cannot open directory '", path, _errno);
+	}
 
-void    clear_list(t_list **list)
-{
-    t_info *i;
-    t_list *current = *list;
-
-    if (list == NULL || *list == NULL)
-        return ;
-    while (current)
-    {
-        i = (t_info *)current->content;
-        ft_freenstr(4, i->path, i->inode, i->perm, i->size);
-        ft_freenstr(3, i->links, i->owner, i->group);
-        ft_freenstr(3, i->name, i->link_target, i->date);
-        current = current->next;
-    }
-    ft_lstclear(list, free);  
-}
-
-void    alloc_free(t_list **dir, t_list **files, t_input_data *input)
-{
-    if (dir != NULL && *dir != NULL)
-        clear_list(dir);
-    if (files != NULL && *files != NULL)
-        clear_list(files);
-    if (input != NULL)
-        free_data(input);
-}
+	void    access_error(char *path, int _errno)
+	{
+		print_err(": cannot access '", path, _errno);
+	}

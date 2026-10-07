@@ -12,22 +12,22 @@
 
 #include "libft.h"
 
-void	print_err(int n, char *s, ...)
-{
-	va_list	args;
-	int		i;
-	char	*str;
+// void	print_err(int n, char *s, ...)
+// {
+// 	va_list	args;
+// 	int		i;
+// 	char	*str;
 
-	i = 0;
-	if (n < 1 || !s)
-		return ;
-	va_start(args, s);
-	while (i < n)
-	{
-		str = va_arg(args, char *);
-		ft_putstr_fd(str, 2);
-		ft_putstr_fd("\n", 2);
-		i++;
-	}
-	va_end(agrs);
-}
+// 	i = 0;
+// 	if (n < 1 || !s)
+// 		return ;
+// 	va_start(args, s);
+// 	while (i < n)
+// 	{
+// 		str = va_arg(args, char *);
+// 		ft_putstr_fd(str, 2);
+// 		ft_putstr_fd("\n", 2);
+// 		i++;
+// 	}
+// 	va_end(args);
+// }

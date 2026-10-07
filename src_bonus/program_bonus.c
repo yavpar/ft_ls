@@ -1,4 +1,4 @@
-#include "data_structure.h"
+#include "ft_ls_bonus.h"
 
 void reset_width(t_input_data *input)
 {
@@ -8,7 +8,7 @@ void reset_width(t_input_data *input)
     input->size_width = 0;
     input->links_width = 0;
     input->linkpath_width = 0;  
-    input->total = 0;
+    // input->total = 0;
 }
 
 static void clean_input_struct(t_input_data *input)
@@ -27,9 +27,11 @@ static void clean_input_struct(t_input_data *input)
     input->is_i = 0;
     input->is_f = 0;
     input->is_error = 0;
+    input->exit_code = 0;
     input->has_dir = FALSE;
     input->is_flag = 0;
     input->print_count = 0;
+    input->dir_count = 0;
     ft_memset(input->_flags, 0, 12);
     input->_root_paths = NULL;
     input->_paths = NULL;
@@ -38,24 +40,24 @@ static void clean_input_struct(t_input_data *input)
 
 int main(int ac, char **av)
 {
-    t_input_data _input;
+    t_input_data input;
 
     if (ac == 1)
     {
-        ft_putstr_fd(C_RED "ft_ls: Error: not enough parameters\n", STDERR_FILENO);
-        ft_putstr_fd("Usage: ft_ls [-lrtR] [file ...]\n" C_RESET, STDERR_FILENO);
+        ft_putstr_fd(C_RED ERR_PARAM, STDERR_FILENO);
+        ft_putstr_fd(ERR_USAGE C_RESET, STDERR_FILENO);
         return (1);
     }
-    clean_input_struct(&_input);
-    if (parse_input(av, &_input))
+    clean_input_struct(&input);
+    if (parse_input(av, &input))
     {
         ft_putstr_fd(C_RED, STDERR_FILENO);
-        ft_putstr_fd(_input._strrno, STDERR_FILENO);
+        ft_putstr_fd(input._strrno, STDERR_FILENO);
         ft_putstr_fd(C_RESET, STDERR_FILENO);
-        free_data(&_input);
+        free_data(&input);
         return (2);
     }
-    ft_ls(&_input, ac);
-    free_data(&_input);
-    return (0);
+    ft_ls(&input, ac);
+    free_data(&input);
+    return (input.exit_code);
 }

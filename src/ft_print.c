@@ -1,40 +1,12 @@
-#include "data_structure.h"
-
-static void change_format(char *s)
-{
-    int i;
-    int j;
-
-    i = 0;
-    while (s[i] && s[i] != '.')
-        i++;
-    if (!s[i])
-        return ;
-    if (s[i + 1] != '0')
-        return ;
-    j = i;
-    i += 2;
-    while (s[i])
-        s[j++] = s[i++];
-    s[j] = '\0';
-}
+#include "ft_ls.h"
 
 static void print_header(char *path, t_input_data *data, int argc)
 {
-    if (path != NULL && (argc > 3 || data->is_R || data->print_count != 0))
+    (void)argc;
+    if (path != NULL && (data->dir_count > 1 || data->is_R))
         ft_printf("%s:\n", path);
     if (path != NULL)
-    {
-        if (data->is_h)
-        {
-            char *h = ft_size_human(data->total * 512);
-            change_format(h);
-            ft_printf("total %s\n", h);
-            free(h);
-        }
-        else
-            ft_printf("total %d\n", data->total / 2);
-    }
+        ft_printf("total %d\n", data->total / 2);
 }
 
 void print_entry(t_list **new_dir, t_input_data *data, char *path, int argc)
@@ -46,7 +18,10 @@ void print_entry(t_list **new_dir, t_input_data *data, char *path, int argc)
         print_col_owner, print_col_group, print_col_size, print_col_date,\
         print_col_name, NULL };
 
-    print_header(path, data, argc);
+    if (data->is_l)
+        print_header(path, data, argc);
+    else if (path != NULL && (data->dir_count > 1 || data->is_R))
+        ft_printf("%s:\n", path);
     data->print_count++;
     current = *new_dir;
     while (current)
@@ -55,7 +30,9 @@ void print_entry(t_list **new_dir, t_input_data *data, char *path, int argc)
         i = 0;
         while (colunms[i])
         {
-            colunms[i](info, data);
+            if (data->is_l || colunms[i] == print_col_inode
+                || colunms[i] == print_col_name)
+                colunms[i](info, data);
             i++;
         }
         current = current->next;
@@ -67,6 +44,8 @@ void print_width(int width_max, char *str)
     int width = width_max;
     int space = width - ft_strlen(str);
 
+    if (space < 1)
+        space = 0;
     while (space)
     {
         ft_printf(" ");
@@ -87,3 +66,11 @@ void print_directory(t_list **dirs, t_list **files, t_input_data *input)
         ft_lstclear(files, free);
     }
 }
+/*
+ahora que tenemos el makefile separando cada programa, necesito ahora modificar los parse de cada uno, ya que el mandatory solo gestiona los flags -larRt. 
+entonces para comenzar necesito que el parse haga:
+aceptar unicamente esos flags, sino sale del programa con el mensaje adecuado y el valor de retorno que el ls lanza en fedora. 
+como ls sin el flag -l es un bono, voy a imponer que si en los flags no esta -l lanzo igual un mensaje de error a la excepcion de que no halla ningun flag entonces imprime cada nombre del directorio en una sola columna, cosa que ya el programa lo hace. 
+dime que modificaciones se deben realizar? sin modificar el archivo al menos que yo te lo diga.
+revisa el main y el parse
+*/

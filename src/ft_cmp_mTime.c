@@ -1,4 +1,4 @@
-#include "data_structure.h"
+#include "ft_ls.h"
 
 #ifdef __APPLE__
 # define ST_MTIME_NS(s) ((s).st_mtimespec.tv_nsec)
@@ -15,7 +15,7 @@ int	cmp_mtime_desc(void *a, void *b)
 
 	if (fa->st.st_mtime == fb->st.st_mtime
 		&& ST_MTIME_NS(fa->st) == ST_MTIME_NS(fb->st))
-		return (ft_strncmp(fa->name, fb->name, ft_strlen(fb->name) + 1) < 0);
+		return (cmp_str(fa->name, fb->name) < 0);
 	if (fa->st.st_mtime == fb->st.st_mtime)
 		return (ST_MTIME_NS(fa->st) > ST_MTIME_NS(fb->st));
 	return (fa->st.st_mtime > fb->st.st_mtime);
@@ -28,7 +28,7 @@ int	cmp_mtime_asc(void *a, void *b)
 
 	if (fa->st.st_mtime == fb->st.st_mtime
 		&& ST_MTIME_NS(fa->st) == ST_MTIME_NS(fb->st))
-		return (ft_strncmp(fa->name, fb->name, ft_strlen(fb->name) + 1) > 0);
+		return (cmp_str(fa->name, fb->name) > 0);
 	if (fa->st.st_mtime == fb->st.st_mtime)
 		return (ST_MTIME_NS(fa->st) < ST_MTIME_NS(fb->st));
 	return (fa->st.st_mtime < fb->st.st_mtime);

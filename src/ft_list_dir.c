@@ -1,4 +1,4 @@
-#include "data_structure.h"
+#include "ft_ls.h"
 
 void print_directories(t_list **dirs, t_input_data *input, int argc)
 {
@@ -6,12 +6,22 @@ void print_directories(t_list **dirs, t_input_data *input, int argc)
     t_info *i;
 
     current = *dirs;
-    while (current)
+    while (current && !input->fatal)
     {
         i = (t_info *)current->content;
         list_dir(i->path, input, argc);
         current = current->next;
     }
+}
+
+/*
+**  has_null_field — TRUE si alguna asignacion de ft_get_data_entry fallo.
+**  link_target queda fuera: es NULL legitimamente si no es un symlink.
+*/
+static int has_null_field(t_info *f)
+{
+    return (!f->path || !f->name || !f->inode || !f->links
+        || !f->perm || !f->owner || !f->group || !f->size);
 }
 
 int ft_get_data_entry(char *path, t_info *f_info, char *name, t_input_data *data)
@@ -28,14 +38,17 @@ int ft_get_data_entry(char *path, t_info *f_info, char *name, t_input_data *data
     if (!data->has_dir && f_info->type == 'd')
         data->has_dir = TRUE;
     f_info->has_xattr = ft_has_xattr(path);
-    f_info->has_acl = ft_has_acl(path);
     f_info->owner = ft_get_owner(f_info->st.st_uid);
     f_info->group = ft_get_group(f_info->st.st_gid);
     f_info->link_target = ft_get_link(path);
-    if (data->is_h)
-        f_info->size = ft_size_human(f_info->st.st_size);
-    else
         f_info->size = ft_itoa((int)f_info->st.st_size);
+    if (has_null_field(f_info))
+    {
+        ft_putstr_fd(PROG_NAME ": memory exhausted\n", STDERR_FILENO);
+        data->exit_code = 2;
+        data->fatal = 1;
+        return (1);
+    }
     ft_set_width(f_info, data);
     data->total += f_info->st.st_blocks;
     return (0);
@@ -47,11 +60,11 @@ DIR *open_dir(char *path, t_input_data *input)
 {
     DIR *dir = NULL;
 
-    input->total = input->st.st_blocks;
+    // input->total = input->st.st_blocks;
     dir = opendir(path);
     if (!dir)
     {
-        ft_printf("total %d\n", input->total);
+        input->exit_code = 2;
         opendir_error(path, errno);
         return (NULL);
     }
@@ -71,7 +84,11 @@ int read_entry(t_info *file_info, char *name, t_input_data *input, char *path)
         free(new_path);
         return (0);
     }
-    ft_get_data_entry(new_path, file_info, name, input);
+    if (ft_get_data_entry(new_path, file_info, name, input))
+    {
+        free(new_path);
+        return (0);
+    }
     free(new_path);
     return (1);
 }
@@ -95,7 +112,13 @@ int get_data_dir(t_list **lst_dir, char *path, t_input_data *input)
         if (!input->is_a && entry->d_name[0] == '.')
             continue ;
         if (alloc_structs(&file_info, &target) == 0)
+        {
+            ft_putstr_fd(PROG_NAME ": memory exhausted\n", STDERR_FILENO);
+            input->exit_code = 2;
+            input->fatal = 1;
+            closedir(dir);
             return (1);
+        }
         if (read_entry(file_info, entry->d_name, input, path) == 0)
            return (err_in_readdir(file_info, target, lst_dir, dir));
         sort_struct(lst_dir, target, input);

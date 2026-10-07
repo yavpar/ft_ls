@@ -1,10 +1,11 @@
-#include "data_structure.h"
+#include "ft_ls.h"
 
 int mystat(char *path, t_input_data *input)
 {
     if (lstat(path, &input->st) != 0)
     {
-        opendir_error(path, errno);
+        access_error(path, errno);
+        input->exit_code = 2;
         return (0);
     }
     return (1);
@@ -18,8 +19,10 @@ void print_lists(t_list *files, t_list *dirs, t_input_data *input, int argc)
     //     print_directory(&dirs, &files, input);
     //     return ;
     // }
+    input->dir_count = ft_lstsize(dirs);
     if (files)
     {
+        input->dir_count++;
         print_entry(&files, input, NULL, 0);
         clear_list(&files);
     }
@@ -38,11 +41,7 @@ int sort_struct(t_list **dir, t_list *data, t_input_data *input)
 
     pos = 0;
 
-    if (input->is_t && input->is_u && input->is_r) //[-tur]
-        cmp = cmp_atime_asc;
-    else if (input->is_t && input->is_u)// [-tu]
-        cmp = cmp_atime_desc;
-    else if (input->is_t && input->is_r) // [-tr]
+    if (input->is_t && input->is_r) // [-tr]
         cmp = cmp_mtime_asc;
     else if (input->is_t) // [-t]
         cmp = cmp_mtime_desc;

@@ -1,0 +1,24 @@
+# Objets y bin
+obj/
+obj_bonus/
+libft/objs/
+*.o
+*.a
+*.so
+
+# Ejecutables
+ft_ls
+ft_ls_bonus
+ft_ls_asan
+
+# Entorno de pruebas
+lab/
+/tmp/
+
+# Basura de macOS (volumen compartido)
+._*
+.DS_Store
+
+# Configuracion local de herramientas
+.claude/
+.vscode/

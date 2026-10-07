@@ -1,0 +1,126 @@
+#ifndef FT_LS_BONUS_H
+#define FT_LS_BONUS_H
+
+#include "libft.h" 
+
+#define PROG_NAME "ls"
+#define FALSE 0
+#define TRUE 1
+#define ERR_PARAM "ft_ls: Error: not enough parameters\n"
+#define ERR_OPT "ft_ls: invalid option -- "
+#define ERR_USAGE "Usage: ft_ls [-lrtR] [file ...]\n"
+
+typedef struct s_input_data
+{
+    int is_r;
+    int is_R;
+    int is_u;
+    int is_d;
+    int is_g;
+    int is_G;
+    int is_a;
+    int is_t;
+    int is_h;
+    int is_l;
+    int is_i;
+    int is_f;
+    int is_error;
+    int is_color;
+    int exit_code;
+    int has_dir;
+    int total;
+    int inode_width;
+    int owner_width;
+    int group_width;
+    int size_width;
+    int links_width;
+    int linkpath_width;
+    int is_flag;
+    int print_count;
+    int dir_count;
+    char *_root_paths;
+    char **_paths;
+    char _flags[12];
+    char *_strrno;
+    struct stat st;
+}       t_input_data;
+
+typedef struct s_info
+{
+    struct stat st;
+    int has_xattr;
+    time_t mTime;
+    time_t aTime;
+    char type;
+    char *path;
+    char *inode;
+    char *perm;
+    char *links;
+    char *owner;
+    char *group;
+    char *name;
+    char *link_target;
+    char *date;
+    char *size;
+}       t_info;
+
+/*      parse                           */
+int     parse_input(char **av, t_input_data *input);
+void    reset_width(t_input_data *input);
+
+/*      ft_ls.c                         */
+void    ft_ls(t_input_data *input, int argc);
+int     alloc_structs(t_info **file_info, t_list **target);
+int     list_dir(char *path, t_input_data *input, int argc);
+
+/*      ft_list_dir.c                  */
+int     get_data_dir(t_list **lst_dir, char *path, t_input_data *input);
+int     ft_get_data_entry(char *path, t_info *f_info, char *name, t_input_data *data);
+int     sort_struct(t_list **dir, t_list *data, t_input_data *input);
+
+/*      width calculator                */
+void    ft_set_width(t_info *f_info, t_input_data *data);
+
+/*      funciones de tipo FUNCTOR       */
+int     cmp_name_asc(void *a, void *b);
+int     cmp_name_desc(void *a, void *b);
+int     cmp_atime_asc(void *a, void *b);
+int     cmp_atime_desc(void *a, void *b);
+int     cmp_mtime_asc(void *a, void *b);
+int     cmp_mtime_desc(void *a, void *b);
+int     cmp_str(char *a, char *b);
+
+/*       funciones para imprimir columnas de informacion    */
+typedef void (*funct) (t_info *entry, t_input_data *data);
+void    print_col_inode(t_info *entry, t_input_data *data);
+void    print_col_perm(t_info *entry, t_input_data *data);
+void    print_col_link(t_info *entry, t_input_data *data);
+void    print_col_owner(t_info *entry, t_input_data *data);
+void    print_col_group(t_info *entry, t_input_data *data);
+void    print_col_size(t_info *entry, t_input_data *data);
+void    print_col_date(t_info *entry, t_input_data *data);
+void    print_col_name(t_info *entry, t_input_data *data);
+void    print_col_link_path(t_info *entry, t_input_data *data);
+
+/*      UTILS INFO                      */
+/*      ft_utils_ls.c                 */
+void    print_lists(t_list *files, t_list *dirs, t_input_data *input, int argc);
+int     mystat(char *path, t_input_data *input);
+void    print_directories(t_list **dirs, t_input_data *input, int argc);
+
+//void    print_data_dir(t_list **dir, int argc, char *path);
+
+/*      ft_print.c                      */
+void    print_entry(t_list **new_dir, t_input_data *data, char *path, int argc);
+void    print_width(int width_max, char *str);
+void    print_files(t_list  **files, t_input_data *input);
+void    print_directories(t_list **dirs, t_input_data *input, int argc);
+void    print_directory(t_list **dirs, t_list **files, t_input_data *input);
+
+void    opendir_error(char *path, int _errno);
+void    access_error(char *path, int _errno);
+void    alloc_free(t_list **dir, t_list **files, t_input_data *input);
+void    free_data(t_input_data *input);
+int     err_in_readdir(t_info *f_info, t_list *target, t_list **lst_dir, DIR *dir );
+void    clear_list(t_list **list);
+#endif
