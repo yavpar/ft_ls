@@ -27,6 +27,7 @@ static void clean_input_struct(t_input_data *input)
     input->is_i = 0;
     input->is_f = 0;
     input->is_error = 0;
+    input->is_color = 0;
     input->exit_code = 0;
     input->has_dir = FALSE;
     input->is_flag = 0;
@@ -49,7 +50,7 @@ int main(int ac, char **av)
         return (1);
     }
     clean_input_struct(&input);
-    if (parse_input(av, &input))
+    if (parse_input(av, &input) == FALSE)
     {
         ft_putstr_fd(C_RED, STDERR_FILENO);
         ft_putstr_fd(input._strrno, STDERR_FILENO);
