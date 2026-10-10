@@ -7,7 +7,9 @@ void reset_width(t_input_data *input)
     input->group_width = 0;
     input->size_width = 0;
     input->links_width = 0;
-    input->linkpath_width = 0;  
+    input->linkpath_width = 0;
+    input->major_width = 0;
+    input->minor_width = 0; 
     // input->total = 0;
 }
 

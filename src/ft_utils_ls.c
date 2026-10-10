@@ -76,6 +76,15 @@ static void ft_set_width2(t_info *f_info, t_input_data *data)
         if (len > data->linkpath_width)
             data->linkpath_width = len;
     }
+    if (f_info->dev_major)
+    {
+        len = (int)ft_strlen(f_info->dev_major);
+        if (len > data->major_width)
+            data->major_width = len;
+        len = (int)ft_strlen(f_info->dev_minor);
+        if (len > data->minor_width)
+            data->minor_width = len;
+    }
 }
 
 

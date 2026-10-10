@@ -29,6 +29,9 @@
 #include <pwd.h>// getowner
 #include <grp.h> // getgroup
 #include <dirent.h> // opendir() readdir()
+#ifdef __linux__
+# include <sys/sysmacros.h>
+#endif
 /*		ft_ls		*/
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 1

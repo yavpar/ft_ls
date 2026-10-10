@@ -25,6 +25,7 @@ int list_dir(char *path, t_input_data *input, int argc)
     reset_width(input);
     if (get_data_dir(&new_dir, path, input))
         return (1);
+    compose_dev_size(&new_dir, input);
     if (input->print_count != 0)
         ft_printf("\n");
     print_entry(&new_dir, input, path, argc);
