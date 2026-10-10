@@ -1,7 +1,5 @@
 #include "ft_ls.h"
 
-#include "ft_ls.h"
-
 static int	skip_punct(char **s)
 {
 	while (**s && !ft_isalnum((unsigned char)**s))

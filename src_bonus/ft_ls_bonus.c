@@ -6,7 +6,7 @@ void ls_recursion(t_list **oldNode, t_input_data *input, int argc)
     t_info  *file_info;
 
     current = *oldNode;
-    while (current)
+    while (current && !input->fatal)
     {
         file_info = (t_info *)current->content;
         if (file_info->type == 'd'
@@ -25,6 +25,7 @@ int list_dir(char *path, t_input_data *input, int argc)
     reset_width(input);
     if (get_data_dir(&new_dir, path, input))
         return (1);
+    compose_dev_size(&new_dir, input);
     if (input->print_count != 0)
         ft_printf("\n");
     print_entry(&new_dir, input, path, argc);
@@ -64,9 +65,19 @@ int sort_arguments(char *argument, t_list **files, t_list **dirs, t_input_data *
     if (mystat(argument, input) == 0)
         return (1);
     if (alloc_structs(&info, &target) == 0)
+    {
+        ft_putstr_fd(PROG_NAME ": memory exhausted\n", STDERR_FILENO);
+        input->exit_code = 2;
+        input->fatal = 1;
         return (2);
+    }
     info->st = input->st;
-    ft_get_data_entry(argument, info, argument, input);
+    if (ft_get_data_entry(argument, info, argument, input))
+    {
+        clear_entry(info);
+        free(target);
+        return (2);
+    }
     if (S_ISDIR(info->st.st_mode))// verificar flag -d ?
         sort_struct(dirs, target, input);
     else
@@ -87,10 +98,15 @@ void ft_ls(t_input_data *input, int argc)
         return ;
     }
     i = 0;
-    while (input->_paths[i])
+    while (input->_paths[i] && !input->fatal)
     {
         sort_arguments(input->_paths[i], &files, &dirs, input);
         i++;
+    }
+    if (input->fatal)
+    {
+        alloc_free(&dirs, &files, NULL);
+        return ;
     }
     print_lists(files, dirs, input, argc);
     //alloc_free(&dirs, &files, input);
