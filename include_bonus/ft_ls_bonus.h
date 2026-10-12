@@ -52,6 +52,8 @@ typedef struct s_info
 {
     struct stat st;
     int has_xattr;
+    int has_acl;
+    int has_selinux;
     time_t mTime;
     time_t aTime;
     char type;

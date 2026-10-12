@@ -26,25 +26,25 @@ static char	*build_dev_str(t_info *i, t_input_data *d)
 */
 void compose_dev_size(t_list **lst, t_input_data *data)
 {
-    t_list *cur;
-    t_info *i;
-    // char   *pad;
-    int     len;
+	t_list *cur;
+	t_info *i;
+	// char   *pad;
+	int     len;
 
-    cur = *lst;
-    while (cur)
-    {
-        i = (t_info *)cur->content;
-        if (i->dev_major)
-        {
-            free(i->size);
-            i->size = build_dev_str(i, data);
-        }
-        len = (int)ft_strlen(i->size);
-        if (len > data->size_width)
-            data->size_width = len;
-        cur = cur->next;
-    }
+	cur = *lst;
+	while (cur)
+	{
+		i = (t_info *)cur->content;
+		if (i->dev_major)
+		{
+			free(i->size);
+			i->size = build_dev_str(i, data);
+		}
+		len = (int)ft_strlen(i->size);
+		if (len > data->size_width)
+			data->size_width = len;
+		cur = cur->next;
+	}
 }
 
 void print_directories(t_list **dirs, t_input_data *input, int argc)
@@ -75,7 +75,11 @@ int ft_get_data_entry(char *path, t_info *f_info, char *name, t_input_data *data
 {
 	f_info->path  = ft_strdup(path);
 	f_info->name  = ft_strdup(name);
-	f_info->inode = ft_ulltoa((unsigned long long)f_info->st.st_ino);
+	// f_info->inode = ft_ulltoa((unsigned long long)f_info->st.st_ino);
+	if (f_info->st.st_ino == 0)
+		f_info->inode = ft_strdup("?");
+	else
+		{f_info->inode = ft_ulltoa((unsigned long long)f_info->st.st_ino);}
 	f_info->mTime = f_info->st.st_mtime;
 	f_info->aTime = f_info->st.st_atime;
 	f_info->links = ft_itoa((int)f_info->st.st_nlink);
@@ -85,6 +89,8 @@ int ft_get_data_entry(char *path, t_info *f_info, char *name, t_input_data *data
 	if (!data->has_dir && f_info->type == 'd')
 		data->has_dir = TRUE;
 	f_info->has_xattr = ft_has_xattr(path);
+	f_info->has_acl = ft_has_acl(path);
+	f_info->has_selinux = ft_has_selinux(path);
 	f_info->owner = ft_get_owner(f_info->st.st_uid);
 	f_info->group = ft_get_group(f_info->st.st_gid);
 	f_info->link_target = ft_get_link(path);
@@ -94,6 +100,8 @@ int ft_get_data_entry(char *path, t_info *f_info, char *name, t_input_data *data
 		f_info->dev_minor = ft_itoa((int)minor(f_info->st.st_rdev));
 		f_info->size = ft_strdup("");
 	}
+	else if (data->is_h)
+		f_info->size = ft_size_human(f_info->st.st_size);
 	else
 		f_info->size = ft_itoa((int)f_info->st.st_size);
 	if (has_null_field(f_info))
