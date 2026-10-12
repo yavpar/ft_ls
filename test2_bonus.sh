@@ -48,6 +48,22 @@ setup()
     mkdir dir_no_exec && chmod 744 dir_no_exec
     touch file_no_read && chmod 000 file_no_read
 
+    # Atimes distintos para cada entrada.
+    #
+    # Al crearse todo de golpe, varias entradas comparten segundo Y
+    # nanosegundo exactos. Ante ese empate total, el orden depende de
+    # como readdir() devuelva las entradas, y eso varia entre el ls
+    # del sistema y cualquier reimplementacion: el resultado no es
+    # comparable y produce falsos FAIL en los casos con -u.
+    #
+    # Separando los atimes un minuto, -tu y -tur ordenan por tiempo
+    # real y el test mide lo que debe medir.
+    local i=1
+    for entry in $(ls -A); do
+        touch -a -d "2025-01-01 00:$(printf '%02d' $((i % 60))):00" "$entry" 2>/dev/null
+        i=$((i + 1))
+    done
+
     cd - > /dev/null || exit 1
 
 }

@@ -21,6 +21,10 @@ static void init_input_struct(t_input_data *input)
     input->is_a = 0;
     input->is_t = 0;
     input->is_l = 0;
+    input->is_h = 0;
+    input->is_i = 0;
+    input->is_g = 0;
+    input->is_G = 0;
     input->is_error = 0;
     input->exit_code = 0;
     input->fatal = 0;
