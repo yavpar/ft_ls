@@ -143,6 +143,8 @@ time_t				ft_get_atime(struct stat st);
 time_t				ft_get_mtime(struct stat st);
 char				*ft_get_link(char *path);
 int					ft_has_xattr(char *path);
+int					ft_has_acl(char *path);
+int					ft_has_selinux(char *path);
 char				*ft_size_human(off_t size);
 char				*ft_lltoa(long long n);
 char				*ft_ulltoa(unsigned long long n);

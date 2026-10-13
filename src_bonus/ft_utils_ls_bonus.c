@@ -40,24 +40,42 @@ int sort_struct(t_list **dir, t_list *data, t_input_data *input)
     int (*cmp)(void *, void *);
 
     pos = 0;
-
-    if (input->is_t && input->is_u && input->is_r) //[-tur]
+    if (input->is_t && input->is_u && input->is_r)              /* [-ur] [-tur] */
         cmp = cmp_atime_asc;
-    else if (input->is_t && input->is_u)// [-tu]
+    else if (input->is_t && input->is_u)                        /* [-u]  [-tu]  */
         cmp = cmp_atime_desc;
-    else if (input->is_t && input->is_r) // [-tr]
+    else if (input->is_t && input->is_r)         /* [-tr] */
         cmp = cmp_mtime_asc;
-    else if (input->is_t) // [-t]
+    else if (input->is_t)                        /* [-t]  */
         cmp = cmp_mtime_desc;
-    else if (input->is_r) // [-r]
+    else if (input->is_r)                        /* [-r]  */
         cmp = cmp_name_desc;
     else
         cmp = cmp_name_asc;
-
     pos = ft_lst_find_if(dir, data, cmp);
     ft_lst_insert(dir, data, pos);
-    return TRUE;
+    return (TRUE);
 }
+// int sort_struct(t_list **dir, t_list *data, t_input_data *input)
+// {
+//     int pos;
+//     int (*cmp)(void *, void *);
+
+//     pos = 0;
+
+//     if (input->is_t && input->is_r) // [-tr]
+//         cmp = cmp_mtime_asc;
+//     else if (input->is_t) // [-t]
+//         cmp = cmp_mtime_desc;
+//     else if (input->is_r) // [-r]
+//         cmp = cmp_name_desc;
+//     else
+//         cmp = cmp_name_asc;
+
+//     pos = ft_lst_find_if(dir, data, cmp);
+//     ft_lst_insert(dir, data, pos);
+//     return TRUE;
+// }
 
 static void ft_set_width2(t_info *f_info, t_input_data *data)
 {
@@ -79,6 +97,15 @@ static void ft_set_width2(t_info *f_info, t_input_data *data)
         len = (int)ft_strlen(f_info->link_target);
         if (len > data->linkpath_width)
             data->linkpath_width = len;
+    }
+    if (f_info->dev_major)
+    {
+        len = (int)ft_strlen(f_info->dev_major);
+        if (len > data->major_width)
+            data->major_width = len;
+        len = (int)ft_strlen(f_info->dev_minor);
+        if (len > data->minor_width)
+            data->minor_width = len;
     }
 }
 

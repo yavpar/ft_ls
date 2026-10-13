@@ -35,6 +35,9 @@ typedef struct s_input_data
     int size_width;
     int links_width;
     int linkpath_width;
+    int fatal;
+    int major_width;
+    int minor_width;
     int is_flag;
     int print_count;
     int dir_count;
@@ -49,6 +52,8 @@ typedef struct s_info
 {
     struct stat st;
     int has_xattr;
+    int has_acl;
+    int has_selinux;
     time_t mTime;
     time_t aTime;
     char type;
@@ -62,11 +67,14 @@ typedef struct s_info
     char *link_target;
     char *date;
     char *size;
+    char *dev_major;
+    char *dev_minor;
 }       t_info;
 
 /*      parse                           */
 int     parse_input(char **av, t_input_data *input);
 void    reset_width(t_input_data *input);
+int     parse_error(int n, char *str, ...);
 
 /*      ft_ls.c                         */
 void    ft_ls(t_input_data *input, int argc);
@@ -77,6 +85,9 @@ int     list_dir(char *path, t_input_data *input, int argc);
 int     get_data_dir(t_list **lst_dir, char *path, t_input_data *input);
 int     ft_get_data_entry(char *path, t_info *f_info, char *name, t_input_data *data);
 int     sort_struct(t_list **dir, t_list *data, t_input_data *input);
+
+void    compose_dev_size(t_list **lst, t_input_data *data);
+void    clear_entry(t_info *i);
 
 /*      width calculator                */
 void    ft_set_width(t_info *f_info, t_input_data *data);

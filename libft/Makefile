@@ -21,6 +21,7 @@ SRC_FILES =	ft_isalpha ft_isdigit ft_isalnum ft_isascii ft_putchar \
 		ft_lst_find_if ft_lst_insert ft_basename \
 		ft_get_type ft_get_perm ft_get_owner ft_get_group ft_get_time \
 		ft_get_atime ft_get_mtime ft_get_link ft_has_xattr \
+		ft_has_acl ft_has_selinux \
 		ft_lltoa ft_ulltoa ft_memset 
 
 SRC = $(addprefix $(SRC_DIR), $(addsuffix .c, $(SRC_FILES)))

@@ -27,6 +27,27 @@
 //         ft_printf(".\n\n\n");
 // }
 
+int parse_error(int n, char *str, ...)
+{
+	va_list arg;
+	int i;
+
+	va_start(arg, str);
+	i = 0;
+	ft_putstr_fd(C_RED, STDERR_FILENO);
+	while (i < n)
+	{
+		if (i == 0)
+			ft_putstr_fd(str, STDERR_FILENO);
+		else
+			ft_putstr_fd(va_arg(arg, char *), STDERR_FILENO);
+		i++;
+	}
+	ft_putstr_fd(C_RESET, STDERR_FILENO);
+	va_end(arg);
+	return (FALSE);
+}
+
 int is_flag(const char *token, t_input_data  *input)
 {
 	int	i;

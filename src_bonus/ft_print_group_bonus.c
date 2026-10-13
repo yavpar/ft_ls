@@ -8,8 +8,3 @@ void print_col_group(t_info *entry, t_input_data *data)
     print_width(data->group_width, entry->group);
     ft_printf(" ");
 }
-// void print_col_group(t_info *entry, t_input_data *data)
-// {
-//     print_width(data->group_width, entry->group);
-//     ft_printf("%s ", entry->group);
-// }
