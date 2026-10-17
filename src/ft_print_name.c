@@ -29,13 +29,10 @@
 //         ft_printf("%s", entry->name);
 // }
 
-void print_col_name(t_info *entry, t_input_data *data)
+void	print_col_name(t_info *entry, t_input_data *data)
 {
-    // if (data->is_G)
-    //     print_name_color(entry);
-    // else
-        ft_printf("%s", entry->name);
-    if (data->is_l && entry->link_target)
-        ft_printf(" -> %s", entry->link_target);
-    ft_printf("\n");
+	ft_printf("%s", entry->name);
+	if (data->is_l && entry->link_target)
+		ft_printf(" -> %s", entry->link_target);
+	ft_printf("\n");
 }

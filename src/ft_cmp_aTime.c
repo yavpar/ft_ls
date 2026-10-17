@@ -27,7 +27,6 @@ int	cmp_atime_desc(void *a, void *b)
 
 	fa = (t_info *)a;
 	fb = (t_info *)b;
-
 	if (fa->st.st_atime == fb->st.st_atime
 		&& ST_ATIME_NS(fa->st) == ST_ATIME_NS(fb->st))
 		return (cmp_str(fa->name, fb->name) < 0);
@@ -43,7 +42,6 @@ int	cmp_atime_asc(void *a, void *b)
 
 	fa = (t_info *)a;
 	fb = (t_info *)b;
-
 	if (fa->st.st_atime == fb->st.st_atime
 		&& ST_ATIME_NS(fa->st) == ST_ATIME_NS(fb->st))
 		return (cmp_str(fa->name, fb->name) > 0);

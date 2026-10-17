@@ -72,9 +72,15 @@ typedef struct s_info
     char *dev_minor;
 }       t_info;
 
-/*      parse                           */
+/*      ft_parse.c                           */
 int     parse_input(char **av, t_input_data *input);
+int     is_flag(const char *token, t_input_data  *input);
 void    reset_width(t_input_data *input);
+
+
+/*      ft_parse_utils.c                      */
+int     parse_error(int n, char *str, ...);
+int     is_flag(const char *token, t_input_data  *input);
 
 /*      ft_ls.c                         */
 void    ft_ls(t_input_data *input, int argc);
@@ -86,6 +92,7 @@ int     get_data_dir(t_list **lst_dir, char *path, t_input_data *input);
 int     ft_get_data_entry(char *path, t_info *f_info, char *name, t_input_data *data);
 int     sort_struct(t_list **dir, t_list *data, t_input_data *input);
 void    compose_dev_size(t_list **lst, t_input_data *data);
+int	    mem_error(t_input_data *data);
 
 /*      width calculator                */
 void    ft_set_width(t_info *f_info, t_input_data *data);

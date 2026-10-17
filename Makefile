@@ -25,6 +25,7 @@ NC = \033[0m
 # Sources and Objects
 SRC_FILES =	program \
 			ft_parse \
+			ft_parse_utils \
 			ft_ls \
 			ft_errors \
 			ft_list_dir \

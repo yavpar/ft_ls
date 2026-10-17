@@ -14,6 +14,7 @@ ft_ls_asan
 # Entorno de pruebas
 lab/
 /tmp/
+doc/analisis_norma_src.md
 
 # Basura de macOS (volumen compartido)
 ._*

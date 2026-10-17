@@ -36,30 +36,29 @@ static char	*build_dev_str(t_info *i, t_input_data *d)
 **  los anchos de todo el directorio, asi que se hace aqui y no
 **  en ft_get_data_entry. Luego recalcula size_width incluyendolos.
 */
-void compose_dev_size(t_list **lst, t_input_data *data)
+void	compose_dev_size(t_list **lst, t_input_data *data)
 {
-    t_list *cur;
-    t_info *i;
-    // char   *pad;
-    int     len;
+	t_list *cur;
+	t_info *i;
+	int     len;
 
-    cur = *lst;
-    while (cur)
-    {
-        i = (t_info *)cur->content;
-        if (i->dev_major)
-        {
-            free(i->size);
-            i->size = build_dev_str(i, data);
-        }
-        len = (int)ft_strlen(i->size);
-        if (len > data->size_width)
-            data->size_width = len;
-        cur = cur->next;
-    }
+	cur = *lst;
+	while (cur)
+	{
+		i = (t_info *)cur->content;
+		if (i->dev_major)
+		{
+			free(i->size);
+			i->size = build_dev_str(i, data);
+		}
+		len = (int)ft_strlen(i->size);
+		if (len > data->size_width)
+			data->size_width = len;
+		cur = cur->next;
+	}
 }
 
-void print_directories(t_list **dirs, t_input_data *input, int argc)
+void	print_directories(t_list **dirs, t_input_data *input, int argc)
 {
 	t_list *current;
 	t_info *i;
@@ -77,7 +76,7 @@ void print_directories(t_list **dirs, t_input_data *input, int argc)
 **  has_null_field — TRUE si alguna asignacion de ft_get_data_entry fallo.
 **  link_target queda fuera: es NULL legitimamente si no es un symlink.
 */
-static int has_null_field(t_info *f)
+static int	has_null_field(t_info *f)
 {
 	return (!f->path || !f->name || !f->inode || !f->links
 		|| !f->perm || !f->owner || !f->group || !f->size);
@@ -181,7 +180,7 @@ int	ft_get_data_entry(char *path, t_info *i, char *name, t_input_data *data)
 
 //reutilizar esta funcion y agregar condicion cuando sea un directorio
 // if (S_ISDIR) OK se llama a dir 
-DIR *open_dir(char *path, t_input_data *input)
+DIR	*open_dir(char *path, t_input_data *input)
 {
 	DIR *dir = NULL;
 
@@ -196,7 +195,7 @@ DIR *open_dir(char *path, t_input_data *input)
 	return(dir);
 }
 
-int read_entry(t_info *file_info, char *name, t_input_data *input, char *path)
+int	read_entry(t_info *file_info, char *name, t_input_data *input, char *path)
 {
 	char *new_path;
 
@@ -221,7 +220,7 @@ int read_entry(t_info *file_info, char *name, t_input_data *input, char *path)
 //	recorre el directorio y guarda una lista con la informacion de cada
 //	archivo/directorio encontrado
 //	la lista se crea ya ordenadamente con respecto los flags
-int get_data_dir(t_list **lst_dir, char *path, t_input_data *input)
+int	get_data_dir(t_list **lst_dir, char *path, t_input_data *input)
 {
 	DIR *dir;
 	struct dirent *entry;

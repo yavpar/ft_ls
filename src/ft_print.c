@@ -12,13 +12,13 @@
 
 #include "ft_ls.h"
 
-static void print_header(char *path, t_input_data *data, int argc)
+static void	print_header(char *path, t_input_data *data, int argc)
 {
-    (void)argc;
-    if (path != NULL && (data->dir_count > 1 || data->is_R))
-        ft_printf("%s:\n", path);
-    if (path != NULL)
-        ft_printf("total %d\n", data->total / 2);
+	(void)argc;
+	if (path != NULL && (data->dir_count > 1 || data->is_R))
+		ft_printf("%s:\n", path);
+	if (path != NULL)
+		ft_printf("total %d\n", data->total / 2);
 }
 
 /*
@@ -96,34 +96,34 @@ void	print_entry(t_list **new_dir, t_input_data *data, char *path, int argc)
 //     }
 // }
 
-void print_width(int width_max, char *str)
+void	print_width(int width_max, char *str)
 {
-    int width;
-    int space;
+	int width;
+	int space;
 
-    width = width_max;
-    space = width - ft_strlen(str);
-    if (space < 1)
-        space = 0;
-    while (space)
-    {
-        ft_printf(" ");
-        --space;
-    }
+	width = width_max;
+	space = width - ft_strlen(str);
+	if (space < 1)
+		space = 0;
+	while (space)
+	{
+		ft_printf(" ");
+		--space;
+	}
 }
 
-void print_directory(t_list **dirs, t_list **files, t_input_data *input)
+void	print_directory(t_list **dirs, t_list **files, t_input_data *input)
 {
-    if (dirs && *dirs)
-    {
-        print_entry(dirs, input, NULL, 0);
-        ft_lstclear(dirs, free);
-    }
-    if (files && *dirs)
-    {
-        print_entry(files, input, NULL, 0); 
-        ft_lstclear(files, free);
-    }
+	if (dirs && *dirs)
+	{
+		print_entry(dirs, input, NULL, 0);
+		ft_lstclear(dirs, free);
+	}
+	if (files && *dirs)
+	{
+		print_entry(files, input, NULL, 0); 
+		ft_lstclear(files, free);
+	}
 }
 /*
 ahora que tenemos el makefile separando cada programa, necesito ahora modificar los parse de cada uno, ya que el mandatory solo gestiona los flags -larRt. 

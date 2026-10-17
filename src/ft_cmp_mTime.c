@@ -24,7 +24,6 @@ int	cmp_mtime_desc(void *a, void *b)
 {
 	t_info	*fa;
 	t_info	*fb;
-
 	fa = (t_info *)a;
 	fb = (t_info *)b;
 	if (fa->st.st_mtime == fb->st.st_mtime
@@ -39,7 +38,6 @@ int	cmp_mtime_asc(void *a, void *b)
 {
 	t_info	*fa;
 	t_info	*fb;
-
 	fa = (t_info *)a;
 	fb = (t_info *)b;
 	if (fa->st.st_mtime == fb->st.st_mtime
