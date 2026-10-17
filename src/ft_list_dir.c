@@ -238,13 +238,7 @@ int get_data_dir(t_list **lst_dir, char *path, t_input_data *input)
 		if (!input->is_a && entry->d_name[0] == '.')
 			continue ;
 		if (alloc_structs(&file_info, &target) == 0)
-		{
-			ft_putstr_fd(PROG_NAME ": memory exhausted\n", STDERR_FILENO);
-			input->exit_code = 2;
-			input->fatal = 1;
-			closedir(dir);
-			return (1);
-		}
+			return (closedir(dir), mem_error(input));
 		if (read_entry(file_info, entry->d_name, input, path) == 0)
 		   return (err_in_readdir(file_info, target, lst_dir, dir));
 		sort_struct(lst_dir, target, input);
