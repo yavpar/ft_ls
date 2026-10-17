@@ -83,23 +83,13 @@ static int has_null_field(t_info *f)
 		|| !f->perm || !f->owner || !f->group || !f->size);
 }
 
-int ft_get_data_entry(char *path, t_info *i, char *name, t_input_data *data)
+/*
+**  fill_size — para dispositivos de bloque/caracter ls no muestra el
+**  tamaño sino "major, minor"; el campo size se compone despues, en
+**  compose_dev_size, cuando ya se conocen los anchos del directorio.
+*/
+static void	fill_size(t_info *i)
 {
-	i->path  = ft_strdup(path);
-	i->name  = ft_strdup(name);
-	i->inode = ft_ulltoa((unsigned long long)i->st.st_ino);
-	i->mTime = i->st.st_mtime;
-	i->aTime = i->st.st_atime;
-	i->links = ft_itoa((int)i->st.st_nlink);
-	i->perm  = ft_get_perm(i->st.st_mode);
-	if (i->perm)
-		i->type = i->perm[0];
-	if (!data->has_dir && i->type == 'd')
-		data->has_dir = TRUE;
-	i->has_xattr = ft_has_xattr(path);
-	i->owner = ft_get_owner(i->st.st_uid);
-	i->group = ft_get_group(i->st.st_gid);
-	i->link_target = ft_get_link(path);
 	if (S_ISBLK(i->st.st_mode) || S_ISCHR(i->st.st_mode))
 	{
 		i->dev_major = ft_itoa((int)major(i->st.st_rdev));
@@ -108,17 +98,86 @@ int ft_get_data_entry(char *path, t_info *i, char *name, t_input_data *data)
 	}
 	else
 		i->size = ft_itoa((int)i->st.st_size);
+}
+
+/*
+**  mem_error — marca el fallo de memoria y lo propaga.
+**  fatal corta los bucles de recorrido; exit_code llega hasta main.
+*/
+int	mem_error(t_input_data *data)
+{
+	ft_putstr_fd(PROG_NAME ": memory exhausted\n", STDERR_FILENO);
+	data->exit_code = 2;
+	data->fatal = 1;
+	return (1);
+}
+
+static void	fill_meta(char *path, t_info *i)
+{
+	i->path = ft_strdup(path);
+	i->inode = ft_ulltoa((unsigned long long)i->st.st_ino);
+	i->mTime = i->st.st_mtime;
+	i->aTime = i->st.st_atime;
+	i->links = ft_itoa((int)i->st.st_nlink);
+	i->perm = ft_get_perm(i->st.st_mode);
+	i->has_xattr = ft_has_xattr(path);
+	i->owner = ft_get_owner(i->st.st_uid);
+	i->group = ft_get_group(i->st.st_gid);
+	i->link_target = ft_get_link(path);
+}
+
+int	ft_get_data_entry(char *path, t_info *i, char *name, t_input_data *data)
+{
+	i->name = ft_strdup(name);
+	fill_meta(path, i);
+	if (i->perm)
+		i->type = i->perm[0];
+	if (!data->has_dir && i->type == 'd')
+		data->has_dir = TRUE;
+	fill_size(i);
 	if (has_null_field(i))
-	{
-		ft_putstr_fd(PROG_NAME ": memory exhausted\n", STDERR_FILENO);
-		data->exit_code = 2;
-		data->fatal = 1;
-		return (1);
-	}
+		return (mem_error(data));
 	ft_set_width(i, data);
 	data->total += i->st.st_blocks;
 	return (0);
 }
+
+// int ft_get_data_entry(char *path, t_info *i, char *name, t_input_data *data)
+// {
+// 	i->path  = ft_strdup(path);
+// 	i->name  = ft_strdup(name);
+// 	i->inode = ft_ulltoa((unsigned long long)i->st.st_ino);
+// 	i->mTime = i->st.st_mtime;
+// 	i->aTime = i->st.st_atime;
+// 	i->links = ft_itoa((int)i->st.st_nlink);
+// 	i->perm  = ft_get_perm(i->st.st_mode);
+// 	if (i->perm)
+// 		i->type = i->perm[0];
+// 	if (!data->has_dir && i->type == 'd')
+// 		data->has_dir = TRUE;
+// 	i->has_xattr = ft_has_xattr(path);
+// 	i->owner = ft_get_owner(i->st.st_uid);
+// 	i->group = ft_get_group(i->st.st_gid);
+// 	i->link_target = ft_get_link(path);
+// 	if (S_ISBLK(i->st.st_mode) || S_ISCHR(i->st.st_mode))
+// 	{
+// 		i->dev_major = ft_itoa((int)major(i->st.st_rdev));
+// 		i->dev_minor = ft_itoa((int)minor(i->st.st_rdev));
+// 		i->size = ft_strdup("");
+// 	}
+// 	else
+// 		i->size = ft_itoa((int)i->st.st_size);
+// 	if (has_null_field(i))
+// 	{
+// 		ft_putstr_fd(PROG_NAME ": memory exhausted\n", STDERR_FILENO);
+// 		data->exit_code = 2;
+// 		data->fatal = 1;
+// 		return (1);
+// 	}
+// 	ft_set_width(i, data);
+// 	data->total += i->st.st_blocks;
+// 	return (0);
+// }
 
 //reutilizar esta funcion y agregar condicion cuando sea un directorio
 // if (S_ISDIR) OK se llama a dir 
