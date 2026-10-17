@@ -153,32 +153,70 @@ int is_flag(const char *token, t_input_data  *input)
 	return (TRUE);
 }
 
-int parse_input(char **av, t_input_data *input)
+/*
+**  handle_arg — clasifica un argumento: flag o ruta.
+**  is_flag valida TODOS los caracteres antes de que addFlag active
+**  ninguno, para no dejar el struct a medio rellenar si uno falla.
+*/
+static void	handle_arg(char *token, t_input_data *input)
 {
-    int i;
-    char *token;
-
-    input->is_error = FALSE;
-    i = 1;
-    while (av[i] && input->is_error == FALSE)
-    {
-        token = av[i];
-        if (*token == '-')
-        {
-			if (is_flag(token + 1, input) == TRUE)
-				addFlag(token + 1, input);
-        }
-        else
-            addDir(token, input); 
-        i++;
-    }
-    if (input->is_error == TRUE)
-        return (FALSE);
-    input->_paths = ft_split_arg(input->_root_paths, ':');
-    if (input->_root_paths && !input->_paths)
-    {
-        input->is_error = TRUE;
-        return (parse_error(2, PROG_NAME, ": memory exhausted\n"));
-    }
-    return (TRUE);
+	if (*token == '-')
+	{
+		if (is_flag(token + 1, input) == TRUE)
+			addFlag(token + 1, input);
+	}
+	else
+		addDir(token, input);
 }
+
+int	parse_input(char **av, t_input_data *input)
+{
+	int	i;
+
+	input->is_error = FALSE;
+	i = 1;
+	while (av[i] && input->is_error == FALSE)
+	{
+		handle_arg(av[i], input);
+		i++;
+	}
+	if (input->is_error == TRUE)
+		return (FALSE);
+	input->_paths = ft_split_arg(input->_root_paths, ':');
+	if (input->_root_paths && !input->_paths)
+	{
+		input->is_error = TRUE;
+		return (parse_error(2, PROG_NAME, ": memory exhausted\n"));
+	}
+	return (TRUE);
+}
+
+// int parse_input(char **av, t_input_data *input)
+// {
+//     int i;
+//     char *token;
+
+//     input->is_error = FALSE;
+//     i = 1;
+//     while (av[i] && input->is_error == FALSE)
+//     {
+//         token = av[i];
+//         if (*token == '-')
+//         {
+// 			if (is_flag(token + 1, input) == TRUE)
+// 				addFlag(token + 1, input);
+//         }
+//         else
+//             addDir(token, input); 
+//         i++;
+//     }
+//     if (input->is_error == TRUE)
+//         return (FALSE);
+//     input->_paths = ft_split_arg(input->_root_paths, ':');
+//     if (input->_root_paths && !input->_paths)
+//     {
+//         input->is_error = TRUE;
+//         return (parse_error(2, PROG_NAME, ": memory exhausted\n"));
+//     }
+//     return (TRUE);
+// }
