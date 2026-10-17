@@ -31,9 +31,9 @@ void ls_recursion(t_list **oldNode, t_input_data *input, int argc)
 
 int list_dir(char *path, t_input_data *input, int argc)
 {
-    t_list *new_dir = NULL;
+    t_list *new_dir;
 
-    // input->total = 0;
+    new_dir = NULL;
     reset_width(input);
     if (get_data_dir(&new_dir, path, input))
         return (1);
@@ -69,12 +69,12 @@ int alloc_structs(t_info **file_info, t_list **target)
 // si es un file recupera la info y guarda el resultado en files
 // si es un directory guarda la info en dirs
 // las listas ya estan ordenadas con respecto a los flags 
-int sort_arguments(char *argument, t_list **files, t_list **dirs, t_input_data *input)
+int sort_args(char *args, t_list **files, t_list **dirs, t_input_data *input)
 {
     t_list *target;
     t_info *info;
 
-    if (mystat(argument, input) == 0)
+    if (mystat(args, input) == 0)
         return (1);
     if (alloc_structs(&info, &target) == 0)
     {
@@ -84,7 +84,7 @@ int sort_arguments(char *argument, t_list **files, t_list **dirs, t_input_data *
         return (2);
     }
     info->st = input->st;
-    if (ft_get_data_entry(argument, info, argument, input))
+    if (ft_get_data_entry(args, info, args, input))
     {
         clear_entry(info);
         free(target);
@@ -99,10 +99,12 @@ int sort_arguments(char *argument, t_list **files, t_list **dirs, t_input_data *
 
 void ft_ls(t_input_data *input, int argc)
 {
-    t_list *files = NULL;
-    t_list *dirs = NULL;
+    t_list *files;
+    t_list *dirs;
     int i;
 
+    files = NULL;
+    dirs = NULL;
     if (!input->_paths)
     {
         input->print_count = 0;
@@ -112,7 +114,7 @@ void ft_ls(t_input_data *input, int argc)
     i = 0;
     while (input->_paths[i] && !input->fatal)
     {
-        sort_arguments(input->_paths[i], &files, &dirs, input);
+        sort_args(input->_paths[i], &files, &dirs, input);
         i++;
     }
     if (input->fatal)
@@ -121,5 +123,4 @@ void ft_ls(t_input_data *input, int argc)
         return ;
     }
     print_lists(files, dirs, input, argc);
-    //alloc_free(&dirs, &files, input);
 }

@@ -53,9 +53,11 @@ void print_entry(t_list **new_dir, t_input_data *data, char *path, int argc)
 
 void print_width(int width_max, char *str)
 {
-    int width = width_max;
-    int space = width - ft_strlen(str);
+    int width;
+    int space;
 
+    width = width_max;
+    space = width - ft_strlen(str);
     if (space < 1)
         space = 0;
     while (space)

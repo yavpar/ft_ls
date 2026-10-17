@@ -62,9 +62,10 @@ static int parse_error(int n, char *str, ...)
 
 static void setflag(char flag, int *_flag, t_input_data *input)
 {
-    int i = 0;
+    int i;
     char c;
 
+	i = 0;
     *_flag = TRUE;
     input->is_flag = TRUE;
     while ((c = input->_flags[i]) != 0)

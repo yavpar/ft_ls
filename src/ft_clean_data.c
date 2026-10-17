@@ -42,8 +42,10 @@ void    clear_entry(t_info *i)
 void    clear_list(t_list **list)
 {
 	t_info *i;
-	t_list *current = *list;
+	t_list *current;
 
+	current = *list;
+	i = NULL;
 	if (list == NULL || *list == NULL)
 		return ;
 	while (current)

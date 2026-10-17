@@ -83,40 +83,40 @@ static int has_null_field(t_info *f)
 		|| !f->perm || !f->owner || !f->group || !f->size);
 }
 
-int ft_get_data_entry(char *path, t_info *f_info, char *name, t_input_data *data)
+int ft_get_data_entry(char *path, t_info *i, char *name, t_input_data *data)
 {
-	f_info->path  = ft_strdup(path);
-	f_info->name  = ft_strdup(name);
-	f_info->inode = ft_ulltoa((unsigned long long)f_info->st.st_ino);
-	f_info->mTime = f_info->st.st_mtime;
-	f_info->aTime = f_info->st.st_atime;
-	f_info->links = ft_itoa((int)f_info->st.st_nlink);
-	f_info->perm  = ft_get_perm(f_info->st.st_mode);
-	if (f_info->perm)
-		f_info->type = f_info->perm[0];
-	if (!data->has_dir && f_info->type == 'd')
+	i->path  = ft_strdup(path);
+	i->name  = ft_strdup(name);
+	i->inode = ft_ulltoa((unsigned long long)i->st.st_ino);
+	i->mTime = i->st.st_mtime;
+	i->aTime = i->st.st_atime;
+	i->links = ft_itoa((int)i->st.st_nlink);
+	i->perm  = ft_get_perm(i->st.st_mode);
+	if (i->perm)
+		i->type = i->perm[0];
+	if (!data->has_dir && i->type == 'd')
 		data->has_dir = TRUE;
-	f_info->has_xattr = ft_has_xattr(path);
-	f_info->owner = ft_get_owner(f_info->st.st_uid);
-	f_info->group = ft_get_group(f_info->st.st_gid);
-	f_info->link_target = ft_get_link(path);
-	if (S_ISBLK(f_info->st.st_mode) || S_ISCHR(f_info->st.st_mode))
+	i->has_xattr = ft_has_xattr(path);
+	i->owner = ft_get_owner(i->st.st_uid);
+	i->group = ft_get_group(i->st.st_gid);
+	i->link_target = ft_get_link(path);
+	if (S_ISBLK(i->st.st_mode) || S_ISCHR(i->st.st_mode))
 	{
-		f_info->dev_major = ft_itoa((int)major(f_info->st.st_rdev));
-		f_info->dev_minor = ft_itoa((int)minor(f_info->st.st_rdev));
-		f_info->size = ft_strdup("");
+		i->dev_major = ft_itoa((int)major(i->st.st_rdev));
+		i->dev_minor = ft_itoa((int)minor(i->st.st_rdev));
+		i->size = ft_strdup("");
 	}
 	else
-		f_info->size = ft_itoa((int)f_info->st.st_size);
-	if (has_null_field(f_info))
+		i->size = ft_itoa((int)i->st.st_size);
+	if (has_null_field(i))
 	{
 		ft_putstr_fd(PROG_NAME ": memory exhausted\n", STDERR_FILENO);
 		data->exit_code = 2;
 		data->fatal = 1;
 		return (1);
 	}
-	ft_set_width(f_info, data);
-	data->total += f_info->st.st_blocks;
+	ft_set_width(i, data);
+	data->total += i->st.st_blocks;
 	return (0);
 }
 
@@ -159,8 +159,9 @@ int read_entry(t_info *file_info, char *name, t_input_data *input, char *path)
 	return (1);
 }
 
-// recorre el directorio y guarda una lista con la informacion de cada archivo/directorio encontrado
-// la lista se crea ya ordenadamente con respecto los flags
+//	recorre el directorio y guarda una lista con la informacion de cada
+//	archivo/directorio encontrado
+//	la lista se crea ya ordenadamente con respecto los flags
 int get_data_dir(t_list **lst_dir, char *path, t_input_data *input)
 {
 	DIR *dir;

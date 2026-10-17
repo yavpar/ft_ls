@@ -22,8 +22,11 @@
 
 int	cmp_atime_desc(void *a, void *b)
 {
-	t_info	*fa = (t_info *)a;
-	t_info	*fb = (t_info *)b;
+	t_info	*fa;
+	t_info	*fb;
+
+	fa = (t_info *)a;
+	fb = (t_info *)b;
 
 	if (fa->st.st_atime == fb->st.st_atime
 		&& ST_ATIME_NS(fa->st) == ST_ATIME_NS(fb->st))
@@ -35,8 +38,11 @@ int	cmp_atime_desc(void *a, void *b)
 
 int	cmp_atime_asc(void *a, void *b)
 {
-	t_info	*fa = (t_info *)a;
-	t_info	*fb = (t_info *)b;
+	t_info	*fa;
+	t_info	*fb;
+
+	fa = (t_info *)a;
+	fb = (t_info *)b;
 
 	if (fa->st.st_atime == fb->st.st_atime
 		&& ST_ATIME_NS(fa->st) == ST_ATIME_NS(fb->st))
