@@ -25,12 +25,6 @@ int	mystat(char *path, t_input_data *input)
 
 void	print_lists(t_list *files, t_list *dirs, t_input_data *input, int argc)
 {
-	// para bono si flag -d se imprimen primero los dirs y despues files
-	// if (input->is_d)
-	// {
-	//     print_directory(&dirs, &files, input);
-	//     return ;
-	// }
 	input->dir_count = ft_lstsize(dirs);
 	if (files)
 	{
@@ -48,28 +42,26 @@ void	print_lists(t_list *files, t_list *dirs, t_input_data *input, int argc)
 // ordena 'data' en 'dir' con respecto a los flags en input
 int	sort_struct(t_list **dir, t_list *data, t_input_data *input)
 {
-	int pos;
-	int (*cmp)(void *, void *);
+	int	pos;
+	int	(*cmp)(void *, void *);
 
 	pos = 0;
-
-	if (input->is_t && input->is_r) // [-tr]
+	if (input->is_t && input->is_r)
 		cmp = cmp_mtime_asc;
-	else if (input->is_t) // [-t]
+	else if (input->is_t)
 		cmp = cmp_mtime_desc;
-	else if (input->is_r) // [-r]
+	else if (input->is_r)
 		cmp = cmp_name_desc;
 	else
 		cmp = cmp_name_asc;
-
 	pos = ft_lst_find_if(dir, data, cmp);
 	ft_lst_insert(dir, data, pos);
-	return TRUE;
+	return (TRUE);
 }
 
 static void	ft_set_width2(t_info *f_info, t_input_data *data)
 {
-	int len;
+	int	len;
 
 	if (f_info->group)
 	{
@@ -77,6 +69,7 @@ static void	ft_set_width2(t_info *f_info, t_input_data *data)
 		if (len > data->group_width)
 			data->group_width = len;
 	}
+	if (f_info->size)
 	{
 		len = (int)ft_strlen(f_info->size);
 		if (len > data->size_width)
@@ -99,7 +92,6 @@ static void	ft_set_width2(t_info *f_info, t_input_data *data)
 	}
 }
 
-
 /*
 **  ft_set_width — actualiza los anchos maximos de cada columna en 'data'
 **  Se llama por cada entrada encontrada en get_data_dir.
@@ -108,9 +100,10 @@ static void	ft_set_width2(t_info *f_info, t_input_data *data)
 */
 void	ft_set_width(t_info *f_info, t_input_data *data)
 {
-	int len;
+	int	len;
+
 	if (data->is_a == 0 && (f_info->name[0] == '.'))
-		return;
+		return ;
 	if (f_info->inode)
 	{
 		len = (int)ft_strlen(f_info->inode);

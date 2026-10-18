@@ -12,7 +12,7 @@
 
 #include "ft_ls.h"
 
-static void	setflag(char flag, int *_flag, t_input_data *input)
+void	setflag(char flag, int *_flag, t_input_data *input)
 {
 	int		i;
 	char	c;
@@ -25,8 +25,8 @@ static void	setflag(char flag, int *_flag, t_input_data *input)
 	{
 		if (c == flag)
 			break ;
-		c = input->_flags[i];
 		i++;
+		c = input->_flags[i];
 	}
 	if (c != flag)
 		input->_flags[i] = flag;

@@ -38,9 +38,9 @@ static char	*build_dev_str(t_info *i, t_input_data *d)
 */
 void	compose_dev_size(t_list **lst, t_input_data *data)
 {
-	t_list *cur;
-	t_info *i;
-	int     len;
+	t_list	*cur;
+	t_info	*i;
+	int		len;
 
 	cur = *lst;
 	while (cur)
@@ -60,8 +60,8 @@ void	compose_dev_size(t_list **lst, t_input_data *data)
 
 void	print_directories(t_list **dirs, t_input_data *input, int argc)
 {
-	t_list *current;
-	t_info *i;
+	t_list	*current;
+	t_info	*i;
 
 	current = *dirs;
 	while (current && !input->fatal)
@@ -182,9 +182,9 @@ int	ft_get_data_entry(char *path, t_info *i, char *name, t_input_data *data)
 // if (S_ISDIR) OK se llama a dir 
 DIR	*open_dir(char *path, t_input_data *input)
 {
-	DIR *dir = NULL;
+	DIR	*dir;
 
-	// input->total = input->st.st_blocks;
+	dir = NULL;
 	dir = opendir(path);
 	if (!dir)
 	{
@@ -192,12 +192,12 @@ DIR	*open_dir(char *path, t_input_data *input)
 		opendir_error(path, errno);
 		return (NULL);
 	}
-	return(dir);
+	return (dir);
 }
 
 int	read_entry(t_info *file_info, char *name, t_input_data *input, char *path)
 {
-	char *new_path;
+	char	*new_path;
 
 	new_path = ft_join_path(path, name);
 	if (!new_path)
@@ -222,10 +222,10 @@ int	read_entry(t_info *file_info, char *name, t_input_data *input, char *path)
 //	la lista se crea ya ordenadamente con respecto los flags
 int	get_data_dir(t_list **lst_dir, char *path, t_input_data *input)
 {
-	DIR *dir;
-	struct dirent *entry;
-	t_info *file_info;
-	t_list *target;
+	DIR				*dir;
+	struct dirent	*entry;
+	t_info			*file_info;
+	t_list			*target;
 
 	dir = open_dir(path, input);
 	if (!dir)

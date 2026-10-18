@@ -21,7 +21,7 @@ void	reset_width(t_input_data *input)
 	input->links_width = 0;
 	input->linkpath_width = 0;
 	input->major_width = 0;
-	input->minor_width = 0; 
+	input->minor_width = 0;
 }
 
 static void	init_input_struct(t_input_data *input)
@@ -46,7 +46,7 @@ static void	init_input_struct(t_input_data *input)
 
 int	main(int ac, char **av)
 {
-	t_input_data input;
+	t_input_data	input;
 
 	init_input_struct(&input);
 	if (parse_input(av, &input) == FALSE)
