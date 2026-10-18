@@ -35,7 +35,6 @@ SRC_FILES =	program \
 			ft_print_size \
 			ft_print_date \
 			ft_print_group \
-			ft_print_inode \
 			ft_print_link \
 			ft_print_perm \
 			ft_print_owner \
