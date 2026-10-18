@@ -98,8 +98,8 @@ void	print_entry(t_list **new_dir, t_input_data *data, char *path, int argc)
 
 void	print_width(int width_max, char *str)
 {
-	int width;
-	int space;
+	int	width;
+	int	space;
 
 	width = width_max;
 	space = width - ft_strlen(str);
@@ -121,15 +121,7 @@ void	print_directory(t_list **dirs, t_list **files, t_input_data *input)
 	}
 	if (files && *dirs)
 	{
-		print_entry(files, input, NULL, 0); 
+		print_entry(files, input, NULL, 0);
 		ft_lstclear(files, free);
 	}
 }
-/*
-ahora que tenemos el makefile separando cada programa, necesito ahora modificar los parse de cada uno, ya que el mandatory solo gestiona los flags -larRt. 
-entonces para comenzar necesito que el parse haga:
-aceptar unicamente esos flags, sino sale del programa con el mensaje adecuado y el valor de retorno que el ls lanza en fedora. 
-como ls sin el flag -l es un bono, voy a imponer que si en los flags no esta -l lanzo igual un mensaje de error a la excepcion de que no halla ningun flag entonces imprime cada nombre del directorio en una sola columna, cosa que ya el programa lo hace. 
-dime que modificaciones se deben realizar? sin modificar el archivo al menos que yo te lo diga.
-revisa el main y el parse
-*/

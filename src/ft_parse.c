@@ -55,7 +55,8 @@ static void	addflag(char *token, t_input_data *input)
 	}
 }
 
-// agregar los path con ':' como separador path1:path2:path3 luego se llama con la funcion 'split_args(':')' 
+// agregar los path con ':' como separador path1:path2:path3
+// luego se llama con la funcion 'split_args(':')' 
 static void	adddir(char *token, t_input_data *input)
 {
 	char	*temp;

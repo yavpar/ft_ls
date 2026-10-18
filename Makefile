@@ -44,6 +44,7 @@ SRC_FILES =	program \
 			ft_cmp_aTime \
 			ft_cmp_mTime \
 			ft_cmp_str \
+			ft_set_width \
 			ft_clean_data
 
 SRC_FILES_BONUS =	program_bonus \
