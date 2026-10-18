@@ -141,4 +141,9 @@ int     err_in_readdir(t_info *f_info, t_list *target, t_list **lst_dir, DIR *di
 void    clear_list(t_list **list);
 void    clear_entry(t_info *i);
 
+void	compose_dev_size(t_list **lst, t_input_data *data);
+void	fill_meta(char *path, t_info *i);
+void	fill_size(t_info *i);
+int     has_null_field(t_info *f);
+
 #endif

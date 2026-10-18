@@ -41,3 +41,15 @@ void	access_error(char *path, int _errno)
 {
 	print_err(": cannot access '", path, _errno);
 }
+
+/*
+**  mem_error — marca el fallo de memoria y lo propaga.
+**  fatal corta los bucles de recorrido; exit_code llega hasta main.
+*/
+int	mem_error(t_input_data *data)
+{
+	ft_putstr_fd(PROG_NAME ": memory exhausted\n", STDERR_FILENO);
+	data->exit_code = 2;
+	data->fatal = 1;
+	return (1);
+}

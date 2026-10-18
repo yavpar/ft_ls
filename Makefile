@@ -29,6 +29,7 @@ SRC_FILES =	program \
 			ft_ls \
 			ft_errors \
 			ft_list_dir \
+			ft_list_dir_utils \
 			ft_print \
 			ft_print_name \
 			ft_print_size \
