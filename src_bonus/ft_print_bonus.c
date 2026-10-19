@@ -15,7 +15,7 @@
 static void print_header(char *path, t_input_data *data, int argc)
 {
     (void)argc;
-    if (path != NULL && (data->dir_count > 1 || data->is_R))
+    if (path != NULL && (data->dir_count > 1 || data->is_rec))
         ft_printf("%s:\n", path);
     if (path != NULL)
     {
@@ -41,7 +41,7 @@ void print_entry(t_list **new_dir, t_input_data *data, char *path, int argc)
 
     if (data->is_l)
         print_header(path, data, argc);
-    else if (path != NULL && (data->dir_count > 1 || data->is_R))
+    else if (path != NULL && (data->dir_count > 1 || data->is_rec))
         ft_printf("%s:\n", path);
     data->print_count++;
     current = *new_dir;

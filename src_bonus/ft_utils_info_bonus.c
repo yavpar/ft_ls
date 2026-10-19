@@ -24,8 +24,8 @@ static void print_info(t_info *f, int argc)
     ft_printf("  " C_YELLOW "owner"     C_RESET " = %s", f->owner      ? f->owner      : "(null)");
     ft_printf("  " C_YELLOW "group"     C_RESET " = %s", f->group      ? f->group      : "(null)");
     ft_printf("  " C_YELLOW "size"      C_RESET " = %d", (int)f->st.st_size);
-    ft_printf("  " C_YELLOW "mtime"     C_RESET " = %d", (int)f->mTime);
-    ft_printf("  " C_YELLOW "atime"     C_RESET " = %d", (int)f->aTime);
+    ft_printf("  " C_YELLOW "mtime"     C_RESET " = %d", (int)f->mtime);
+    ft_printf("  " C_YELLOW "atime"     C_RESET " = %d", (int)f->atime);
     ft_printf("  " C_YELLOW "has_xattr" C_RESET " = %d", f->has_xattr);
     ft_printf("  " C_YELLOW "link_tgt"  C_RESET " = %s", f->link_target ? f->link_target : "(none)");
     ft_printf("\n\n");

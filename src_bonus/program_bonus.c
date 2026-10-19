@@ -29,7 +29,7 @@ static void init_input_struct(t_input_data *input)
 {
     reset_width(input);
     input->is_r = 0;
-    input->is_R = 0;
+    input->is_rec = 0;
     input->is_a = 0;
     input->is_t = 0;
     input->is_l = 0;

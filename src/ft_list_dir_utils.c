@@ -89,8 +89,8 @@ void	fill_meta(char *path, t_info *i)
 {
 	i->path = ft_strdup(path);
 	i->inode = ft_ulltoa((unsigned long long)i->st.st_ino);
-	i->mTime = i->st.st_mtime;
-	i->aTime = i->st.st_atime;
+	i->mtime = i->st.st_mtime;
+	i->atime = i->st.st_atime;
 	i->links = ft_itoa((int)i->st.st_nlink);
 	i->perm = ft_get_perm(i->st.st_mode);
 	i->has_xattr = ft_has_xattr(path);

@@ -150,7 +150,7 @@ static void addFlag(char *token, t_input_data *input)
 		else if (*token == 'a')
 			setflag('a', &input->is_a, input);
 		else if (*token == 'R')
-			setflag('R', &input->is_R, input);
+			setflag('R', &input->is_rec, input);
 		else if (*token == 't')
 			setflag('t', &input->is_t, input);
 		else
@@ -174,7 +174,7 @@ static void addFlag(char *token, t_input_data *input)
 //         else if (*token == 'a')
 //             setflag('a', &input->is_a, input);
 //         else if (*token == 'R')
-//             setflag('R', &input->is_R, input);
+//             setflag('R', &input->is_rec, input);
 //         else if (*token == 'u')
 //             setflag('u', &input->is_u, input);
 //         else if (*token == 'g')

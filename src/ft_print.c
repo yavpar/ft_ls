@@ -15,7 +15,7 @@
 static void	print_header(char *path, t_input_data *data, int argc)
 {
 	(void)argc;
-	if (path != NULL && (data->dir_count > 1 || data->is_R))
+	if (path != NULL && (data->dir_count > 1 || data->is_rec))
 		ft_printf("%s:\n", path);
 	if (path != NULL)
 		ft_printf("total %d\n", data->total / 2);
@@ -26,7 +26,7 @@ static void	print_header(char *path, t_input_data *data, int argc)
 **  Sin -l solo salen inodo y nombre; el resto de columnas pertenecen
 **  al formato largo.
 */
-static void	print_one(t_info *info, t_input_data *data, funct *cols)
+static void	print_one(t_info *info, t_input_data *data, t_funct *cols)
 {
 	int	i;
 
@@ -42,7 +42,7 @@ static void	print_one(t_info *info, t_input_data *data, funct *cols)
 void	print_entry(t_list **new_dir, t_input_data *data, char *path, int argc)
 {
 	t_list	*current;
-	funct	cols[8];
+	t_funct	cols[8];
 
 	cols[0] = print_col_perm;
 	cols[1] = print_col_link;
@@ -54,7 +54,7 @@ void	print_entry(t_list **new_dir, t_input_data *data, char *path, int argc)
 	cols[7] = NULL;
 	if (data->is_l)
 		print_header(path, data, argc);
-	else if (path != NULL && (data->dir_count > 1 || data->is_R))
+	else if (path != NULL && (data->dir_count > 1 || data->is_rec))
 		ft_printf("%s:\n", path);
 	data->print_count++;
 	current = *new_dir;

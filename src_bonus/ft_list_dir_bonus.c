@@ -92,8 +92,8 @@ int ft_get_data_entry(char *path, t_info *f_info, char *name, t_input_data *data
 		f_info->inode = ft_strdup("?");
 	else
 		{f_info->inode = ft_ulltoa((unsigned long long)f_info->st.st_ino);}
-	f_info->mTime = f_info->st.st_mtime;
-	f_info->aTime = f_info->st.st_atime;
+	f_info->mtime = f_info->st.st_mtime;
+	f_info->atime = f_info->st.st_atime;
 	f_info->links = ft_itoa((int)f_info->st.st_nlink);
 	f_info->perm  = ft_get_perm(f_info->st.st_mode);
 	if (f_info->perm)

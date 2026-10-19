@@ -25,7 +25,7 @@
 typedef struct s_input_data
 {
     int is_r;
-    int is_R;
+    int is_rec;
     int is_u;
     int is_d;
     int is_g;
@@ -66,8 +66,8 @@ typedef struct s_info
     int has_xattr;
     int has_acl;
     int has_selinux;
-    time_t mTime;
-    time_t aTime;
+    time_t mtime;
+    time_t atime;
     char type;
     char *path;
     char *inode;
