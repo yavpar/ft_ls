@@ -96,15 +96,18 @@ int	get_data_dir(t_list **lst_dir, char *path, t_input_data *input)
 		return (1);
 	input->total = 0;
 	input->has_dir = FALSE;
-	while ((entry = readdir(dir)) != NULL)
+	entry = readdir(dir);
+	while (entry)
 	{
-		if (!input->is_a && entry->d_name[0] == '.')
-			continue ;
-		if (alloc_structs(&file_info, &target) == 0)
-			return (closedir(dir), mem_error(input));
-		if (read_entry(file_info, entry->d_name, input, path) == 0)
-		   return (err_in_readdir(file_info, target, lst_dir, dir));
-		sort_struct(lst_dir, target, input);
+		if (input->is_a || entry->d_name[0] != '.')
+		{
+			if (alloc_structs(&file_info, &target) == 0)
+				return (closedir(dir), mem_error(input));
+			if (read_entry(file_info, entry->d_name, input, path) == 0)
+				return (err_in_readdir(file_info, target, lst_dir, dir));
+			sort_struct(lst_dir, target, input);
+		}
+		entry = readdir(dir);
 	}
 	closedir(dir);
 	return (0);
