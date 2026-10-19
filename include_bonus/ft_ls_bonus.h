@@ -87,6 +87,8 @@ typedef struct s_info
 int     parse_input(char **av, t_input_data *input);
 void    reset_width(t_input_data *input);
 int     parse_error(int n, char *str, ...);
+int     is_flag(const char *token, t_input_data *input);
+void    setflag(char flag, int *_flag, t_input_data *input);
 
 /*      ft_ls.c                         */
 void    ft_ls(t_input_data *input, int argc);

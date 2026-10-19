@@ -48,6 +48,7 @@ SRC_FILES =	program \
 
 SRC_FILES_BONUS =	program_bonus \
 					ft_parse_bonus \
+					ft_parse_utils_bonus \
 					ft_ls_bonus \
 					ft_errors_bonus \
 					ft_list_dir_bonus \
