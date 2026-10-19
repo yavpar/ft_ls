@@ -24,63 +24,63 @@
 
 typedef struct s_input_data
 {
-    int is_r;
-    int is_rec;
-    int is_u;
-    int is_d;
-    int is_g;
-    int is_G;
-    int is_a;
-    int is_t;
-    int is_h;
-    int is_l;
-    int is_i;
-    int is_f;
-    int is_error;
-    int is_color;
-    int exit_code;
-    int has_dir;
-    int total;
-    int inode_width;
-    int owner_width;
-    int group_width;
-    int size_width;
-    int links_width;
-    int linkpath_width;
-    int fatal;
-    int major_width;
-    int minor_width;
-    int is_flag;
-    int print_count;
-    int dir_count;
-    char *_root_paths;
-    char **_paths;
-    char _flags[12];
-    char *_strrno;
-    struct stat st;
+	int is_r;
+	int is_rec;
+	int is_u;
+	int is_d;
+	int is_g;
+	int is_G;
+	int is_a;
+	int is_t;
+	int is_h;
+	int is_l;
+	int is_i;
+	int is_f;
+	int is_error;
+	int is_color;
+	int exit_code;
+	int has_dir;
+	int total;
+	int inode_width;
+	int owner_width;
+	int group_width;
+	int size_width;
+	int links_width;
+	int linkpath_width;
+	int fatal;
+	int major_width;
+	int minor_width;
+	int is_flag;
+	int print_count;
+	int dir_count;
+	char *_root_paths;
+	char **_paths;
+	char _flags[12];
+	char *_strrno;
+	struct stat st;
 }       t_input_data;
 
 typedef struct s_info
 {
-    struct stat st;
-    int has_xattr;
-    int has_acl;
-    int has_selinux;
-    time_t mtime;
-    time_t atime;
-    char type;
-    char *path;
-    char *inode;
-    char *perm;
-    char *links;
-    char *owner;
-    char *group;
-    char *name;
-    char *link_target;
-    char *date;
-    char *size;
-    char *dev_major;
-    char *dev_minor;
+	struct stat st;
+	int has_xattr;
+	int has_acl;
+	int has_selinux;
+	time_t mtime;
+	time_t atime;
+	char type;
+	char *path;
+	char *inode;
+	char *perm;
+	char *links;
+	char *owner;
+	char *group;
+	char *name;
+	char *link_target;
+	char *date;
+	char *size;
+	char *dev_major;
+	char *dev_minor;
 }       t_info;
 
 /*      parse                           */
@@ -116,7 +116,7 @@ int     cmp_mtime_desc(void *a, void *b);
 int     cmp_str(char *a, char *b);
 
 /*       funciones para imprimir columnas de informacion    */
-typedef void (*funct) (t_info *entry, t_input_data *data);
+typedef void (*t_funct) (t_info *entry, t_input_data *data);
 void    print_col_inode(t_info *entry, t_input_data *data);
 void    print_col_perm(t_info *entry, t_input_data *data);
 void    print_col_link(t_info *entry, t_input_data *data);
@@ -142,10 +142,18 @@ void    print_files(t_list  **files, t_input_data *input);
 void    print_directories(t_list **dirs, t_input_data *input, int argc);
 void    print_directory(t_list **dirs, t_list **files, t_input_data *input);
 
-void    opendir_error(char *path, int _errno);
-void    access_error(char *path, int _errno);
-void    alloc_free(t_list **dir, t_list **files, t_input_data *input);
-void    free_data(t_input_data *input);
-int     err_in_readdir(t_info *f_info, t_list *target, t_list **lst_dir, DIR *dir );
-void    clear_list(t_list **list);
+void			opendir_error(char *path, int _errno);
+void			access_error(char *path, int _errno);
+void			alloc_free(t_list **dir, t_list **files, t_input_data *input);
+void			free_data(t_input_data *input);
+int				err_in_readdir(t_info *f, t_list *target,\
+					t_list **ldir, DIR *dir);
+void            clear_list(t_list **list);
+
+void            t_set_width(t_info *f_info, t_input_data *data);
+int             has_null_field(t_info *f);
+void            fill_size(t_info *i, t_input_data *data);
+void            fill_meta(char *path, t_info *i);
+int             mem_error(t_input_data *data);
+
 #endif

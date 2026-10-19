@@ -48,6 +48,7 @@ int	main(int ac, char **av)
 {
 	t_input_data	input;
 
+	ft_memset(&input, 0, sizeof(t_input_data));
 	init_input_struct(&input);
 	if (parse_input(av, &input) == FALSE)
 	{

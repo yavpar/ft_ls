@@ -88,7 +88,10 @@ void	fill_size(t_info *i)
 void	fill_meta(char *path, t_info *i)
 {
 	i->path = ft_strdup(path);
-	i->inode = ft_ulltoa((unsigned long long)i->st.st_ino);
+	if (i->st.st_ino == 0)
+		i->inode = ft_strdup("?");
+	else
+		i->inode = ft_ulltoa((unsigned long long)i->st.st_ino);
 	i->mtime = i->st.st_mtime;
 	i->atime = i->st.st_atime;
 	i->links = ft_itoa((int)i->st.st_nlink);

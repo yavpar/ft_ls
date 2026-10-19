@@ -52,6 +52,7 @@ SRC_FILES_BONUS =	program_bonus \
 					ft_ls_bonus \
 					ft_errors_bonus \
 					ft_list_dir_bonus \
+					ft_list_dir_utils_bonus \
 					ft_print_bonus \
 					ft_print_name_bonus \
 					ft_print_size_bonus \
@@ -66,6 +67,7 @@ SRC_FILES_BONUS =	program_bonus \
 					ft_cmp_aTime_bonus \
 					ft_cmp_mTime_bonus \
 					ft_cmp_str_bonus \
+					ft_set_width_bonus \
 					ft_clean_data_bonus
 
 #ft_utils_info 
