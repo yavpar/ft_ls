@@ -30,10 +30,5 @@
 */
 int	ft_has_acl(char *path)
 {
-#ifdef __APPLE__
-	(void)path;
-	return (0);
-#else
 	return (lgetxattr(path, "system.posix_acl_access", NULL, 0) >= 0);
-#endif
 }

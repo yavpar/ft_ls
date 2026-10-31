@@ -29,25 +29,41 @@
 **      cmp(c, b) = FALSE  → seguir
 **      cmp(c, d) = TRUE   → posicion 1 (entre b y d)
 **      retorna 1
+
+	t_list  *current;    nodo actual recorrido en cada iteracion
+	int     pos;         posicion actual en la lista, empieza en 0
+
+	if (!lst || !*lst)   lista vacia: la posicion es siempre 0
+		return (0);
+	current = *lst;      empezamos desde el primer nodo (head)
+	pos = 0;             posicion inicial: antes del primer nodo
+	while (current)      recorremos hasta llegar al final (NULL)
+	{
+		 aplicamos la funcion de comparacion entre new y el nodo actual
+		 si cmp retorna TRUE: 
+				new pertenece ANTES que current → posicion encontrada
+		if (cmp(new->content, current->content))
+			return (pos);    retornamos la posicion donde insertar
+		current = current->next;     avanzamos al siguiente nodo
+		pos++;                       incrementamos la posicion
+	}
+	return (pos);    new va al final: retornamos el tamaño de la lista 
 */
-
-int ft_lst_find_if(t_list **lst, t_list *new, int (*cmp)(void *, void *))
+int	ft_lst_find_if(t_list **lst, t_list *new, int (*cmp)(void *, void *))
 {
-    t_list  *current;   /* nodo actual recorrido en cada iteracion */
-    int     pos;        /* posicion actual en la lista, empieza en 0 */
+	t_list	*current;
+	int		pos;
 
-    if (!lst || !*lst)  /* lista vacia: la posicion es siempre 0 */
-        return (0);
-    current = *lst;     /* empezamos desde el primer nodo (head) */
-    pos = 0;            /* posicion inicial: antes del primer nodo */
-    while (current)     /* recorremos hasta llegar al final (NULL) */
-    {
-        /* aplicamos la funcion de comparacion entre new y el nodo actual */
-        /* si cmp retorna TRUE: new pertenece ANTES que current → posicion encontrada */
-        if (cmp(new->content, current->content))
-            return (pos);   /* retornamos la posicion donde insertar */
-        current = current->next;    /* avanzamos al siguiente nodo */
-        pos++;                      /* incrementamos la posicion */
-    }
-    return (pos);   /* new va al final: retornamos el tamaño de la lista */
+	if (!lst || !*lst)
+		return (0);
+	current = *lst;
+	pos = 0;
+	while (current)
+	{
+		if (cmp(new->content, current->content))
+			return (pos);
+		current = current->next;
+		pos++;
+	}
+	return (pos);
 }

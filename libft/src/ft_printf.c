@@ -14,7 +14,8 @@
 
 static int	ft_print_args(va_list ap, t_flags *flags)
 {
-	int	k;
+	int					k;
+	unsigned long long	hex;
 
 	k = 0;
 	if (flags->type == 'c')
@@ -28,7 +29,10 @@ static int	ft_print_args(va_list ap, t_flags *flags)
 	else if (flags->type == 'p')
 		k += ft_print_ptr(va_arg(ap, void *), flags);
 	else if (flags->type == 'x' || flags->type == 'X')
-		k += ft_print_hex((unsigned long long)va_arg(ap, unsigned int), flags);
+	{
+		hex = (unsigned long long)va_arg(ap, unsigned int);
+		k += ft_print_hex(hex, flags);
+	}
 	else if (flags->type == '%')
 		k += write(1, "%", 1);
 	return (k);
@@ -42,11 +46,25 @@ static void	init_format_spec(t_flags *flags)
 	flags->hash = 0;
 }
 
+/*
+**  print_literal — escribe el tramo de texto hasta el siguiente '%'.
+**  Avanza el puntero del formato y devuelve los bytes escritos.
+*/
+static int	print_literal(const char **fmt)
+{
+	const char	*start;
+
+	start = *fmt;
+	while (**fmt && **fmt != '%')
+		(*fmt)++;
+	return (write(1, start, *fmt - start));
+}
+
 int	ft_printf(const char *fmt, ...)
 {
-	va_list		ap;
-	int			k;
-	t_flags		flags;
+	va_list	ap;
+	int		k;
+	t_flags	flags;
 
 	if (!fmt)
 		return (-1);
@@ -57,19 +75,12 @@ int	ft_printf(const char *fmt, ...)
 		init_format_spec(&flags);
 		if (*fmt == '%')
 		{
-				fmt++;
-				fmt += ft_parse_format_spec(fmt, &flags);
-				k += ft_print_args(ap, &flags);
+			fmt++;
+			fmt += ft_parse_format_spec(fmt, &flags);
+			k += ft_print_args(ap, &flags);
 		}
 		else
-		{
-			// k += write(1, fmt, 1); // write de 1 byte por iteracion
-			// fmt++;
-			const char	*start = fmt;          // acumula texto plano
-			while (*fmt && *fmt != '%')
-				fmt++;
-			k += write(1, start, fmt - start); // un solo write del segmento
-		}
+			k += print_literal(&fmt);
 	}
 	va_end(ap);
 	return (k);

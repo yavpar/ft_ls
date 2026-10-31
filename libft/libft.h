@@ -22,29 +22,27 @@
 # include <stdarg.h>
 # include <fcntl.h>
 /*		ft_ls		*/
-#include <sys/stat.h>
-#include <sys/xattr.h>
-#include <errno.h>
-#include <string.h>
-#include <pwd.h>// getowner
-#include <grp.h> // getgroup
-#include <dirent.h> // opendir() readdir()
-#ifdef __linux__
+# include <sys/stat.h>
+# include <sys/xattr.h>
+# include <errno.h>
+# include <string.h>
+# include <pwd.h>
+# include <grp.h> 
+# include <dirent.h>
 # include <sys/sysmacros.h>
-#endif
 /*		ft_ls		*/
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 1
 # endif
 
-#define C_RESET     "\033[0m"
-#define C_BOLD      "\033[1m"
-#define C_RED       "\033[31m"
-#define C_GREEN     "\033[32m"
-#define C_YELLOW    "\033[33m"
-#define C_BLUE      "\033[1;34m"
-#define C_CYAN      "\033[36m"
-#define C_MAGENTA   "\033[35m"
+# define C_RESET     "\033[0m"
+# define C_BOLD      "\033[1m"
+# define C_RED       "\033[31m"
+# define C_GREEN     "\033[32m"
+# define C_YELLOW    "\033[33m"
+# define C_BLUE      "\033[1;34m"
+# define C_CYAN      "\033[36m"
+# define C_MAGENTA   "\033[35m"
 
 typedef struct s_list
 {
@@ -79,7 +77,8 @@ void				ft_lstclear(t_list **lst, void (*del)(void *));
 void				ft_lstiter(t_list *lst, void (*f)(void *));
 t_list				*ft_lstmap(t_list *lst, void *(*f)(void *),
 						void (*del)(void *));
-int					ft_lst_find_if(t_list **lst, t_list *new, int (*cmp)(void *, void *));
+int					ft_lst_find_if(t_list **lst, t_list *new,\
+	int (*cmp)(void *, void *));
 void				ft_lst_insert(t_list **lst, t_list *new, int pos);
 int					ft_max(int a, int b);
 int					ft_min(int a, int b);
@@ -97,7 +96,8 @@ char				*ft_strrchr(const char *s, int c);
 int					ft_tolower(int c);
 int					ft_toupper(int c);
 char				*ft_strdup(const char *s);
-char				*ft_substr(const char *s, unsigned int start, size_t len);
+char				*ft_substr(const char *s, unsigned int start,\
+	size_t len);
 char				*ft_strjoin(char const *s1, char const *s2);
 char				*ft_strnjoin(int n, char *str, ...);
 char				*ft_strtrim(char const *s1, char const *set);

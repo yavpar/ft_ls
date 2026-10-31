@@ -12,26 +12,24 @@
 
 #include "libft.h"
 
-char    *ft_join_path(char *dir, char *file)
+char	*ft_join_path(char *dir, char *file)
 {
-    char    *path;
+	char	*path;
+	int		len;
 
-    if (!dir && !file)
-        return NULL;
-    if (!file)
-        return (ft_strdup(dir));
-    if (!dir)
-        return (ft_strdup(file));
-    
-    int len = ft_strlen(dir) + ft_strlen(file) + 2;
-    path = ft_calloc(len, sizeof(char));
-    if (!path)
-        return NULL;
-
-    ft_strlcat(path, dir, len);
-    if (dir[ft_strlen(dir) - 1] != '/')
-        ft_strlcat(path, "/", len);
-    ft_strlcat(path, file, len);
-
-    return (path);
+	if (!dir && !file)
+		return (NULL);
+	if (!file)
+		return (ft_strdup(dir));
+	if (!dir)
+		return (ft_strdup(file));
+	len = ft_strlen(dir) + ft_strlen(file) + 2;
+	path = ft_calloc(len, sizeof(char));
+	if (!path)
+		return (NULL);
+	ft_strlcat(path, dir, len);
+	if (dir[ft_strlen(dir) - 1] != '/')
+		ft_strlcat(path, "/", len);
+	ft_strlcat(path, file, len);
+	return (path);
 }

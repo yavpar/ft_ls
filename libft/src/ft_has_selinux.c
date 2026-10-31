@@ -28,10 +28,5 @@
 */
 int	ft_has_selinux(char *path)
 {
-#ifdef __APPLE__
-	(void)path;
-	return (0);
-#else
 	return (lgetxattr(path, "security.selinux", NULL, 0) >= 0);
-#endif
 }

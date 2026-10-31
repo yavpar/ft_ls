@@ -14,29 +14,16 @@
 
 int	ft_print_unsigned(unsigned int u)
 {
-	// int	div;
-	// int	k;
-	// k = 0;
-	// div = 1;
-	// while (u / div >= 10)
-	// 	div *= 10;
-	// while (div > 0)
-	// {
-	// 	k += ft_putchar((u / div) + '0'); // write por cada digito
-	// 	u %= div;
-	// 	div /= 10;
-	// }
-	// return (k);
-	char			buf[10]; // buffer: max "4294967295" = 10 chars
-	int				i;
+	char	buf[10];
+	int		i;
 
 	if (u == 0)
 		return (write(1, "0", 1));
 	i = 10;
-	while (u > 0)            // construye digitos de atras hacia adelante
+	while (u > 0)
 	{
 		buf[--i] = (u % 10) + '0';
 		u /= 10;
 	}
-	return (write(1, buf + i, 10 - i)); // un solo write
+	return (write(1, buf + i, 10 - i));
 }
