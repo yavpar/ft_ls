@@ -35,7 +35,7 @@ static void	init_input_struct(t_input_data *input)
 	input->is_h = 0;
 	input->is_i = 0;
 	input->is_g = 0;
-	input->is_G = 0;
+	input->is_no_group = 0;
 	input->is_error = 0;
 	input->exit_code = 0;
 	input->fatal = 0;

@@ -15,10 +15,12 @@ ft_ls_asan
 lab/
 /tmp/
 doc/analisis_norma_src.md
+doc/refactor_norma_25.md
 
 # Basura de macOS (volumen compartido)
 ._*
 .DS_Store
+.bonus
 
 # Configuracion local de herramientas
 .claude/

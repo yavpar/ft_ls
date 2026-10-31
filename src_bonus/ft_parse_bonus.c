@@ -33,7 +33,7 @@ static void	addflag2(char *token, t_input_data *input)
 	else if (*token == 'h')
 		setflag('h', &input->is_h, input);
 	else
-		setflag('G', &input->is_G, input);
+		setflag('G', &input->is_no_group, input);
 }
 
 static void	addflag(char *token, t_input_data *input)

@@ -14,7 +14,7 @@
 
 void	print_col_group(t_info *entry, t_input_data *data)
 {
-	if (data->is_G)
+	if (data->is_no_group)
 		return ;
 	ft_printf("%s", entry->group);
 	print_width(data->group_width, entry->group);
