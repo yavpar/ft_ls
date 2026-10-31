@@ -12,10 +12,10 @@
 
 #include "ft_ls_bonus.h"
 
-void    ls_recursion(t_list **oldNode, t_input_data *input, int argc)
+void	ls_recursion(t_list **oldNode, t_input_data *input, int argc)
 {
-	t_list  *current;
-	t_info  *file_info;
+	t_list	*current;
+	t_info	*file_info;
 
 	current = *oldNode;
 	while (current && !input->fatal)
@@ -29,10 +29,10 @@ void    ls_recursion(t_list **oldNode, t_input_data *input, int argc)
 	}
 }
 
-int list_dir(char *path, t_input_data *input, int argc)
+int	list_dir(char *path, t_input_data *input, int argc)
 {
 	t_list	*new_dir;
-	
+
 	new_dir = NULL;
 	reset_width(input);
 	if (get_data_dir(&new_dir, path, input))

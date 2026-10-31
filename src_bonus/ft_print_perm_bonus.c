@@ -27,14 +27,14 @@
 **  que el caso sin nada imprima DOS espacios: el hueco del indicador
 **  mas el separador.
 */
-void print_col_perm(t_info *entry, t_input_data *data)
+void	print_col_perm(t_info *entry, t_input_data *data)
 {
-    (void)data;
-    ft_printf("%s", entry->perm);
-    if (entry->has_acl)
-        ft_printf("+ ");
-    else if (entry->has_selinux)
-        ft_printf(". ");
-    else
-        ft_printf("  ");
+	(void)data;
+	ft_printf("%s", entry->perm);
+	if (entry->has_acl)
+		ft_printf("+ ");
+	else if (entry->has_selinux)
+		ft_printf(". ");
+	else
+		ft_printf("  ");
 }

@@ -12,7 +12,7 @@
 
 #include "ft_ls_bonus.h"
 
-static void print_err(char *prefix, char *path, int _errno)
+static void	print_err(char *prefix, char *path, int _errno)
 {
 	ft_putstr_fd(PROG_NAME, STDERR_FILENO);
 	ft_putstr_fd(prefix, STDERR_FILENO);
@@ -32,12 +32,12 @@ int	err_in_readdir(t_info *f, t_list *target, t_list **ldir, DIR *dir )
 	return (1);
 }
 
-void    opendir_error(char *path, int _errno)
+void	opendir_error(char *path, int _errno)
 {
 	print_err(": cannot open directory '", path, _errno);
 }
 
-void    access_error(char *path, int _errno)
+void	access_error(char *path, int _errno)
 {
 	print_err(": cannot access '", path, _errno);
 }

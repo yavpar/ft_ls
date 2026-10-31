@@ -25,7 +25,7 @@ void	set_dev_maj_min(t_info *f_info, t_input_data *data, int *len)
 	}
 }
 
-static void ft_set_width2(t_info *f_info, t_input_data *data, int *len)
+static void	ft_set_width2(t_info *f_info, t_input_data *data, int *len)
 {
 	if (f_info->group)
 	{
@@ -54,12 +54,12 @@ static void ft_set_width2(t_info *f_info, t_input_data *data, int *len)
 **  Compara el strlen del campo actual con el maximo guardado
 **  y actualiza si el nuevo es mayor.
 */
-void ft_set_width(t_info *f_info, t_input_data *data)
+void	ft_set_width(t_info *f_info, t_input_data *data)
 {
 	int	len;
 
 	if (data->is_a == 0 && (f_info->name[0] == '.'))
-		return;
+		return ;
 	if (f_info->inode)
 	{
 		len = (int)ft_strlen(f_info->inode);

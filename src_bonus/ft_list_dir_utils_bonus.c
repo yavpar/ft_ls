@@ -57,11 +57,12 @@ void	compose_dev_size(t_list **lst, t_input_data *data)
 		cur = cur->next;
 	}
 }
+
 /*
 **  has_null_field — TRUE si alguna asignacion de ft_get_data_entry fallo.
 **  link_target queda fuera: es NULL legitimamente si no es un symlink.
 */
-int has_null_field(t_info *f)
+int	has_null_field(t_info *f)
 {
 	return (!f->path || !f->name || !f->inode || !f->links
 		|| !f->perm || !f->owner || !f->group || !f->size);

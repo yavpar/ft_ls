@@ -12,10 +12,10 @@
 
 #include "ft_ls_bonus.h"
 
-void print_directories(t_list **dirs, t_input_data *input, int argc)
+void	print_directories(t_list **dirs, t_input_data *input, int argc)
 {
-	t_list *current;
-	t_info *i;
+	t_list	*current;
+	t_info	*i;
 
 	current = *dirs;
 	while (current && !input->fatal)
@@ -44,9 +44,9 @@ int	ft_get_data_entry(char *path, t_info *i, char *name, t_input_data *data)
 
 //reutilizar esta funcion y agregar condicion cuando sea un directorio
 // if (S_ISDIR) OK se llama a dir 
-DIR *open_dir(char *path, t_input_data *input)
+DIR	*open_dir(char *path, t_input_data *input)
 {
-	DIR *dir;
+	DIR	*dir;
 
 	dir = NULL;
 	dir = opendir(path);
@@ -56,12 +56,12 @@ DIR *open_dir(char *path, t_input_data *input)
 		opendir_error(path, errno);
 		return (NULL);
 	}
-	return(dir);
+	return (dir);
 }
 
-int read_entry(t_info *file_info, char *name, t_input_data *input, char *path)
+int	read_entry(t_info *file_info, char *name, t_input_data *input, char *path)
 {
-	char *new_path;
+	char	*new_path;
 
 	new_path = ft_join_path(path, name);
 	if (!new_path)
@@ -84,7 +84,7 @@ int read_entry(t_info *file_info, char *name, t_input_data *input, char *path)
 // recorre el directorio y guarda una lista con la informacion de cada
 // archivo/directorio encontrado
 // la lista se crea ya ordenadamente con respecto los flags
-int get_data_dir(t_list **lst_dir, char *path, t_input_data *input)
+int	get_data_dir(t_list **lst_dir, char *path, t_input_data *input)
 {
 	DIR				*dir;
 	struct dirent	*entry;

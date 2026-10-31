@@ -12,7 +12,7 @@
 
 #include "ft_ls_bonus.h"
 
-void    free_data(t_input_data *input)
+void	free_data(t_input_data *input)
 {
 	if (input->_root_paths)
 	{
@@ -20,14 +20,14 @@ void    free_data(t_input_data *input)
 		input->_root_paths = NULL;
 	}
 	if (input->_paths)
-		freetab((void**)input->_paths, -1);
+		freetab((void **)input->_paths, -1);
 }
 
 /*
 **  clear_entry — libera los campos de un t_info y la struct misma.
 **  Usar cuando el nodo todavia no esta en ninguna lista.
 */
-void    clear_entry(t_info *i)
+void	clear_entry(t_info *i)
 {
 	if (!i)
 		return ;
@@ -39,7 +39,7 @@ void    clear_entry(t_info *i)
 	i = NULL;
 }
 
-void    clear_list(t_list **list)
+void	clear_list(t_list **list)
 {
 	t_info	*i;
 	t_list	*current;
@@ -60,7 +60,7 @@ void    clear_list(t_list **list)
 	ft_lstclear(list, free);
 }
 
-void    alloc_free(t_list **dir, t_list **files, t_input_data *input)
+void	alloc_free(t_list **dir, t_list **files, t_input_data *input)
 {
 	if (dir != NULL && *dir != NULL)
 		clear_list(dir);
