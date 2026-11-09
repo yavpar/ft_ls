@@ -22,6 +22,7 @@
 # include <stdarg.h>
 # include <fcntl.h>
 /*		ft_ls		*/
+# include <time.h>
 # include <sys/stat.h>
 # include <sys/xattr.h>
 # include <errno.h>

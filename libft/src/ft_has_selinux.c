@@ -13,18 +13,16 @@
 #include "libft.h"
 
 /*
-**  ft_has_selinux — TRUE si el archivo tiene contexto de seguridad SELinux.
+**  ft_has_selinux — TRUE if the file has a SELinux security context.
 **
-**  SELinux etiqueta cada archivo con un contexto del estilo
-**  "unconfined_u:object_r:user_home_t:s0", guardado en el atributo
-**  extendido "security.selinux".
+**  SELinux labels every file with a context such as
+**  "unconfined_u:object_r:user_home_t:s0", stored in the extended
+**  attribute "security.selinux".
 **
-**  En Fedora SELinux esta activo por defecto, asi que practicamente
-**  todos los archivos lo tienen: de ahi el '.' que ls muestra tras
-**  los permisos. En sistemas sin SELinux (Debian, macOS) no existe
-**  y la columna queda en blanco.
-**
-**  Misma tecnica que ft_has_acl: size 0 para preguntar solo si existe.
+**  On Fedora SELinux is enabled by default, so almost every file has
+**  one: that is the '.' ls prints right after the permissions. On
+**  systems without SELinux (Debian, macOS) it does not exist and the
+**  column stays blank.
 */
 int	ft_has_selinux(char *path)
 {

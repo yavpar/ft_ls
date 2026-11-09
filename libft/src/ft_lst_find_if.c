@@ -13,41 +13,22 @@
 #include "libft.h"
 
 /*
-**  ft_lst_find_if — busca la posicion de insercion en una lista ordenada
+**  ft_lst_find_if — finds the insertion position in a sorted list.
 **
-**  Recorre la lista nodo por nodo aplicando cmp(new, current).
-**  Cuando cmp retorna TRUE significa que 'new' va ANTES que 'current',
-**  es decir, encontramos la posicion correcta.
+**  Walks the list node by node applying cmp(new, current).
+**  When cmp returns TRUE it means 'new' goes BEFORE 'current',
+**  that is, we found the right position.
 **
-**  Retorna:
-**      0           → new va antes del primer nodo (insertar al inicio)
-**      1..n        → posicion entre nodos (insertar despues del nodo n-1)
-**      lstsize     → new va al final de la lista
+**  Returns:
+**      0           → new goes before the first node (insert at head)
+**      1..n        → position between nodes (insert after node n-1)
+**      lstsize     → new goes at the end of the list
 **
-**  Ejemplo:
-**      lista: [b] → [d] → [f]   new: [c]
-**      cmp(c, b) = FALSE  → seguir
-**      cmp(c, d) = TRUE   → posicion 1 (entre b y d)
-**      retorna 1
-
-	t_list  *current;    nodo actual recorrido en cada iteracion
-	int     pos;         posicion actual en la lista, empieza en 0
-
-	if (!lst || !*lst)   lista vacia: la posicion es siempre 0
-		return (0);
-	current = *lst;      empezamos desde el primer nodo (head)
-	pos = 0;             posicion inicial: antes del primer nodo
-	while (current)      recorremos hasta llegar al final (NULL)
-	{
-		 aplicamos la funcion de comparacion entre new y el nodo actual
-		 si cmp retorna TRUE: 
-				new pertenece ANTES que current → posicion encontrada
-		if (cmp(new->content, current->content))
-			return (pos);    retornamos la posicion donde insertar
-		current = current->next;     avanzamos al siguiente nodo
-		pos++;                       incrementamos la posicion
-	}
-	return (pos);    new va al final: retornamos el tamaño de la lista 
+**  Example:
+**      list: [b] → [d] → [f]   new: [c]
+**      cmp(c, b) = FALSE  → keep going
+**      cmp(c, d) = TRUE   → position 1 (between b and d)
+**      returns 1
 */
 int	ft_lst_find_if(t_list **lst, t_list *new, int (*cmp)(void *, void *))
 {

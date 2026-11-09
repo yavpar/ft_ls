@@ -13,20 +13,17 @@
 #include "libft.h"
 
 /*
-**  ft_has_acl — TRUE si el archivo tiene una ACL POSIX.
+**  ft_has_acl — TRUE if the file has a POSIX ACL.
 **
-**  Las ACL de POSIX no son un mecanismo aparte: el kernel las guarda
-**  como un atributo extendido llamado "system.posix_acl_access".
-**  Por eso basta con preguntar si ese xattr existe, y no hace falta
-**  enlazar libacl (<sys/acl.h>), que no esta instalada en todas las
-**  maquinas.
+**  POSIX ACLs are not a separate mechanism: the kernel stores them
+**  as an extended attribute named "system.posix_acl_access".
+**  So asking whether that xattr exists is enough.
+**  The 'l' variant (lgetxattr) is used: it does NOT follow symlinks,
+**  just like lstat. A link and its target may have different ACLs.
 **
-**  Se usa la variante 'l' (lgetxattr): NO sigue los symlinks, igual
-**  que lstat. Un enlace y su destino pueden tener ACL distintas.
-**
-**  lgetxattr con size 0 no copia nada: solo devuelve el tamaño que
-**  tendria el valor, o -1 si el atributo no existe. Es la forma
-**  barata de preguntar "¿existe?" sin reservar buffer.
+**  lgetxattr with size 0 copies nothing: it only returns the size the
+**  value would take, or -1 if the attribute does not exist. It is the
+**  cheap way to ask "does it exist?" without allocating a buffer.
 */
 int	ft_has_acl(char *path)
 {

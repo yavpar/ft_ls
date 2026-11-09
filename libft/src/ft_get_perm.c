@@ -12,9 +12,6 @@
 
 #include "libft.h"
 
-/*
-**  set_type — primer caracter: el tipo de archivo.
-*/
 static void	set_type(mode_t mode, char *perms)
 {
 	if (S_ISDIR(mode))
@@ -33,9 +30,6 @@ static void	set_type(mode_t mode, char *perms)
 		perms[0] = '-';
 }
 
-/*
-**  set_rwx — los 9 bits de lectura, escritura y ejecucion.
-*/
 static void	set_rwx(mode_t mode, char *perms)
 {
 	if (mode & S_IRUSR)
@@ -59,8 +53,8 @@ static void	set_rwx(mode_t mode, char *perms)
 }
 
 /*
-**  set_special — setuid, setgid y sticky bit.
-**  Minuscula si el bit de ejecucion esta activo, mayuscula si no.
+**  set_special — setuid, setgid and sticky bit.
+**  Lowercase if the bit of execution is active, capital if not
 */
 static void	set_special(mode_t mode, char *perms)
 {

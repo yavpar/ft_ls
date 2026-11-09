@@ -11,12 +11,10 @@
 /* ************************************************************************** */
 
 #include "libft.h"
-#include <sys/stat.h>
 
-/* verifica que el path existe */
-/* si NO es symlink → no hay target */
-/* error real de readlink */
-/* readlink no agrega '\0' — se hace manual */
+/* verify if the pathname is correct		*/
+/* if NOT symlink → there is no target		*/
+/* readlink does not add '\0'				*/
 char	*ft_get_link(char *pathname)
 {
 	char		buf[1024];

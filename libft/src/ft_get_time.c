@@ -14,38 +14,24 @@
 #include <time.h>
 
 /*
-**  ft_get_time — formatea un time_t al formato de ls -l
+**  ft_get_time — format a time_t to a ls format
 **
-**  Regla de ls:
-**      archivo reciente  (menos de 6 meses)  →  "Apr  3 18:31"
-**      archivo antiguo   (mas de 6 meses)    →  "Apr  3  2024"
+**  Rule of ls:
+**      new file  (less than 6 month)		→  "Apr  3 18:31"
+**      old file  (more than 6 month)		→  "Apr  3  2024"
 **
-**  ctime() retorna siempre este formato de 26 chars:
+**  ctime() return always a string of 26 bytes like:
 **  "Thu Apr  3 18:31:42 2026\n"
 **   0123456789012345678901234
 **
-**  Indices utiles:
-**      [4..7]   → mes   "Apr "
-**      [8..9]   → dia   " 3"
-**      [11..15] → hora  "18:31"
-**      [20..23] → año   "2026"
+**  hints index:
+**      [4..7]   → month   "Apr "
+**      [8..9]   → day     " 3"
+**      [11..15] → hour    "18:31"
+**      [20..23] → year	   "2026"
 **
-**  Retorna: string allocado — el caller debe hacer free()
+**  Return: a allocated string
 */
-/* time_t   now;         tiempo actual en segundos desde epoch */
-/*  char    *full;       string completo retornado por ctime: 26 chars */
-/*  char    *month_day;  "Apr  3 " — chars [4..10] */
-/*  char    *detail;     hora "18:31" o año " 2026" segun antiguedad */
-/*  char    *result;     string final a retornar */
-/*                                                                      */
-/*                  algoritmo                                           */
-/* obtenemos el tiempo actual */
-/* convertimos time_t a string legible */
-/* extraemos "Apr  3 " (7 chars) */
-/* mas de 6 meses (60*60*24*30*6) */
-/* extraemos " 2026" (5 chars) */
-/* extraemos "18:31" (5 chars) */
-/* strjoin "Apr  3 18:31" o "Apr  3  2026" */
 char	*ft_get_time(time_t t)
 {
 	time_t	now;

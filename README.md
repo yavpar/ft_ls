@@ -123,7 +123,7 @@ An invalid option stops the program:
 
 ```
 ft_ls: invalid option -- x
-Usage: ft_ls [-lrtR] [file ...]
+Usage: ./ft_ls [-lrtR] [file ...]
 ```
 
 A path that cannot be accessed prints an error, but the remaining paths are still listed:
