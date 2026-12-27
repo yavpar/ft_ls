@@ -75,8 +75,6 @@ run()
 
     shift
     out_mine=$("$FT_LS" $flags "$@" 2>&1)
-    # El bonus SI gestiona ACL ('+') y SELinux ('.'), asi que se compara
-    # la salida tal cual, sin filtrar la columna 11.
     out_real=$(ls       $flags "$@" 2>&1)
 
     if [ "$out_mine" = "$out_real" ]; then

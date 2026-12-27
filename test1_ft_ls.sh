@@ -67,7 +67,7 @@ run()
 	local p="$2"
 
 	if diff <(./ft_ls $f "$p" 2>&1) \
-		<(ls $f "$p" 2>&1 | sed 's/^\(.\{10\}\)\./\1/') > ${FILE} 2>&1; then
+		<(ls $f "$p" 2>&1 | sed 's/^\(.\{10\}\)\./\1 /') > ${FILE} 2>&1; then
 		PASS=$((PASS + 1))
 		SEC_PASS=$((SEC_PASS + 1))
 	else

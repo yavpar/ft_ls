@@ -35,7 +35,7 @@ setup()
     touch empty_file
 
     printf "${CYAN}[setup]${RESET} creating names for sort order (case, digits, hidden)\n"
-    touch a A z Z 1 2 .oculto1 .oculto2 ..raro
+    touch a A z Z 1 2 .hidden1 .hidden2 ..weird
 
     printf "${CYAN}[setup]${RESET} creating files with different timestamps for -t\n"
     touch -t 202001010000 old_2020
@@ -97,7 +97,7 @@ run()
 
     shift
     out_mine=$("$FT_LS" $flags "$@" 2>&1)
-    out_real=$(ls       $flags "$@" 2>&1 | sed 's/^\(.\{10\}\)\./\1/')
+    out_real=$(ls       $flags "$@" 2>&1 | sed 's/^\(.\{10\}\)\./\1 /')
 
     if [ "$out_mine" = "$out_real" ]; then
         PASS=$((PASS + 1))
@@ -160,7 +160,7 @@ run_all()
     run "-l"  "$LAB/file_small" "$LAB/dir_full"
     run "-l"  "$LAB/dir_full" "$LAB/file_small"
     run "-lR" "$LAB/dir_full" "$LAB/dir_empty"
-    run "-l"  "$LAB/no_existe" "$LAB/file_small" "$LAB/dir_full"
+    run "-l"  "$LAB/no_exist" "$LAB/file_small" "$LAB/dir_full"
     run "-l"  "$LAB/file_small" "$LAB/dir_full" "$LAB/dir_empty"
     section_end
 }
