@@ -3,6 +3,7 @@
 # FLAGS HANDLED -laRrt
 
 set -u
+export LC_ALL=C
 LAB="/tmp/lab_ft_ls"
 PASS=0
 FAIL=0
@@ -113,14 +114,14 @@ run_all()
         done
 
 
-    echo ">>> formato simple (sin -l): una entrada por linea"
+    echo ">>> simple format (without -l): one entry per line"
     for f in "" "-a" "-r" "-t" "-R" "-ar" "-at" "-aR"; do
         for t in "$LAB" "$LAB/dir_empty" "$LAB/dir_full"; do
             run "$f" "$t"
         done
     done
 
-    echo ">>> casos multi-argumento"
+    echo ">>> Multi-arguments cases"
     run "-l"  "$LAB/file_small" "$LAB/dir_full"
     run "-l"  "$LAB/dir_full" "$LAB/file_small"
     run "-lR" "$LAB/dir_full" "$LAB/dir_empty"

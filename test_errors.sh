@@ -18,14 +18,14 @@ PASS=0
 FAIL=0
 COUNT=1
 
-# Asegura que los mensajes de error del sistema esten en ingles (LC_ALL=C)
+set -u
 export LC_ALL=C
 
 # Rutas del sistema en Fedora para forzar distintos tipos de errores
 ERROR_CASES=(
     # 1. Rutas inexistentes
-    "-l /ruta_inexistente_12345"
-    "-la /etc/subruta_que_no_existe/archivo"
+    "-l /route_inexistent_12345"
+    "-la /etc/subroute_inexistent/file"
     
     # 2. Permiso denegado en directorio directo (EACCES)
     "-l /root"
@@ -37,8 +37,8 @@ ERROR_CASES=(
     "-R /var/spool"
     
     # 4. Mezcla de rutas validas e invalidas (verifica orden de impresióon y exit code)
-    "-l Makefile /no_existe src /root"
-    "-la /no_existe_1 /no_existe_2"
+    "-l Makefile /no_exist src /root"
+    "-la /no_exist_1 /no_exist_2"
     
     # 5. Archivos especiales, dispositivos y enlaces en /dev y /proc
     "-l /dev/null /dev/tty /dev/zero"
@@ -52,22 +52,22 @@ ERROR_CASES=(
     
     # 7. Flags invalidos
     "-z ."
-    "--opcion-invalida ."
+    "--invalid_option ."
 )
 
 # Crea un entorno temporal local con un enlace roto y un directorio sin permisos
 SANDBOX="/tmp/ft_ls_sandbox"
 setup_sandbox() {
     rm -rf "$SANDBOX"
-    mkdir -p "$SANDBOX/dir_sin_permisos"
-    touch "$SANDBOX/dir_sin_permisos/archivo_oculto"
-    chmod 000 "$SANDBOX/dir_sin_permisos"
-    ln -s "/archivo_que_no_existe_jamas" "$SANDBOX/enlace_roto"
-    touch "$SANDBOX/archivo_normal"
+    mkdir -p "$SANDBOX/dir_without_perm"
+    touch "$SANDBOX/dir_without_perm/hidden_file"
+    chmod 000 "$SANDBOX/dir_without_perm"
+    ln -s "/file_that_not_exist_ever" "$SANDBOX/broken_link"
+    touch "$SANDBOX/normal_file"
 }
 
 cleanup_sandbox() {
-    chmod 755 "$SANDBOX/dir_sin_permisos" 2>/dev/null
+    chmod 755 "$SANDBOX/dir_without_perm" 2>/dev/null
     rm -rf "$SANDBOX" "$TMP_FT" "$TMP_SYS" "$TMP_DIFF"
 }
 
@@ -109,7 +109,7 @@ run_test() {
 
 # --- MAIN ---
 if [ ! -x "$FT_LS" ]; then
-    printf "${RED}Error: No se encuentra el ejecutable %s${RESET}\n" "$FT_LS"
+    printf "${RED}Error: Cannot find the executable %s${RESET}\n" "$FT_LS"
     exit 1
 fi
 
@@ -131,12 +131,12 @@ run_test "-laR $SANDBOX"
 #run_test "-liuh $SANDBOX/enlace_roto"
 
 printf "\n${BOLD}====================================================${RESET}\n"
-printf "${BOLD}   RESULTADOS:  ${GREEN}PASS: %d${RESET}   ${RED}FAIL: %d${RESET}\n" "$PASS" "$FAIL"
+printf "${BOLD}     RESULT:  ${GREEN}PASS: %d${RESET}   ${RED}FAIL: %d${RESET}\n" "$PASS" "$FAIL"
 printf "${BOLD}====================================================${RESET}\n"
 
 if [ "$FAIL" -eq 0 ]; then
-    printf "${BOLD}${GREEN}TODOS LOS TESTS DE ERROR PASARON CORRECTAMENTE${RESET}\n"
+    printf "${BOLD}${GREEN}ALL ERROR TESTS PASSED CORRECTLY${RESET}\n"
 else
-    printf "${BOLD}${RED}HAY DIFERENCIAS EN EL MANEJO DE ERRORES${RESET}\n"
+    printf "${BOLD}${RED}THERE ARE DIFFEERENCES ${RESET}\n"
 fi
 

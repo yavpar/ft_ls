@@ -11,6 +11,7 @@ BLUE='\033[34m'
 CYAN='\033[36m'
 
 set -u
+export LC_ALL=C
 LAB="/tmp/lab_ft_ls"
 PASS=0
 FAIL=0
